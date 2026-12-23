@@ -12,6 +12,6 @@ DEGIL — o adla baglanma.
   Playwright/Chromium, lighthouse, `sudo` ile build. `/etc/vps-guezel-derleme-yasak`
   varken build betikleri durur (`scripts/derleme-kilidi.mjs`); kilidi asma, isaret
   dosyasini silme. Tek istisna Orhan'in acik acil durum onayi: `SUNUCUDA_DERLE=evet-acil`.
-- Push deploy degildir; GitHub Actions yalniz kalite kapisi calistirir.
+- Push deploy degildir; Kalite kapisi `yerel-ci.json` ile isci bilgisayarda calisir.
 - Deploy'dan once `df -h /` bak; sunucuda `.next-*`, `*.bak`, kopya dizin biriktirme.
 - Ayrinti: `CLAUDE.md` > "SUNUCUDA DERLEME YASAK".

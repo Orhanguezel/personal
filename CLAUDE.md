@@ -67,7 +67,7 @@ Sunucu (`orhan@72.61.23.36`) 1 vCPU / 3.9 GB RAM ve 7 canli siteyi tasiyor. Sunu
   Playwright/Chromium, lighthouse. Sunucuda `/etc/vps-guezel-derleme-yasak` varken build
   betikleri kendiliginden durur (`scripts/derleme-kilidi.mjs`); kilidi asma, isaret
   dosyasini silme. Tek istisna Orhan'in acik acil durum onayi: `SUNUCUDA_DERLE=evet-acil`.
-- **Push deploy degildir.** GitHub Actions yalniz kalite kapisi (lint/tsc/build) calistirir.
+- **Push deploy degildir.** Kalite kapisi (lint/tsc/build) `yerel-ci.json` ile isci bilgisayarda calisir.
 - **Sunucuda `sudo` ile build/yazma yapma** — dosyalar root'a gecer, PM2 yazamaz.
 - **Deploy'dan once:** `df -h /` (bos alan >= 3 GB), `git status` temiz commit, kalite
   kapisi yesil. Sunucuda `.next-*`, `*.bak`, eski kopya biriktirme; geri donus icin
