@@ -55,7 +55,7 @@ export async function verify(d: any, id: string, revision: number, state: string
           signal: AbortSignal.timeout(4000),
         });
         status = r.status;
-        const entry = r.ok ? await r.json() : null;
+        const entry = r.ok ? ((await r.json()) as { revision?: unknown } | null) : null;
         good = state === 'withdraw' ? status === 404 : r.ok && Number(entry?.revision) === revision;
         if (good && paths[d.kind] && d.translations) {
           const locale = target === 'gwd' ? 'de' : 'tr';
