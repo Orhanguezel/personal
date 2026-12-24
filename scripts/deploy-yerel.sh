@@ -97,18 +97,21 @@ build() { # kurulum, uygulama
   (cd "$REPO" && YALNIZ_DERLE=1 DERLEME_KOPYASI="$STAGE/$t" \
     lola-site-derle "$HOST" "$BASE/$(tree_dir "$t")" "$SHA" "$app/.next" .next-yeni --kapali "$port" -- "$command")
 }
+if [[ " $APPS " == *" backend "* ]]; then
+  # Paketleme hafiftir ve monorepo'daki ortak paketin kaynagini ister: burada, bir kez yapilir, iki kuruluma da gider.
+  # Bagimliliklar pakete girmez; surumleri asagida sunucuda denetlenir.
+  BACKEND_BUILD="$(mktemp -d "$VPS_ROOT/.build-gwd.XXXXXX")"
+  git clone -q --shared --no-checkout "$REPO" "$BACKEND_BUILD"
+  git -C "$BACKEND_BUILD" checkout -q --detach "$SHA"
+  (cd "$BACKEND_BUILD/backend" && bun run build:immutable)
+  mkdir -p "$STAGE/backend"; mv "$BACKEND_BUILD/backend/dist" "$STAGE/backend/dist"
+  [ -s "$STAGE/backend/dist/index.js" ] || { echo "HATA: backend ciktisi eksik" >&2; exit 1; }
+  grep -q "$SHA" "$STAGE/backend/dist/content-build.json" || { echo "HATA: backend paketinde surum kaydi yok" >&2; exit 1; }
+  echo "    backend derlendi"
+fi
 jobs=()
 for app in $APPS; do
-  if [ "$app" = backend ]; then
-    # Paketleme hafiftir ve monorepo'daki ortak paketi ister: burada, bir kez yapilir, iki kuruluma da gider.
-    BACKEND_BUILD="$(mktemp -d "$VPS_ROOT/.build-gwd.XXXXXX")"
-    cp -R "$STAGE/kaynak/." "$BACKEND_BUILD/"
-    [ -d "$REPO/backend/node_modules" ] && ln -sfn "$REPO/backend/node_modules" "$BACKEND_BUILD/backend/node_modules"
-    node "$REPO/scripts/runtime-versions.mjs" "$BACKEND_BUILD/backend" "$STAGE/kaynak/backend/runtime-versions.json"
-    (cd "$BACKEND_BUILD/backend" && bun run build:immutable)
-    mkdir -p "$STAGE/backend"; mv "$BACKEND_BUILD/backend/dist" "$STAGE/backend/dist"
-    echo "    backend derlendi"; continue
-  fi
+  [ "$app" = backend ] && continue
   for t in $TREES; do build "$t" "$app" & jobs+=($!); done
 done
 failed=0; for job in "${jobs[@]}"; do wait "$job" || failed=1; done
