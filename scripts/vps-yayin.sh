@@ -24,7 +24,7 @@ compare() { # hedef, canlı port, denenen port
   local site locale host
   site="$(setting "$1" NEXT_PUBLIC_SITE_URL)" locale="$(setting "$1" NEXT_PUBLIC_DEFAULT_LOCALE)" host="${site#https://}"
   [ "${1#*-}" != admin_panel ] || host="panel.${host#www.}"
-  /usr/bin/node "$STAGE/scripts/yayin-karsilastir.mjs" "${1#*-}" "$host" "$locale" "$2" "$3" "$BASE/$(tree_dir "$1")/frontend/i18n/route-slugs.json"
+  /usr/bin/node "$STAGE/scripts/yayin-karsilastir.mjs" "${1#*-}" "$host" "$locale" "$2" "$3" "$STAGE/frontend/i18n/route-slugs.json"
 }
 swap() { mv --exchange --no-copy -T "$1" "$2"; }
 restart_all() { local t; for t in "${targets[@]}"; do systemctl restart "$(unit_of "$t")"; done; }

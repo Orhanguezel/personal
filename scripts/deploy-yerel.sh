@@ -26,7 +26,7 @@ trap 'rm -rf -- "${work:?}"' EXIT
 stage="$BASE/.yayin"
 run_on_server() {
   remote "mkdir -p $stage"
-  git -C "$REPO" archive "$SHA" scripts | remote "tar -x --no-same-owner -C $stage"
+  git -C "$REPO" archive "$SHA" scripts frontend/i18n/route-slugs.json | remote "tar -x --no-same-owner -C $stage"
   # Dosyadan koşar: standart girdiden okunsaydı içindeki bir komut betiğin kalanını yutabilirdi.
   remote "bash $stage/scripts/vps-yayin.sh $MODE $SHA </dev/null"
 }
