@@ -7,6 +7,10 @@
     {
       "ad": "Panel denetimleri ve derlemesi",
       "komut": "cd admin_panel && bun install --frozen-lockfile && bun run check && bun x tsc --noEmit && bun run build"
+    },
+    {
+      "ad": "Bağımlılık açıkları",
+      "komut": "(cd frontend && bun audit --audit-level=high) && (cd admin_panel && bun audit --audit-level=high)"
     }
   ]
 }
