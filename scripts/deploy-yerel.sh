@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# deploy-yerel.sh — derlemeyi YEREL makinede yapar, sunucuya yalniz hazir ciktiyi gonderir.
+# deploy-yerel.sh — derlemeyi secili isci bilgisayarda yapar (lola-site-derle), sunucuya yalniz hazir ciktiyi gonderir.
 #
 # Neden (2026-10-01, hepsihal ile ayni kural): vps-guezel sunucusu 1 vCPU / 3.9 GB RAM ve
 # 7 canli siteyi tasiyor. Sunucuda next build dakikalarca tam CPU yiyor, build boyunca
@@ -8,30 +8,29 @@
 # /etc/vps-guezel-derleme-yasak + scripts/derleme-kilidi.mjs.
 #
 # Akis:
-#   1. origin/main'i monorepo kokunde ayri bir worktree'ye cikarir (calisma agacindaki
-#      commit'lenmemis is derlemeye girmez). node_modules monorepo'dakilerden baglanir.
-#   2. Her kurulum (gwd, gzl) icin sunucunun .env dosyalarini alir; NEXT_PUBLIC_* derlemeye
+#   1. origin/main'in commit'i derlenir (calisma agacindaki commit'lenmemis is girmez).
+#   2. Her kurulum (gwd, gzl) icin sunucunun .env dosyalari okunur; NEXT_PUBLIC_* derlemeye
 #      gomulur ve marka verisi (public/ui, config/brand.generated.json) o kurulumun
-#      API'sinden uretilir. Ayni cikti iki siteye GONDERILMEZ.
-#   3. Yerelde derler; ciktiyi sunucuda `.next-upload-<sha>` dizinine rsync'ler.
+#      API'sinden uretilir. Ayni cikti iki siteye GONDERILMEZ. Derlemeler paralel yurur.
+#   3. Cikti sunucuda `.next-upload-<sha>` dizinine rsync'lenir.
 #   4. Sunucuda yalniz gecis: .next -> .next.prev, upload -> .next, pm2 restart,
 #      saglik kontrolu. Basarisizsa .next.prev'e geri doner.
 #
-# Kullanim:
+# Kullanim (DEPLOY_HOST sunucunun ssh adidir, her cagrida verilir):
 #   bash scripts/deploy-yerel.sh                          # frontend, iki kurulum
 #   APPS="frontend admin_panel backend" bash scripts/deploy-yerel.sh
 #   TREES=gwd bash scripts/deploy-yerel.sh                # yalniz guezelwebdesign.com
-#   BUILD_ONLY=1 bash scripts/deploy-yerel.sh             # yalniz yerel derleme
+#   BUILD_ONLY=1 bash scripts/deploy-yerel.sh             # yalniz derleme, sunucu degismez
+#   STAGE_DIR=~/tmp/gwd BUILD_ONLY=1 ... ardindan STAGE_DIR=~/tmp/gwd DEPLOY_ONLY=1 ...  # iki asamali
+export LC_ALL=C
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 VPS_ROOT="$(dirname "$REPO")"
-HOST="${DEPLOY_HOST:-orhan@72.61.23.36}"
+HOST="${DEPLOY_HOST:?DEPLOY_HOST gerekli (ssh adi)}"
 BASE="${DEPLOY_BASE:-/var/www/vps-guezel}"
-WT="${BUILD_WORKTREE:-$VPS_ROOT/.build-guezelwebdesign}"
 APPS="${APPS:-frontend}"
 TREES="${TREES:-gwd gzl}"
-STAGE="$WT/.deploy-out"
 
 tree_dir()  { case "$1" in gwd) echo guezelwebdesign ;; gzl) echo gzlteknoloji-site ;; *) echo "bilinmeyen kurulum: $1" >&2; exit 1 ;; esac; }
 api_base()  { case "$1" in gwd) echo https://www.guezelwebdesign.com/api/v1 ;; gzl) echo https://gzlteknoloji.com/api/v1 ;; esac; }
@@ -64,53 +63,65 @@ DEPLOY_REF="${DEPLOY_REF:-origin/main}"
 if [ "$DEPLOY_REF" = origin/main ]; then git -C "$REPO" fetch --quiet origin main; fi
 SHA="$(git -C "$REPO" rev-parse --verify "$DEPLOY_REF^{commit}")"
 echo "==> [1/4] yayimlanacak: $SHA"
+[ -n "${BUILD_ONLY:-}" ] || "$REPO/../../calisma-plani/yayin-kapisi" "${LOLA_ARAC:?LOLA_ARAC gerekli}"
+[ -z "${DEPLOY_ONLY:-}" ] || : "${STAGE_DIR:?DEPLOY_ONLY icin STAGE_DIR gerekli}"
+if [ -n "${STAGE_DIR:-}" ]; then
+  mkdir -p "$STAGE_DIR"; STAGE="$(realpath "$STAGE_DIR")"
+  case "$STAGE" in "$HOME"/tmp/?*) ;; *) echo "HATA: STAGE_DIR ~/tmp altinda olmali" >&2; exit 1 ;; esac
+else
+  STAGE="$(mktemp -d "$HOME/tmp/gwd-yayin.XXXXXX")"
+fi
+BACKEND_BUILD=
+cleanup() {
+  if [ -z "${STAGE_DIR:-}" ]; then rm -rf -- "$STAGE"; fi
+  if [ -n "$BACKEND_BUILD" ]; then rm -rf -- "$BACKEND_BUILD"; fi
+}
+trap cleanup EXIT
 if [ -z "${DEPLOY_ONLY:-}" ]; then
-if [ ! -e "$WT/.git" ]; then git -C "$REPO" worktree add --detach "$WT" "$SHA" >/dev/null; fi
-git -C "$WT" checkout --quiet --detach --force "$SHA"
-git -C "$WT" clean -fdxq -e node_modules
-for app in $APPS; do
-  # Bagimliliklar monorepo'daki kurulumdan gelir (yerelde test edilen surumler).
-  [ -d "$REPO/$app/node_modules" ] && ln -sfn "$REPO/$app/node_modules" "$WT/$app/node_modules"
-  node "$REPO/scripts/runtime-versions.mjs" "$WT/$app" "$REPO/$app/runtime-versions.json"
-  # origin/main'in bagimliliklari yerel kurulumdan farkliysa uyar; eksik paket derlemeyi zaten dusurur.
-  if ! diff -q <(node -e "const p=require('$WT/$app/package.json');console.log(JSON.stringify([p.dependencies,p.devDependencies]))") \
-               <(node -e "const p=require('$REPO/$app/package.json');console.log(JSON.stringify([p.dependencies,p.devDependencies]))") >/dev/null; then
-    echo "    UYARI: $app bagimliliklari yerel package.json'dan farkli; derleme duserse monorepo kokunde 'bun install'." >&2
-  fi
-done
+rm -rf -- "$STAGE/kaynak" "$STAGE/backend" "$STAGE/gwd" "$STAGE/gzl" "$STAGE/source-sha"
+mkdir -p "$STAGE/kaynak"
+git -C "$REPO" archive "$SHA" | tar -x -C "$STAGE/kaynak"
 
-echo "==> [2/4] yerel derleme"
-LOGDIR="$WT/.deploy-logs"; mkdir -p "$LOGDIR" "$STAGE"
+echo "==> [2/4] derleme (isci bilgisayar)"
+build() { # kurulum, uygulama
+  local t="$1" app="$2" port=8044 command
+  [ "$t" = gzl ] && port=8102
+  command="set -e; export UPLOADS_PROXY_ORIGIN=http://127.0.0.1:$port; node ../scripts/runtime-versions.mjs . runtime-versions.json"
+  if [ "$app" = frontend ]; then
+    # public/ui kuruluma ozeldir ve derlemede uretilir; derlemenin icinde geri gelir, asagida ayrilir.
+    command="$command; API_BASE=$(api_base "$t") NEXT_PUBLIC_SHARED_CONTENT=${SHARED_CONTENT:-1} bun run build:deploy; cp -R public/ui .next/uretilen-ui"
+  else
+    command="$command; bun run build"
+  fi
+  command="$command; node -p 'require(\"next/package.json\").version' > .next/next-version"
+  (cd "$REPO" && YALNIZ_DERLE=1 DERLEME_KOPYASI="$STAGE/$t" \
+    lola-site-derle "$HOST" "$BASE/$(tree_dir "$t")" "$SHA" "$app/.next" .next-yeni --kapali "$port" -- "$command")
+}
+jobs=()
 for app in $APPS; do
   if [ "$app" = backend ]; then
-    # Backend kurulumdan bagimsiz: bir kez derlenir, iki kuruluma da gider.
-    (cd "$WT/backend" && rm -rf dist && bun run build:immutable > "$LOGDIR/backend.log" 2>&1) \
-      || { tail -40 "$LOGDIR/backend.log"; echo "HATA: backend derlemesi" >&2; exit 1; }
-    rm -rf "$STAGE/backend"; mkdir -p "$STAGE/backend"; mv "$WT/backend/dist" "$STAGE/backend/dist"
+    # Paketleme hafiftir ve monorepo'daki ortak paketi ister: burada, bir kez yapilir, iki kuruluma da gider.
+    BACKEND_BUILD="$(mktemp -d "$VPS_ROOT/.build-gwd.XXXXXX")"
+    cp -R "$STAGE/kaynak/." "$BACKEND_BUILD/"
+    [ -d "$REPO/backend/node_modules" ] && ln -sfn "$REPO/backend/node_modules" "$BACKEND_BUILD/backend/node_modules"
+    node "$REPO/scripts/runtime-versions.mjs" "$BACKEND_BUILD/backend" "$STAGE/kaynak/backend/runtime-versions.json"
+    (cd "$BACKEND_BUILD/backend" && bun run build:immutable)
+    mkdir -p "$STAGE/backend"; mv "$BACKEND_BUILD/backend/dist" "$STAGE/backend/dist"
     echo "    backend derlendi"; continue
   fi
+  for t in $TREES; do build "$t" "$app" & jobs+=($!); done
+done
+failed=0; for job in "${jobs[@]}"; do wait "$job" || failed=1; done
+[ "$failed" = 0 ] || { echo "HATA: derleme basarisiz, sunucu degismedi" >&2; exit 1; }
+for app in $APPS; do
+  [ "$app" = backend ] && continue
   for t in $TREES; do
-    td="$(tree_dir "$t")"
-    scp -q "$HOST:$BASE/$td/$app/.env" "$WT/$app/.env"
-    scp -q "$HOST:$BASE/$td/$app/.env.production.local" "$WT/$app/.env.production.local" 2>/dev/null || rm -f "$WT/$app/.env.production.local"
-    rm -rf "$WT/$app/.next"
+    out="$STAGE/$t/$app"
+    [ -d "$STAGE/kaynak/$app/public" ] && cp -R "$STAGE/kaynak/$app/public" "$out/public"
     if [ "$app" = frontend ]; then
-      backend_port=8044; [ "$t" = gzl ] && backend_port=8102
-      cmd=(env UPLOADS_PROXY_ORIGIN="http://127.0.0.1:$backend_port" NEXT_PUBLIC_SHARED_CONTENT="${SHARED_CONTENT:-1}" API_BASE="$(api_base "$t")" bun run build:deploy)
-    else
-      backend_port=8044; [ "$t" = gzl ] && backend_port=8102
-      cmd=(env UPLOADS_PROXY_ORIGIN="http://127.0.0.1:$backend_port" bun run build)
+      [ -n "$(ls -A "$out/.next/uretilen-ui")" ] || { echo "HATA: $t marka verisi uretilmedi" >&2; exit 1; }
+      rm -rf "$out/public/ui"; mv "$out/.next/uretilen-ui" "$out/public/ui"
     fi
-    if ! (cd "$WT/$app" && "${cmd[@]}" > "$LOGDIR/$t-$app.log" 2>&1); then
-      tail -60 "$LOGDIR/$t-$app.log"; echo "HATA: $t $app derlemesi" >&2; exit 1
-    fi
-    out="$STAGE/$t/$app"; rm -rf "$out"; mkdir -p "$out"
-    mv "$WT/$app/.next" "$out/.next"
-    rm -rf "$out/.next/cache"
-    # public/ui/*.json ve config/brand.generated.json kuruluma ozeldir (marka kurali).
-    [ -d "$WT/$app/public" ] && cp -a "$WT/$app/public" "$out/public"
-    git -C "$WT" checkout --quiet -- "$app/public" "$app/config" 2>/dev/null || true
-    rm -f "$WT/$app/.env" "$WT/$app/.env.production.local"
     echo "    $t $app derlendi"
   done
 done
@@ -118,7 +129,7 @@ done
 printf '%s\n' "$SHA" > "$STAGE/source-sha"
 fi
 [ "$(cat "$STAGE/source-sha")" = "$SHA" ] || { echo "HATA: hazir paket SHA farkli" >&2; exit 1; }
-if [ -n "${BUILD_ONLY:-}" ]; then echo "OK yalniz derleme: $STAGE"; exit 0; fi
+if [ -n "${BUILD_ONLY:-}" ]; then echo "OK yalniz derlendi, sunucu degismedi: $SHA${STAGE_DIR:+ ($STAGE)}"; exit 0; fi
 
 echo "==> [3/4] sunucuya gonderiliyor"
 ssh "$HOST" "df -h /"
@@ -126,7 +137,7 @@ scp -q "$REPO/scripts/runtime-versions.mjs" "$HOST:/tmp/guezel-runtime-versions.
 for t in $TREES; do
   td="$(tree_dir "$t")"
   for app in $APPS; do
-    scp -q "$REPO/$app/runtime-versions.json" "$HOST:/tmp/$t-$app-runtime-versions.json"
+    scp -q "$STAGE/kaynak/$app/runtime-versions.json" "$HOST:/tmp/$t-$app-runtime-versions.json"
     ssh "$HOST" "/home/orhan/.local/node22/bin/node /tmp/guezel-runtime-versions.mjs $BASE/$td/$app /tmp/$t-$app-runtime-versions.json"
   done
 done
@@ -135,7 +146,7 @@ for t in $TREES; do
   td="$(tree_dir "$t")"
   for app in $APPS; do
     [ "$app" = backend ] && continue
-    lv="$(cd "$WT/$app" && node -p 'require("next/package.json").version')"
+    lv="$(cat "$STAGE/$t/$app/.next/next-version")"
     rv="$(ssh "$HOST" "cd $BASE/$td/$app && node -p 'require(\"next/package.json\").version'")"
     [ "$lv" = "$rv" ] || { echo "HATA: $t $app Next surumu farkli (yerel $lv, sunucu $rv)" >&2; exit 1; }
   done
@@ -154,7 +165,7 @@ for t in $TREES; do
       "${RS[@]}" "$STAGE/$t/$app/.next/" "$HOST:$dir/.next-upload-$SHA/"
       # public --delete OLMADAN: sunucuda yuklenmis dosyalar (uploads) durur.
       [ -d "$STAGE/$t/$app/public" ] && rsync -a --compress "$STAGE/$t/$app/public/" "$HOST:$dir/public/"
-      rsync -a "$WT/$app/package.json" "$WT/$app"/next.config.* "$HOST:$dir/"
+      rsync -a "$STAGE/kaynak/$app/package.json" "$STAGE/kaynak/$app"/next.config.* "$HOST:$dir/"
     fi
   done
 done
@@ -198,5 +209,4 @@ for t in $TREES; do
   done
 done
 ssh "$HOST" "pm2 save >/dev/null"
-if [ "${KEEP_STAGE:-0}" != 1 ]; then rm -rf "$STAGE"; fi
 echo "OK yayinlandi: $SHA"

@@ -2,7 +2,7 @@
   "adimlar": [
     {
       "ad": "Site denetimleri ve derlemesi",
-      "komut": "cd frontend && bun install && bun run lint && bun run typecheck && NEXT_PUBLIC_API_URL=https://www.guezelwebdesign.com/api/v1 bun run build"
+      "komut": "cd frontend && bun install --frozen-lockfile && bun run lint && bun run typecheck && NEXT_PUBLIC_API_URL=https://www.guezelwebdesign.com/api/v1 bun run build"
     },
     {
       "ad": "Panel denetimleri ve derlemesi",

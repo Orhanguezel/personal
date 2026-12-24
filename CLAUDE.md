@@ -38,8 +38,8 @@ Meta isletme dogrulamasi bu yuzden reddedildi ("Resmi isletme adinizin internet
 sitesinde yer almasi gerekir").
 
 `scripts/deploy-yerel.sh` bunu her kurulum icin ayri yapar: sunucudan o kurulumun
-`.env` dosyalarini alir, `API_BASE=<o kurulumun API'si> bun run build:deploy` ile
-YERELDE derler, ciktiyi o kuruluma gonderir. Ayni `.next` iki siteye gitmez.
+`.env` ayarini okur, `API_BASE=<o kurulumun API'si> bun run build:deploy` ile
+isci bilgisayarda derler, ciktiyi o kuruluma gonderir. Ayni `.next` iki siteye gitmez.
 
 Uretici, `company_brand.legal` blogu yoksa uyarir — footer kunyesi o kurulumda
 basilmaz. Gorunur resmi unvan Meta dogrulamasi ve TTK m.39 icin zorunludur.
@@ -58,11 +58,11 @@ Sunucu (`orhan@72.61.23.36`) 1 vCPU / 3.9 GB RAM ve 7 canli siteyi tasiyor. Sunu
 
 **Kural:**
 
-- **Yayin yalniz:** `bash scripts/deploy-yerel.sh` — origin/main'i yerel worktree'de
-  (`../.build-guezelwebdesign`) derler, rsync ile gonderir, sunucuda yalniz `.next`
+- **Yayin yalniz:** `bash scripts/deploy-yerel.sh` — origin/main'i secili isci
+  bilgisayarda (`lola-site-derle`) derler, rsync ile gonderir, sunucuda yalniz `.next`
   takasi + `pm2 restart` + saglik kontrolu yapar; gecmezse `.next.prev`'e geri doner.
   - `APPS="frontend admin_panel backend"` (varsayilan `frontend`), `TREES="gwd gzl"`,
-    `BUILD_ONLY=1` yalniz yerel derleme.
+    `BUILD_ONLY=1` yalniz derleme; `DEPLOY_HOST` sunucunun ssh adidir, zorunludur.
 - **Sunucuda yasak:** `bun run build`, `build:deploy`, `next build`, `tsc`, `bun test`,
   Playwright/Chromium, lighthouse. Sunucuda `/etc/vps-guezel-derleme-yasak` varken build
   betikleri kendiliginden durur (`scripts/derleme-kilidi.mjs`); kilidi asma, isaret
