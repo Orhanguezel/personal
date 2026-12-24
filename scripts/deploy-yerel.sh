@@ -14,7 +14,7 @@ BASE=/var/www/vps-guezel
 MODE="${1:-yayin}"
 case "$MODE" in yayin|--yalniz-dene|--geri) ;; *) echo "Bilinmeyen seçenek: $MODE" >&2; exit 64 ;; esac
 [[ "$HOST" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]] || { echo "Geçersiz sunucu adı" >&2; exit 64; }
-gate() { "$REPO/../../calisma-plani/yayin-kapisi" "${LOLA_ARAC:?LOLA_ARAC gerekli}" >/dev/null; }
+gate() { "$REPO/../../calisma-plani/yayin-kapisi" "${LOLA_ARAC:?LOLA_ARAC gerekli}" "$HOST" >/dev/null; }
 remote() { ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=30 "$HOST" "$@"; }
 tree_dir() { case "$1" in gwd) echo guezelwebdesign ;; gzl) echo gzlteknoloji-site ;; esac; }
 
