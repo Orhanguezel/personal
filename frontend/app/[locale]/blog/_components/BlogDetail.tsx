@@ -166,7 +166,7 @@ export default function BlogDetail({ locale, slug, initialPost = null, initialHt
 
   const rawHtml = useMemo(() => extractHtmlFromPost(post), [post]);
   const html = useMemo(
-    () => initialHtmlForSlug || sanitizeBlogHtml(rawHtml),
+    () => (initialHtmlForSlug || sanitizeBlogHtml(rawHtml)).replace(/<(\/?)h1(?=[\s>])/gi, '<$1h2'),
     [initialHtmlForSlug, rawHtml],
   );
 
@@ -219,7 +219,7 @@ export default function BlogDetail({ locale, slug, initialPost = null, initialHt
 
                 {!detailLoading && !showNotFound && !showError && (
                   <>
-                    <h3 className="ds-3 mt-3 mb-4 text-dark">{title}</h3>
+                    <h1 className="ds-3 mt-3 mb-4 text-dark">{title}</h1>
                     <p className="text-300 fs-5 mb-0">{summary}</p>
                   </>
                 )}
@@ -307,7 +307,7 @@ export default function BlogDetail({ locale, slug, initialPost = null, initialHt
         <div className="container border-top pt-80 pb-80">
           <div className="row">
             <div className="d-md-flex align-items-center">
-              <h1 className="text-300">{copy.related_title}</h1>
+              <h2 className="text-300">{copy.related_title}</h2>
               <Link href={blogListHref} className="btn btn-gradient ms-auto">
                 {copy.view_more_label}
                 <i className="ri-arrow-right-line" />

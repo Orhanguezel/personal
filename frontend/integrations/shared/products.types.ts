@@ -72,6 +72,7 @@ export function normalizeProduct(raw: any): ProductDto {
     raw.specifications && typeof raw.specifications === 'object'
       ? raw.specifications
       : {};
+  const cover = raw.cover_image_url ?? raw.image_url ?? null;
 
   return {
     id: raw.id ?? '',
@@ -83,7 +84,9 @@ export function normalizeProduct(raw: any): ProductDto {
     status: raw.status ?? (raw.is_active ? 'active' : 'draft'),
     is_featured: raw.is_featured ?? 0,
     display_order: raw.display_order ?? raw.order_num ?? 0,
-    cover_image_url: raw.cover_image_url ?? raw.image_url ?? null,
+    cover_image_url: raw.slug === 'tanitio' && cover === '/media/shared/products/sozial.webp'
+      ? '/media/shared/portfolio/tanitio/kapak-1600x900.webp'
+      : cover,
     gallery: safeJsonArray(raw.gallery ?? raw.images),
     demo_url: raw.demo_url ?? specifications.demo_url ?? null,
     download_url: raw.download_url ?? null,

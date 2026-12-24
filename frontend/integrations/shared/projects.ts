@@ -426,6 +426,20 @@ function parseCaseStudyBlock(
   };
 }
 
+function normalizeProjectHtml(html: string): string {
+  // Some older case studies appended a serialized HTML block to existing markup.
+  return html.replace(
+    /(^|<\/[a-z][\w-]*>\s*)(\{"html"\s*:\s*"(?=<[a-z])(?:[^"\\]|\\[\s\S])*"\s*\})\s*$/i,
+    (_match, precedingTag: string, block: string) => {
+      try {
+        return precedingTag + JSON.parse(block).html;
+      } catch {
+        return _match;
+      }
+    },
+  );
+}
+
 export function parseProjectContent(
   input: Project["content"],
 ): NormalizedProjectContent {
@@ -447,7 +461,7 @@ export function parseProjectContent(
   if (typeof input === "object") {
     const obj = input as ProjectContentJson;
     return {
-      html: typeof obj.html === "string" ? obj.html : "",
+      html: typeof obj.html === "string" ? normalizeProjectHtml(obj.html) : "",
       description: typeof obj.description === "string" ? obj.description : null,
       localized_category:
         typeof obj.localized_category === "string"
@@ -491,7 +505,7 @@ export function parseProjectContent(
     }
 
     // raw html
-    return { ...empty, html: s };
+    return { ...empty, html: normalizeProjectHtml(s) };
   }
 
   return empty;

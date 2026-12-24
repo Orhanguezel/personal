@@ -2,33 +2,30 @@ import Link from 'next/link';
 import Image from 'next/image';
 import type { ProductDto } from '@/integrations/shared/products.types';
 import { localizePath } from '@/i18n/routes';
+import ShowcaseNav from '@/components/content/ShowcaseNav';
+import styles from '@/components/content/showcase.module.css';
+import { shouldUnoptimizeImage } from '@/utils/nextImage';
 
 const COPY = {
   tr: {
-    badge: 'SaaS Ürünleri',
-    title: 'İşinizi büyüten dijital ürünler',
-    intro: 'Otomasyon, veri analizi ve yapay zekâ odaklı platformlarımızı keşfedin.',
+    title: 'Yazılım ürünlerimiz',
+    intro: 'Pazarlama, ihracat, üretim ve müşteri yönetimi için geliştirdiğimiz platformları keşfedin.',
     details: 'Ürünü incele',
     demo: 'Canlı demo',
-    featured: 'Öne çıkan',
     empty: 'Henüz yayınlanmış bir SaaS ürünü bulunmuyor.',
   },
   de: {
-    badge: 'SaaS-Produkte',
-    title: 'Digitale Produkte für Ihr Wachstum',
-    intro: 'Entdecken Sie unsere Plattformen für Automatisierung, Datenanalyse und KI.',
+    title: 'Unsere Softwareprodukte',
+    intro: 'Entdecken Sie unsere Plattformen für Marketing, Export, Produktion und Kundenmanagement.',
     details: 'Produkt ansehen',
     demo: 'Live-Demo',
-    featured: 'Empfohlen',
     empty: 'Derzeit sind keine SaaS-Produkte veröffentlicht.',
   },
   en: {
-    badge: 'SaaS Products',
-    title: 'Digital products built for growth',
-    intro: 'Explore our platforms for automation, data analysis, and artificial intelligence.',
+    title: 'Our software products',
+    intro: 'Explore our platforms for marketing, exports, production, and customer management.',
     details: 'View product',
     demo: 'Live demo',
-    featured: 'Featured',
     empty: 'There are no published SaaS products yet.',
   },
 } as const;
@@ -43,70 +40,56 @@ export default function ProductsClient({
   const baseLocale = locale.startsWith('tr') ? 'tr' : locale.startsWith('de') ? 'de' : 'en';
   const copy = COPY[baseLocale];
   const items = initialItems.filter((product) => product.slug && product.status === 'active');
+  const featured = items.find(product => Number(product.is_featured) === 1 && product.cover_image_url);
+  const ordered = featured ? [featured, ...items.filter(product => product !== featured)] : items;
 
   return (
-    <section className="section-products pt-120 pb-150">
+    <section className={`section-products pb-150 ${styles.scope}`}>
       <div className="container">
-        <div className="text-center mb-8">
-          <span className="btn btn-tag fadeInUp">{copy.badge}</span>
-          <h1 className="ds-3 mt-3 mb-4 text-dark fw-bold">{copy.title}</h1>
-          <p className="fs-5 text-300 mb-0 mx-auto" style={{ maxWidth: '720px' }}>
-            {copy.intro}
-          </p>
-        </div>
-
-        {items.length > 0 ? (
-          <div className="row g-4">
-            {items.map((product, idx) => {
+        <ShowcaseNav locale={locale} current="products" />
+        <header className={styles.hero}><h1>{copy.title}</h1><p>{copy.intro}</p></header>
+        {ordered.length > 0 ? (
+          <div className={styles.grid}>
+            {ordered.map(product => {
               const href = `/${locale}${localizePath(locale, `/products/${product.slug}`)}`;
-              const imgSrc = product.cover_image_url || `/assets/imgs/work/img-${(idx % 4) + 1}.webp`;
+              const isLead = product === featured;
+              const image = product.cover_image_url;
 
               return (
-                <div key={product.id} className="col-lg-4 col-md-6">
-                  <article className="card border-0 shadow-sm h-100 card-hover overflow-hidden">
-                    <Link href={href} className="position-relative d-block" style={{ height: '240px' }}>
+                  <article key={product.id} className={`${styles.card}${isLead ? ` ${styles.feature}` : ''}`}>
+                    {image && <Link href={href} prefetch={false} className={styles.media}>
                       <Image
-                        src={imgSrc}
-                        alt={product.title || copy.badge}
-                        fill
-                        className="object-fit-cover"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        src={image}
+                        alt={product.title ?? ''}
+                        width={1600} height={900}
+                        sizes={isLead ? '(max-width: 639px) 100vw, 60vw' : '(max-width: 639px) 100vw, (max-width: 991px) 50vw, 33vw'}
+                        preload={isLead}
+                        unoptimized={shouldUnoptimizeImage(image)}
                       />
-                      {product.is_featured === 1 && (
-                        <span className="badge bg-warning text-dark position-absolute top-0 end-0 m-3">
-                          {copy.featured}
-                        </span>
-                      )}
-                    </Link>
-                    <div className="card-body d-flex flex-column p-4">
-                      <span className="text-uppercase text-primary-1 fs-7 fw-semibold mb-2">
-                        {product.category}
-                      </span>
-                      <Link href={href} className="text-decoration-none">
-                        <h2 className="h4 fw-bold text-dark mb-3">{product.title}</h2>
-                      </Link>
-                      <p className="text-300 mb-4">{product.description || product.subtitle}</p>
+                    </Link>}
+                    <div className={styles.body}>
+                      {product.category && <span className={styles.category}>{product.category}</span>}
+                      <h2><Link href={href} prefetch={false}>{product.title}</Link></h2>
+                      <p>{product.subtitle || product.description}</p>
 
                       {product.tags && product.tags.length > 0 && (
-                        <div className="d-flex flex-wrap gap-2 mb-4">
+                        <ul className={styles.tags}>
                           {product.tags.slice(0, 4).map((tag) => (
-                            <span key={tag} className="badge bg-light text-dark border">
-                              {tag}
-                            </span>
+                            <li key={tag}>{tag}</li>
                           ))}
-                        </div>
+                        </ul>
                       )}
 
-                      <div className="d-flex flex-wrap gap-2 mt-auto">
-                        <Link href={href} className="btn btn-primary flex-grow-1 justify-content-center">
-                          {copy.details} <i className="ri-arrow-right-line" />
+                      <div className={styles.actions}>
+                        <Link href={href} prefetch={false} className="btn btn-primary">
+                          {copy.details} <i className="ri-arrow-right-line" aria-hidden="true" />
                         </Link>
                         {product.demo_url && (
                           <a
                             href={product.demo_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="btn btn-outline-secondary"
+                            className={`btn btn-outline-secondary ${styles.secondary}`}
                           >
                             {copy.demo}
                           </a>
@@ -114,7 +97,6 @@ export default function ProductsClient({
                       </div>
                     </div>
                   </article>
-                </div>
               );
             })}
           </div>

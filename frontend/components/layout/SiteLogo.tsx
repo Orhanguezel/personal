@@ -105,14 +105,14 @@ const SiteLogo: React.FC<SiteLogoProps> = ({
       trimStr(media.alt) ||
       SITE_MEDIA_FALLBACKS.brandName ||
       'Site Logo';
-    const finalSizes = trimStr(sizes) || '(max-width: 992px) 120px, 160px';
-
     const hasWordmark = finalW / finalH >= 2.4;
+    const finalSizes = hasWordmark ? `${finalW}px` : trimStr(sizes) || '(max-width: 992px) 120px, 160px';
 
     return { finalSrc, finalW, finalH, finalAlt, finalSizes, hasWordmark };
   }, [overrideSrc, media.url, media.width, media.height, media.alt, alt, sizes]);
 
-  const unoptimized = shouldBypassNextImageOptimizer(resolved.finalSrc);
+  const uploadedRaster = typeof resolved.finalSrc === 'string' && /^\/uploads\/site-media\/[^?#]+\.(?:png|webp|jpe?g)$/i.test(resolved.finalSrc);
+  const unoptimized = !uploadedRaster && shouldBypassNextImageOptimizer(resolved.finalSrc);
 
   // stable class for CSS-based aspect-ratio fixes
   const imgClassName = cx('site-logo-img', className);

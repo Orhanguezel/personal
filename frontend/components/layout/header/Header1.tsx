@@ -7,19 +7,21 @@ import { usePathname } from "next/navigation";
 import { useStaticSiteSetting } from "@/utils/staticSiteSettings";
 import { pickSocialUrl, resolveLocaleForApi, resolveLocaleForLinks } from "@/integrations/shared";
 import Menu from "../Menu";
-import MobileMenu from "../MobileMenu";
 import OffCanvas from "../OffCanvas";
 import SiteLogo from "../SiteLogo";
 import { useSiteMedia } from "../siteAssets";
 import LocaleSwitcher from "../LocaleSwitcher";
+import { copy as cartCopy } from "@/components/website-offer/copy";
+import { websiteAccountPath, websiteCartPath } from "@/components/website-offer/websiteCart";
 
-export default function Header1({ scroll, isMobileMenu, handleMobileMenu, isOffCanvas, handleOffCanvas }: any) {
+export default function Header1({ scroll, handleMobileMenu, isOffCanvas, handleOffCanvas }: any) {
     const pathname = usePathname() || "/";
     const localeForLinks = useMemo(() => resolveLocaleForLinks(pathname, "de"), [pathname]);
     const localeForApi = useMemo(() => resolveLocaleForApi(pathname), [pathname]);
 
     const { brandName, brandShort } = useSiteMedia({ locale: localeForApi ?? localeForLinks });
     const brandLabel = brandShort || brandName;
+    const commerce = cartCopy[localeForLinks as keyof typeof cartCopy] ?? cartCopy.en;
 
     const { value: socialsRowValue } = useStaticSiteSetting({
         key: "socials",
@@ -43,7 +45,7 @@ export default function Header1({ scroll, isMobileMenu, handleMobileMenu, isOffC
                     <a href="#" className="navbar-menu p-4 text-center square-100 menu-tigger icon_80 icon-shape d-none d-md-flex" data-bs-target=".offCanvas__info" aria-controls="offCanvas__info" onClick={handleOffCanvas} aria-label="Open menu">
                         <i className="ri-menu-2-line" />
                     </a>
-                    <div className="container py-3 px-0">
+                    <div className="container site-header-content py-3 px-0">
                         <Link className="navbar-brand d-flex main-logo align-items-center ms-lg-0 ms-md-5 ms-3" href={`/${localeForLinks}`}>
                             <SiteLogo className="me-2" alt={brandName} sizes="32px" />
                             {brandLabel !== 'GZL Teknoloji' && <span className="fs-4 ms-2">{brandLabel}</span>}
@@ -82,6 +84,12 @@ export default function Header1({ scroll, isMobileMenu, handleMobileMenu, isOffC
                                     </a>
                                 ) : null}
                             </div>
+                            <Link prefetch={false} href={websiteCartPath(localeForLinks)} className="d-none d-md-inline-flex align-items-center ms-3 fs-5" aria-label={commerce.cart}>
+                                <i className="ri-shopping-cart-2-line" aria-hidden="true" />
+                            </Link>
+                            <a href={websiteAccountPath(localeForLinks)} className="d-none d-md-inline-flex align-items-center ms-3 fs-5" aria-label={commerce.account}>
+                                <i className="ri-user-3-line" aria-hidden="true" />
+                            </a>
                             <div className="burger-icon burger-icon-white border rounded-3" onClick={handleMobileMenu} role="button" tabIndex={0} aria-label="Toggle navigation menu">
                                 <span className="burger-icon-top" />
                                 <span className="burger-icon-mid" />
@@ -93,7 +101,6 @@ export default function Header1({ scroll, isMobileMenu, handleMobileMenu, isOffC
                 </nav>
                 {/* offCanvas-menu */}
                 <OffCanvas isOffCanvas={isOffCanvas} handleOffCanvas={handleOffCanvas} />
-                <MobileMenu isMobileMenu={isMobileMenu} handleMobileMenu={handleMobileMenu} />
             </header>
         </>
     );

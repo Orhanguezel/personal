@@ -1,0 +1,53 @@
+.plans { padding: clamp(42px,6vw,90px) 0; scroll-margin-top: 85px; border-bottom: 1px solid var(--tc-neutral-800); }
+.package { color: #fff; background: #2b3239; border-radius: 9px; display: grid; grid-template-columns: .95fr 1.15fr 1fr; align-items: center; gap: clamp(24px,3vw,52px); padding: 34px clamp(24px,3vw,44px); font-size: 15px; line-height: 1.5; }
+.package h2 { color: inherit; margin: 0 0 8px; font: 400 clamp(29px,2.4vw,36px)/1.15 Georgia,serif; letter-spacing: -.025em; }
+.package p, .package small { color: #e2e7ec; font-size: 1em; margin: 0; }
+.package small { font-size: 13px; display: block; margin-top: 6px; }
+.package ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 9px; }
+.package li { display: flex; gap: 8px; align-items: baseline; }
+.package li::before { content: '✓'; border-radius: 50%; text-align: center; background: #e1e4e6; color: #273038; font: bold 12px/18px sans-serif; flex: 0 0 18px; }
+.package a[href="#site-temalari"] { display: inline-block; margin-top: 18px; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.package a[href="#site-temalari"]:hover { color: #c4d5ff; }
+.package > div > div > div { font: 400 clamp(36px,3.35vw,52px)/1.15 Georgia,serif; letter-spacing: -.03em; margin-top: 8px; }
+.package > div > div > div span { font: 15px/1.3 sans-serif; letter-spacing: 0; }
+.options { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 14px 0 18px; }
+.options label { display: flex; align-items: center; gap: 7px; color: white; font-size: 14px; cursor: pointer; }
+.options input { margin: 0; accent-color: #3959ff; width: 18px; height: 18px; }
+.plans .buy { display: block; text-align: center; border-radius: 4px; font-weight: 600; background: #3754ed; padding: 13px 15px; color: #fff; }
+.plans .buy:hover { background: #2743d6; }
+.header { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin: 60px 0 28px; scroll-margin-top: 110px; }
+.header h2 { font-size: clamp(30px,3vw,46px); letter-spacing: -.035em; color: var(--tc-neutral-0); margin: 0 0 8px; }
+.header p { margin: 0; color: var(--tc-neutral-300); }
+.header select, .more { font: inherit; padding: 12px; color: var(--tc-neutral-100); background: var(--tc-bg-1); border: 1px solid var(--tc-neutral-600); border-radius: 5px; max-width: 100%; }
+.grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 24px; }
+.grid article { background: var(--tc-bg-1); border: 1px solid var(--tc-neutral-800); border-radius: 8px; overflow: hidden; }
+.cover { display: block; width: 100%; border: 0; padding: 0; background: var(--tc-bg-3); }
+.cover img { display: block; width: 100%; height: auto; }
+.details { border-top: 1px solid var(--tc-neutral-800); padding: 18px 22px 10px; }
+.details h3 { font-size: 21px; margin: 6px 0 12px; letter-spacing: -.02em; color: var(--tc-neutral-0); }
+.details small { color: var(--tc-neutral-300); }
+.actions { border-top: 1px solid var(--tc-neutral-800); display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+.actions a, .actions button { padding: 12px 0; border: 0; background: none; font-weight: 600; color: var(--home-link); }
+.actions a:hover, .actions button:hover { text-decoration: underline; }
+.actions button { color: var(--tc-neutral-100); }
+.more { display: block; margin: 32px auto 0; padding-inline: 24px; }
+.more:hover { color: var(--home-link); }
+.modal { margin: auto; padding: 0; border: 0; width: 96vw; height: 94dvh; max-width: 1600px; border-radius: 8px; background: #fff; }
+.modal[open] { display: flex; flex-direction: column; }
+.modal::backdrop { background: #101725cc; }
+.modal > div { padding: 10px 14px; display: flex; align-items: center; gap: 12px; font-size: 14px; color: #19212c; }
+.modal > div strong { margin-right: auto; }
+.modal > div .buy { padding: 10px 13px; white-space: nowrap; }
+.modal > div button { border: none; background: transparent; padding: 6px; color: #19212c; font: 28px/1 sans-serif; }
+.modal iframe { width: 100%; flex: 1; border: none; }
+@media (max-width: 1100px) {
+  .package, .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .package > div:first-child { grid-column: 1 / -1; }
+  .header { flex-direction: column; align-items: start; }
+}
+@media (max-width: 760px) {
+  .package, .grid { grid-template-columns: 1fr; }
+  .package { padding: 26px 21px; }
+  .header { margin-top: 40px; }
+  .modal > div { gap: 6px; padding: 8px; }
+}

@@ -74,6 +74,7 @@ web_modules/
 docs/secret.md
 secret.md
 **/secret.md
+client_secret_*.json
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache
@@ -184,3 +185,14 @@ docs/
 /LINKEDIN_KURULUM_OTURUM_*.md
 /GEO-AUDIT-REPORT-guezelwebdesign.md
 frontend/IMPROVEMENT_PLAN.md
+
+# GZL private project manifest
+project.portfolio.private.json
+
+# Çalışma çıktıları ve CRM eşitlemesinin yazdığı görseller
+/output/
+/.playwright-cli/
+/backend/uploads/integrations/
+
+# Depo herkese açık; iç proje kaydı yalnız bu bilgisayarda durur
+/project.portfolio.json

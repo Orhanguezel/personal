@@ -30,7 +30,7 @@ Sitenin en yüksek iş değerli kümesi. Rekabet yüksek ama uzun kuyruk + yerel
 
 ## Küme B — Sosyal Medya Yönetimi (abonelik gücü) 🎯 P0/P1
 
-Orhan'ın aktif retainer alanı (AuroraGlobal, ekosistem sosyal medya paneli). Aylık gelir kanalı → yüksek iş değeri.
+Orhan'ın aktif retainer alanı (AuroraGlobal, Tanitio paneli). Aylık gelir kanalı → yüksek iş değeri.
 
 | Anahtar kelime | Niyet | Talep | Rekabet | Hedef sayfa | Öncelik |
 |---|---|---|---|---|---|

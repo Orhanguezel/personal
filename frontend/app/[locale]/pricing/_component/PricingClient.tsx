@@ -14,6 +14,8 @@ import {
 } from '@/utils/pricingDisplay';
 import { localizePath } from '@/i18n/routes';
 import { SUPPORTED_LOCALES } from '@/i18n/config';
+import ShowcaseNav from '@/components/content/ShowcaseNav';
+import styles from '@/components/content/showcase.module.css';
 
 export type Props = {
   locale: string;
@@ -73,22 +75,12 @@ function planGroupTitle(key: string, locale: string): string {
   return dictionary[key] || key;
 }
 
-function pricingUiLabel(locale: string, key: 'packages' | 'productDetails'): string {
-  const labels = {
-    tr: { packages: 'Paketler', productDetails: 'Ürün detaylarını incele' },
-    de: { packages: 'Pakete', productDetails: 'Produktdetails ansehen' },
-    en: { packages: 'Packages', productDetails: 'View product details' },
-  } as const;
-  const language = locale.startsWith('tr') ? 'tr' : locale.startsWith('de') ? 'de' : 'en';
-  return labels[language][key];
-}
-
-function productSlugForPlanGroup(key: string): string | null {
-  if (key === 'social-platform') return 'sosyal-medya-platformu';
-  if (key === 'export-radar') return 'ihracat-radari';
-  if (key === 'geoserra') return 'geoserra';
-  return null;
-}
+const groupOrder = ['ecommerce', 'social-service', 'care', 'social-platform', 'export-radar', 'geoserra', 'amozon', 'other'];
+const packageLabels = {
+  tr: { groups: 'Paket kategorileri', inquire: 'Paket hakkında bilgi al' },
+  de: { groups: 'Paketkategorien', inquire: 'Paket anfragen' },
+  en: { groups: 'Package categories', inquire: 'Ask about this package' },
+};
 
 export default function PricingClient({
   locale,
@@ -98,6 +90,7 @@ export default function PricingClient({
   initialFxRates,
 }: Props) {
   const copy = initialCopy;
+  const packageCopy = packageLabels[locale as keyof typeof packageLabels] ?? packageLabels.en;
 
   const [fxRates, setFxRates] = useState<{
     TRY: number;
@@ -178,9 +171,14 @@ export default function PricingClient({
     const grouped = new Map<string, PricingPlan[]>();
     for (const plan of plans) {
       const key = planGroupKey(plan.code);
-      grouped.set(key, [...(grouped.get(key) ?? []), plan]);
+      const entries = grouped.get(key);
+      if (entries) entries.push(plan);
+      else grouped.set(key, [plan]);
     }
-    return [...grouped.entries()];
+    return groupOrder.flatMap(key => {
+      const entries = grouped.get(key);
+      return entries ? [{ key, entries }] : [];
+    });
   }, [plans]);
 
   const faqs = useMemo(() => {
@@ -223,28 +221,24 @@ export default function PricingClient({
 
   return (
     <>
-      <section className="section-pricing-1 pt-130 pb-150">
+      <section className={`section-pricing-1 pb-150 ${styles.scope}`}>
         <div className="container">
           <div className="row">
-            <div className="col-lg-10 mx-lg-auto mb-8">
-              <div className="text-center">
-                <Link href={contactHref} className="btn btn-gradient d-inline-block text-uppercase">
-                  {copy.badge}
-                </Link>
-
-                <h3
-                  className="ds-3 mt-3 mb-4 text-dark"
+            <div className="col-12 mx-lg-auto mb-8">
+              <ShowcaseNav locale={locale} current="pricing" />
+              <header className={styles.hero}>
+                <h1
                   dangerouslySetInnerHTML={{ __html: sanitizeHtml(copy.title_html) }}
                 />
-
-                <p
-                  className="text-300 fs-5 mb-0"
-                  dangerouslySetInnerHTML={{ __html: sanitizeHtml(copy.intro_html) }}
-                />
-                <p className="text-300 fs-7 mt-3 mb-0 opacity-75">{fxDisclaimer(locale)}</p>
-              </div>
-
-              <div className="mt-8">
+                <p dangerouslySetInnerHTML={{ __html: sanitizeHtml(copy.intro_html) }} />
+                <p className="fs-7 mt-3">{fxDisclaimer(locale)}</p>
+              </header>
+              {!isBusy && !hasError && planGroups.length > 1 && (
+                <nav className={styles.index} aria-label={packageCopy.groups}>
+                  {planGroups.map(({ key }) => <a key={key} href={`#paket-${key}`}>{planGroupTitle(key, locale)}</a>)}
+                </nav>
+              )}
+              <div className="mt-6">
                 {isBusy && (
                   <div className="col">
                     <p className="text-300 fs-5 mb-0 text-center">{copy.loading}</p>
@@ -265,45 +259,35 @@ export default function PricingClient({
 
                 {!isBusy &&
                   !hasError &&
-                  planGroups.map(([groupKey, groupPlans]) => (
-                    <section className="pricing-plan-group mb-9" key={groupKey}>
+                  planGroups.map(({ key: groupKey, entries: groupPlans }) => (
+                    <section id={`paket-${groupKey}`} className={`pricing-plan-group mb-9 ${styles.group}`} key={groupKey}
+                      aria-labelledby={`paket-baslik-${groupKey}`}>
                       <div className="text-center mb-5">
-                        <span className="text-uppercase text-primary-1 fs-7 fw-semibold">
-                          {pricingUiLabel(locale, 'packages')}
-                        </span>
-                        <h2 className="text-dark mt-2 mb-0">{planGroupTitle(groupKey, locale)}</h2>
-                        {productSlugForPlanGroup(groupKey) && (
-                          <Link
-                            href={`/${locale}${localizePath(locale, `/products/${productSlugForPlanGroup(groupKey)}`)}`}
-                            className="d-inline-flex align-items-center gap-1 mt-3 text-primary-1 fw-semibold"
-                          >
-                            {pricingUiLabel(locale, 'productDetails')}
-                            <i className="ri-arrow-right-line" />
-                          </Link>
-                        )}
+                        <h2 id={`paket-baslik-${groupKey}`} className="mt-2 mb-0">{planGroupTitle(groupKey, locale)}</h2>
                       </div>
                       <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 justify-content-center">
                         {groupPlans.map((p) => {
-                          const ctaHref = localizeCtaHref(p.cta_href);
-                          const ctaLabel = p.cta_label || copy.cta_default_label;
+                          const useContact = /^https?:\/\/(?:sosial\.tarvista\.com|(?:www\.)?geoserra\.com)(?:\/|$)/i.test(p.cta_href ?? '');
+                          const ctaHref = localizeCtaHref(useContact
+                            ? `/contact?paket=${encodeURIComponent(p.code)}` : p.cta_href);
+                          const ctaLabel = useContact ? packageCopy.inquire : p.cta_label || copy.cta_default_label;
                           const features = safeArr<string>(p.features);
                           const { text: priceText } = displayPriceForPlan(p, locale, fxRates);
 
                           return (
                             <div className="col pricing-plan-col" key={p.id}>
-                              <div className="card-pricing-1 p-6 rounded-4 h-100 d-flex flex-column">
-                                <span className="text-uppercase fs-7">{p.badge || p.code}</span>
-                                <h4 className="mt-3 mb-3 text-dark">{p.title || p.code}</h4>
-                                <h3 className="ds-3 fw-medium text-primary-1 mb-5 d-flex flex-wrap align-items-baseline gap-2">
+                              <div className={`card-pricing-1 p-6 rounded-4 h-100 d-flex flex-column ${styles.priceCard}`}>
+                                <h3 className="h4 mt-2 mb-3">{p.title || p.code}</h3>
+                                <p className={`h2 fw-medium mb-4 d-flex flex-wrap align-items-baseline gap-2 ${styles.price}`}>
                                   <span>{priceText}</span>
-                                  <span className="text-300 fs-6 fw-normal">
+                                  <span className={`fs-6 fw-normal ${styles.priceUnit}`}>
                                     {unitLabelForLocale(p.price_unit, locale)}
                                   </span>
-                                </h3>
+                                </p>
                                 <ul className="ps-3 border-top border-600 pt-5 mb-auto">
                                   {features.map((f, idx) => (
                                     <li key={`${p.id}-f-${idx}`}>
-                                      <p className="text-300 mb-2">{f}</p>
+                                      <p className="mb-2">{f}</p>
                                     </li>
                                   ))}
                                 </ul>

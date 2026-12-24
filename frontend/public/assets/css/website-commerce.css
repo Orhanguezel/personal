@@ -1,0 +1,37 @@
+.website-commerce {
+  --commerce-bg: #fff;
+  --commerce-header: #f7f6fa;
+  --commerce-surface: #f7f6fa;
+  --commerce-inset: #fff;
+  --commerce-text: #1f1f24;
+  --commerce-muted: #565662;
+  --commerce-line: #d9d6e2;
+  --commerce-accent: #6444df;
+  --commerce-action: #6949e6;
+  --commerce-action-hover: #5836d2;
+  --commerce-tint: #efebff;
+  --commerce-danger: #9c2635;
+  --commerce-radius: 14px;
+  --commerce-width: 1160px;
+  color: var(--commerce-text);
+}
+
+[data-bs-theme='dark'] .website-commerce {
+  --commerce-bg: #1f1f24;
+  --commerce-header: #25252f;
+  --commerce-surface: #272730;
+  --commerce-inset: #23232a;
+  --commerce-text: #f5f3fa;
+  --commerce-muted: #c1bdcc;
+  --commerce-line: #494650;
+  --commerce-accent: #a48cff;
+  --commerce-action: #6949e6;
+  --commerce-action-hover: #5836d2;
+  --commerce-tint: #372b53;
+  --commerce-danger: #ffb8bf;
+}
+
+.website-commerce :focus-visible {
+  outline: 2px solid var(--commerce-accent);
+  outline-offset: 3px;
+}

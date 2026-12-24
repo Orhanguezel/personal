@@ -48,8 +48,48 @@
   }
 }
 
-/* Keep the theme control inside the German brand header at narrow widths. */
+.offCanvas__logo img.site-logo-img { width: auto; }
+
+.work-detail-prose,
+.work-detail-prose :is(p, li, blockquote, figcaption, td, th, pre, code) {
+  color: var(--tc-neutral-100);
+}
+
+.work-detail-prose a {
+  color: var(--tc-neutral-0);
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+
+.btn.portfolio-show-more {
+  --bs-btn-color: var(--tc-neutral-0);
+  --bs-btn-border-color: var(--tc-neutral-300);
+  --bs-btn-hover-color: var(--tc-bg-1);
+  --bs-btn-hover-bg: var(--tc-neutral-0);
+  --bs-btn-hover-border-color: var(--tc-neutral-0);
+}
+
+[data-bs-theme=dark] .footer-newsletter-submit {
+  background: #6545cb !important;
+  border-color: #6545cb !important;
+}
+
+[data-bs-theme=dark] .footer-newsletter-submit:hover,
+[data-bs-theme=dark] .footer-newsletter-submit:focus {
+  background: #fff !important;
+  border-color: #fff !important;
+}
+
+@media (max-width: 991.98px) {
+  .site-header-content .burger-icon { position: relative; inset: auto; flex: 0 0 40px; }
+}
+
 @media (max-width: 767px) {
+  .navbar > .site-header-content { flex: 1 1 0; min-width: 0; }
+  .site-header-content .navbar-brand { min-width: 0; }
+  .site-header-content .navbar-brand span { overflow: hidden; text-overflow: ellipsis; }
+  .site-header-content .navbar-brand .site-logo-img { flex: none; max-width: 48vw; }
+  .site-header-content .navbar-social { flex: none; margin-inline-end: 8px !important; padding-inline-end: 0 !important; }
   header .dark-light-switcher {
     width: 44px !important;
     min-width: 44px !important;

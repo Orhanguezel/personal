@@ -5,6 +5,10 @@
 import Layout from "@/components/layout/Layout";
 import { normalizeLocaleParam, unwrapRouteParams } from "@/i18n/localeParam";
 import WorkSingleClient from "../_component/WorkSingle.client";
+import PortfolioReview from "@/components/content/PortfolioReview";
+import { portfolioReviews } from "@/components/content/portfolioReviews.server";
+import { portfolioServiceDetails } from "@/components/content/portfolioServiceDetails.server";
+import showcaseStyles from "@/components/content/showcase.module.css";
 import RelatedServices from "./_components/RelatedServices";
 import {
   getProjectSeoPageBySlug,
@@ -101,6 +105,8 @@ export default async function WorkSinglePage({
     : null;
 
   const crumbTitle = project?.title?.trim() || slug;
+  const portfolioReview = portfolioReviews[project.id];
+  const serviceDetails = portfolioServiceDetails[project.id];
 
   return (
     <Layout headerStyle={1} footerStyle={1}>
@@ -114,7 +120,12 @@ export default async function WorkSinglePage({
       {creativeWorkJsonLd && (
         <JsonLd data={creativeWorkJsonLd} id="creative-work" />
       )}
-      <WorkSingleClient locale={safeLocale} initialProject={project} />
+      <WorkSingleClient locale={safeLocale} initialProject={project} serviceDetails={serviceDetails?.[safeLocale] ?? serviceDetails?.en} />
+      {portfolioReview && (
+        <section className={`container mb-5 ${showcaseStyles.scope}`}>
+          <PortfolioReview review={portfolioReview} locale={safeLocale} showLabel />
+        </section>
+      )}
 
       {/* Proje -> ayni kategorideki hizmetler (kategori tek baglayici alan). */}
       <RelatedServices

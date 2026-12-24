@@ -55,8 +55,8 @@ Varsayılan local portlar: backend `8044`, frontend `3044`, admin panel `3045`.
 
 ## Deploy Runbook
 
-Kalite kapıları `yerel-ci.json` ile işçi bilgisayarda çalışır. Canlı yayın yalnız `DEPLOY_HOST=<ssh adı> bash scripts/deploy-yerel.sh` ile yapılır; derleme işçi bilgisayarda çalışır.
+Kalite kapıları `yerel-ci.json` ile işçi bilgisayarda çalışır. Canlı yayın yalnız `LOLA_ARAC=<araç> DEPLOY_HOST=<ssh adı> bash scripts/deploy-yerel.sh` ile yapılır; derleme işçi bilgisayarda çalışır.
 
-Reload sonrasında smoke testler backend health, frontend root, `/de`, `/en`, `/tr`, `/de/services`, `/de/work` ve admin login formunu kontrol eder. Bu adım locale HTML marker'larını ve temel Next.js hata marker'larını doğrulayarak boş/yanlış dil/500 sayfalarının sessiz deploy olmasını engeller.
+Yeni sürüm sunucuda yan portta açılır, site haritasındaki bütün sayfalar canlıyla karşılaştırılır (durum, başlık, asıl adres, h1). Fark ya da hata varsa canlı değişmez; geçişten sonra sorun çıkarsa önceki sürüm geri gelir.
 
 Backend runtime canlıda Bun/Node dist build üzerinden çalışır. Deploy öncesi `.env` değerlerinin gerçek sunucuda güncel olduğundan emin olun; gerçek secret değerleri repoya yazılmaz.

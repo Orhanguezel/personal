@@ -9,7 +9,7 @@ import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
 import { BASE_URL } from '@/integrations/apiBase';
-import { routeFromSegment, localizePath } from '@/i18n/routes';
+import { routeFromSegment, localizePath, publicLocaleOrigin } from '@/i18n/routes';
 import { FALLBACK_LOCALE, SUPPORTED_LOCALES } from '@/i18n/config';
 
 const LOCALE_SET = new Set<string>(SUPPORTED_LOCALES);
@@ -51,8 +51,14 @@ export async function proxy(request: NextRequest) {
   }
 
   if (LOCALE_SET.has(first)) {
+    const route = routeFromSegment(first, segments[1]) || segments[1];
+    if (route === 'cart' && segments.length === 2) {
+      const response = NextResponse.next();
+      response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+      response.headers.set('Cache-Control', 'private, no-store');
+      return response;
+    }
     if (process.env.NEXT_PUBLIC_SHARED_CONTENT === '1') {
-      const route = routeFromSegment(first, segments[1]) || segments[1];
       const kind = (
         {
           work: 'projects',
@@ -64,9 +70,14 @@ export async function proxy(request: NextRequest) {
         } as Record<string, string>
       )[route];
       const host = request.headers.get('host') || '';
-      const target =
-        first === 'tr' ? 'https://gzlteknoloji.com' : 'https://www.guezelwebdesign.com';
+      const target = publicLocaleOrigin(first);
       if (['projects', 'services', 'products', 'blog'].includes(kind) && segments.length === 3) {
+        if (kind === 'products' && /^site-[a-f0-9]{32}$/.test(segments[2])) {
+          const response = NextResponse.next();
+          response.headers.set('X-Robots-Tag', 'noindex, nofollow, noarchive');
+          response.headers.set('Cache-Control', 'private, no-store');
+          return response;
+        }
         const preview = request.cookies.get('content_preview')?.value;
         if (preview) {
           const r = await fetch(`${BASE_URL}/content/preview`, {
@@ -118,7 +129,7 @@ export async function proxy(request: NextRequest) {
       }
       const canonicalPath = '/' + first + (route ? localizePath(first, '/' + route) : '');
       if (
-        (kind || segments.length === 1) &&
+        (kind || route === 'contact' || segments.length === 1) &&
         segments.length <= 2 &&
         (new URL(target).host !== host || pathname !== canonicalPath)
       )

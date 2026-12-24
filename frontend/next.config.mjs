@@ -17,6 +17,7 @@ const ROUTE_SLUGS = JSON.parse(
 const nextConfig = {
   compress: true,
   poweredByHeader: false,
+  assetPrefix: process.env.WEBSITE_SITE_EDITOR_ASSET_PREFIX || undefined,
   reactStrictMode: true,
   outputFileTracingRoot: workspaceRoot,
   turbopack: { root: workspaceRoot },
@@ -137,24 +138,22 @@ const nextConfig = {
       'wiribu-de-lighthouse-100-100-geo-optimizasyonu':
         'wiribu-de-lighthouse-100-100-geo-seo-optimizasyonu',
     };
-    for (const [locale, byRoute] of Object.entries(
-      Object.fromEntries(
-        Object.keys(ROUTE_SLUGS.work ?? {}).map((l) => [l, ROUTE_SLUGS.work[l]]),
-      ),
-    )) {
-      for (const [from, to] of Object.entries(MERGED_PROJECTS)) {
-        if(process.env.NEXT_PUBLIC_SHARED_CONTENT==='1')continue;
-        out.push({
-          source: `/${locale}/${byRoute}/${from}`,
-          destination: `/${locale}/${byRoute}/${to}`,
-          permanent: true,
-        });
-        // Yerellestirme oncesi (Ingilizce) adres de yakalanir.
-        out.push({
-          source: `/${locale}/work/${from}`,
-          destination: `/${locale}/${byRoute}/${to}`,
-          permanent: true,
-        });
+    const projectRedirects = {
+      ...(process.env.NEXT_PUBLIC_SHARED_CONTENT === '1' ? {} : MERGED_PROJECTS),
+      'cok-dilli-b2b-sitesi-geo-seo-lighthouse-analizi':
+        'sultan-defense-cok-dilli-b2b-savunma-tedarik-platformu',
+      'haldefiyat-canli-tarim-fiyatlari-piyasa-analiz-platformu':
+        'hepsihal-hal-fiyatlari-ve-tarim-piyasasi',
+    };
+    for (const [locale, byRoute] of Object.entries(ROUTE_SLUGS.work ?? {})) {
+      for (const [from, to] of Object.entries(projectRedirects)) {
+        for (const route of new Set([byRoute, 'work'])) {
+          out.push({
+            source: `/${locale}/${route}/${from}`,
+            destination: `/${locale}/${byRoute}/${to}`,
+            permanent: true,
+          });
+        }
       }
     }
 

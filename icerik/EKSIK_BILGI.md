@@ -60,7 +60,7 @@ Hakkımızda metinlerine ve meta setine **doğrulanamayan hiçbir iddia eklenmed
 3. ~~**Ticaret sicil / MERSİS**~~ ✅ ÇÖZÜLDÜ (2026-07-10): MERSİS 0454230245300001 · Sicil 7069 Gemlik — hakkımızda künyesine de eklenebilir.
 4. **sameAs profil URL'leri:** LinkedIn ve Bionluk profil URL'lerinin kesin halleri (`02` dosyasındaki Organization/Person şeması için: GitHub = Orhanguezel doğrulandı, diğerleri açık).
 5. **Bionluk istatistiklerinin güncelliği:** 16 sipariş / 4,50 puan verisi 2026-06-11 tarihli; yayına almadan önce güncel değerle karşılaştırılmalı.
-6. **"20+ canlı proje" ifadesi kullanılmadı:** Seed'de 21 tamamlanmış portfolyo projesi var ama hepsi "canlı site" değil (bir kısmı analiz/kurulum işi). Metinlerde "21 tamamlanmış proje" + adlı canlı örnekler tercih edildi. "X canlı site" iddiası istenirse canlı URL envanteriyle ayrıca sayılmalı.
+6. **Proje sayıları kanıta bağlandı:** 29 Ağustos 2026 tarihli GZL Gelir CRM envanterinde 103 kanonik proje ve deploy/canlılık kanıtlı 34 aktif sistem bulunuyor. Yetkili GitHub API sorgusunda 109 sahip olunan depo (93 herkese açık, 16 özel) doğrulandı. Kamuya açık portfolyo bu envanterin yayın izni bulunan seçkisidir; toplam proje, canlı sistem ve yayımlanan vaka sayıları birbirine karıştırılmamalıdır.
 
 ---
 

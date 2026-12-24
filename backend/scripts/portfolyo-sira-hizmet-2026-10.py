@@ -34,7 +34,7 @@ def q(v):
 
 
 # Kaynak klasoru olmayanlar: yalniz siralama icin (start_date'e yazilmaz)
-SIRA_ICIN = {'socialpulse': '2026-04-23',   # Tanitio'nun onceki adi; ekosistem-sosyal-medya repo baslangici
+SIRA_ICIN = {'socialpulse': '2026-04-23',   # Tanitio'nun onceki adi; tanitio repo baslangici
              'promats': '2026-08-12', 'b2b-geo-seo': '2026-06-11', 'antalyadoner': '2026-06-11'}
 
 HIZMET = ['ai-ml-veri-tahmin-platformu', 'online-siparis-sistemi', 'ubuntu-vps-kurulum-yayinlama', 'emlak-ilan-sitesi',

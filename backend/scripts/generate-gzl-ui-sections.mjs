@@ -111,9 +111,9 @@ const OVERRIDES = {
       de: 'Nachweisbare <span class="text-300">Projekte</span>',
     },
     'work.intro_html': {
-      tr: 'Portfolyomuzda 21 tamamlanmış proje yer alıyor; bir bölümü hâlâ canlıda çalışıyor.',
-      en: 'Our portfolio holds 21 completed projects, several of them still live.',
-      de: 'Unser Portfolio umfasst 21 abgeschlossene Projekte, mehrere davon weiterhin live.',
+      tr: '103 projelik kanonik envanterimizden yayın izni bulunan seçili çalışmalar; 34 sistem canlılık ve deploy kanıtıyla doğrulandı.',
+      en: 'Selected work approved for publication from our 103-project canonical inventory; 34 systems are verified by deployment and live-service evidence.',
+      de: 'Zur Veröffentlichung freigegebene Auswahl aus unserem kanonischen Bestand von 103 Projekten; 34 Systeme sind durch Deployment- und Live-Nachweise verifiziert.',
     },
   },
 
@@ -245,9 +245,9 @@ const OVERRIDES = {
   ui_coporation: {
     badge: { tr: 'İş Birliği', en: 'Collaboration', de: 'Zusammenarbeit' },
     heading_html: {
-      tr: '<span class="text-300">21 tamamlanmış proje</span><br /> teslim edildi_',
-      en: '<span class="text-300">21 completed projects</span><br /> delivered_',
-      de: '<span class="text-300">21 abgeschlossene Projekte</span><br /> geliefert_',
+      tr: '<span class="text-300">100+ yazılım projesi</span><br /> geliştirildi_',
+      en: '<span class="text-300">100+ software projects</span><br /> developed_',
+      de: '<span class="text-300">100+ Softwareprojekte</span><br /> entwickelt_',
     },
     'contact.avatar': { tr: LOGO, en: LOGO, de: LOGO },
     'contact.avatar_alt': { tr: 'GZL Teknoloji', en: 'GZL Technology', de: 'GZL Technologie' },

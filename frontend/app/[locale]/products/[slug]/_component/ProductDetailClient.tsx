@@ -3,6 +3,8 @@ import Image from 'next/image';
 import type { ProductDto } from '@/integrations/shared/products.types';
 import { sanitizeHtml } from '@/integrations/shared';
 import { localizePath } from '@/i18n/routes';
+import OfferCart from '@/components/website-offer/OfferCart';
+import type { WebsiteOffer } from '@/components/website-offer/types';
 
 const COPY = {
   tr: {
@@ -19,7 +21,7 @@ const COPY = {
   },
 } as const;
 
-export default function ProductDetailClient({ locale, product }: { locale: string; product: ProductDto }) {
+export default function ProductDetailClient({ locale, product, purchase }: { locale: string; product: ProductDto; purchase?: WebsiteOffer | null }) {
   const baseLocale = locale.startsWith('tr') ? 'tr' : locale.startsWith('de') ? 'de' : 'en';
   const copy = COPY[baseLocale];
   const productsHref = `/${locale}${localizePath(locale, '/products')}`;
@@ -68,6 +70,7 @@ export default function ProductDetailClient({ locale, product }: { locale: strin
               </div>
             )}
 
+            {purchase && <div className="website-commerce mb-4"><OfferCart offer={purchase} /></div>}
             <div className="d-flex flex-wrap gap-3">
               <Link href={contactHref} className="btn btn-primary btn-lg">{copy.contact}</Link>
               {product.demo_url && (

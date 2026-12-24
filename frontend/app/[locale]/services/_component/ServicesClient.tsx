@@ -119,7 +119,7 @@ export default function ServicesClient({
                 <Link href="#" className="btn btn-gradient d-inline-block text-uppercase">
                   {ui.page.badge}
                 </Link>
-                <h3
+                <h1
                   className="ds-3 mt-3 mb-4 text-dark"
                   dangerouslySetInnerHTML={{ __html: sanitizeHtml(ui.page.title_html) }}
                 />

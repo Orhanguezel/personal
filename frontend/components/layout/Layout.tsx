@@ -98,7 +98,6 @@ export default function Layout({
       {header === 1 ? (
         <Header1
           scroll={scroll}
-          isMobileMenu={isMobileMenu}
           handleMobileMenu={handleMobileMenu}
           isOffCanvas={isOffCanvas}
           handleOffCanvas={handleOffCanvas}

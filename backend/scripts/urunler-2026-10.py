@@ -1,7 +1,7 @@
 """gzlteknoloji.com /urunler — gelir urunleri one cikarilir (2026-10-01). Uretir: content/gzl/057_urunler_2026_10.sql
 
 Kaynaklar (uydurma ozellik/rakam/fiyat YOK):
-- Tanitio: tanitio.com, /fiyatlandirma, public plans API, ekosistem-sosyal-medya/project.portfolio.json
+- Tanitio: tanitio.com, /fiyatlandirma, public plans API, tanitio/project.portfolio.json
 - TeklifRota: teklifrota.com, /pricing, fuar-teklif/README.md + CLAUDE.md, GZL CRM portfoy kaydi
 - ERP: sablon_erp README (hazir cekirdek) + canli referans (uretim/stok/siparis/musteri, Excel'den tasima).
   Paket urun DEGIL: "hazir cekirdek uzerine firmaya ozel kurulum" olarak anlatilir; fiyat yazilmaz.

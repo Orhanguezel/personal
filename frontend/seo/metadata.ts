@@ -1,5 +1,5 @@
 import {commonEnabled,commonAlternates} from './sharedContent.server';
-import {localizePath} from '@/i18n/routes';
+import { localizePath, routeFromSegment } from '@/i18n/routes';
 // =============================================================
 // FILE: src/seo/metadata.ts
 // FINAL — Next.js Metadata builder (STRICT + clean)
@@ -37,6 +37,56 @@ const DEPRECATED_OG_IMAGE_SUFFIXES = [
   '/assets/imgs/home-page-3/hero/img-1.png',
   '/assets/imgs/home-page-3/hero/img-1.webp',
 ];
+
+const fallbackDescriptions: Record<string, Record<string, string>> = {
+  home: {
+    tr: 'GZL Teknoloji’nin özel yazılım, kurumsal web, e-ticaret, otomasyon ve SEO hizmetlerini, SaaS ürünlerini ve tamamladığı projeleri inceleyin.',
+    de: 'Entdecken Sie individuelle Software, ERP- und CRM-Lösungen, Webentwicklung und Projekte von Orhan Güzel.',
+    en: 'Explore custom software, ERP and CRM solutions, web development, and completed projects by Orhan Güzel.',
+  },
+  products: {
+    tr: 'İş süreçleri, pazarlama, ihracat ve operasyon için geliştirdiğimiz SaaS ürünlerini ve uygulama ayrıntılarını inceleyin.',
+    de: 'Entdecken Sie unsere Softwareprodukte für Marketing, Export und betriebliche Abläufe und lesen Sie die jeweiligen Produktdetails.',
+    en: 'Explore our software products for marketing, export and business operations, with details for each application.',
+  },
+  work: {
+    tr: 'Tamamladığımız web sitelerini, e-ticaret uygulamalarını ve özel yazılım projelerini kullanım alanları ve proje ayrıntılarıyla inceleyin.',
+    de: 'Sehen Sie abgeschlossene Websites, E-Commerce-Projekte und individuell entwickelte Software mit Projektbeschreibungen.',
+    en: 'Browse completed websites, e-commerce applications and custom software projects with their project details.',
+  },
+  services: {
+    tr: 'Özel yazılım, web geliştirme, pazarlama otomasyonu ve teknik SEO hizmetlerimizi kullanım alanlarıyla inceleyin.',
+    de: 'Entdecken Sie unsere Leistungen für individuelle Software, Webentwicklung, Marketingautomatisierung und technisches SEO.',
+    en: 'Explore services in custom software, web development, marketing automation and technical SEO.',
+  },
+  pricing: {
+    tr: 'Web sitesi ve dijital hizmet paketlerini kapsamlarına göre inceleyin ve projenize uygun çalışma biçimini seçin.',
+    de: 'Vergleichen Sie Leistungen und Pakete für Websites und digitale Projekte nach ihrem jeweiligen Umfang.',
+    en: 'Compare website and digital service packages by scope and find an option for your project.',
+  },
+  blog: {
+    tr: 'Yazılım geliştirme, web siteleri, otomasyon ve dijital pazarlama üzerine yazılarımızı ve uygulama örneklerimizi okuyun.',
+    de: 'Lesen Sie Beiträge und Praxisbeispiele zu Softwareentwicklung, Websites, Automatisierung und digitalem Marketing.',
+    en: 'Read practical articles and examples about software development, websites, automation and digital marketing.',
+  },
+  faq: {
+    tr: 'Web sitesi ve özel yazılım projelerinin kapsamı, çalışma süreci ve teslimi hakkında sık sorulan soruların yanıtlarını bulun.',
+    de: 'Antworten auf häufige Fragen zu Umfang, Zusammenarbeit und Übergabe bei Websites und individuellen Softwareprojekten.',
+    en: 'Find answers to common questions about scope, collaboration and delivery for websites and custom software projects.',
+  },
+  impressum: {
+    tr: 'GZL Teknoloji’nin yasal unvanını, şirket bilgilerini ve resmi iletişim kanallarını inceleyin.',
+    de: 'Das Impressum von Güzel Web Design mit Angaben zum Anbieter und den offiziellen Kontaktmöglichkeiten.',
+    en: 'Read the Güzel Web Design legal notice, including provider details and official contact information.',
+  },
+};
+
+function staticDescription(path?: string): string | undefined {
+  const [locale, segment, detail] = path?.split('/').filter(Boolean) ?? [];
+  if (!locale || detail) return undefined;
+  const route = segment ? routeFromSegment(locale, segment) ?? segment : 'home';
+  return fallbackDescriptions[route]?.[locale];
+}
 
 function normalizeCanonicalPathForAlternates(path: string | undefined): string | undefined {
   if (!path) return undefined;
@@ -138,8 +188,9 @@ function buildLegacyMetadata(args: {
     page?.title ?? (page?.titleTemplate ? applyTemplate(page.titleTemplate, varsTitle) : siteName);
 
   const pageDesc =
-    page?.description ??
-    (page?.descriptionTemplate ? applyTemplate(page.descriptionTemplate, varsDesc) : undefined);
+    page?.description?.trim() ||
+    (page?.descriptionTemplate ? applyTemplate(page.descriptionTemplate, varsDesc).trim() : '') ||
+    staticDescription(canonicalPath);
 
   const pageKeywords =
     asKeywords(page?.keywords) ??

@@ -1,304 +1,214 @@
-// ---------------------------------------------------------------------
-// FILE: frontend/app/[locale]/work/_component/Work.client.tsx
-// FIX — href now includes locale prefix via pathname
-// ---------------------------------------------------------------------
 "use client";
 
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-
-import {
-  useGetSiteSettingByKeyQuery,
-  useListProjectsPublicQuery,
-} from "@/integrations/hooks";
-import type { Project } from "@/integrations/shared";
-import {
-  normalizeStringArray,
-  contentToSummary,
-  normalizeUiProjectSettingValue,
-  parseProjectContent,
-  sanitizeHtml,
-} from "@/integrations/shared";
+import { useListProjectsPublicQuery } from "@/integrations/hooks";
+import { contentToSummary, parseProjectContent, type Project } from "@/integrations/shared";
+import { getPortfolioCategory, getPortfolioCategoryOptions } from "@/integrations/shared/portfolio-taxonomy";
 import { shouldUnoptimizeImage } from "@/utils/nextImage";
-import {
-  CategoryFilter,
-  parseCategoryOptions,
-} from "@/components/content/CategoryFilter";
-import { useStaticSiteSetting } from "@/utils/staticSiteSettings";
+import { CategoryFilter } from "@/components/content/CategoryFilter";
+import ShowcaseNav from "@/components/content/ShowcaseNav";
+import PortfolioReview, { type PortfolioReviewData } from "@/components/content/PortfolioReview";
+import styles from "@/components/content/showcase.module.css";
+import { localizePath } from "@/i18n/routes";
+import type { DeliveredWebsitePortfolio } from "@/components/website-offer/types";
+
+const copy = {
+  tr: { title: "Tamamladığımız projeler", intro: "Tamamladığımız web sitelerini, e-ticaret uygulamalarını ve özel yazılım projelerini kategoriye göre inceleyin. Proje ayrıntılarında, çalışmanın hangi işletme ihtiyacını karşıladığını ve uygulanan çözümü görebilirsiniz. Belirli bir proje veya sektör için aramayı kullanın.",
+    all: "Tüm projeler", details: "Projeyi incele",
+    open: "Web sitesini aç", search: "Proje ara", empty: "Aramaya uygun proje bulunamadı.", loading: "Projeler yükleniyor…", more: "Daha fazla proje göster",
+    share: "Paylaş", copied: "Bağlantı kopyalandı", copyLink: "Proje bağlantısını kopyalayın" },
+  de: { title: "Abgeschlossene Projekte", intro: "Filtern Sie unsere abgeschlossenen Websites, E-Commerce-Projekte und individuell entwickelten Softwaresysteme nach Kategorie. Die Projektbeschreibungen zeigen, welche betrieblichen Anforderungen die jeweilige Lösung erfüllt. Über die Suche finden Sie Projekte zu einer bestimmten Branche oder einem konkreten Thema.",
+    all: "Alle Projekte", details: "Projekt ansehen",
+    open: "Website öffnen", search: "Projekt suchen", empty: "Keine passenden Projekte gefunden.", loading: "Projekte werden geladen…", more: "Weitere Projekte anzeigen",
+    share: "Teilen", copied: "Link kopiert", copyLink: "Projektlink kopieren" },
+  en: { title: "Completed projects", intro: "Browse our completed websites, online stores and custom software projects by category. Each project description explains the business need and the solution we delivered. Use the search to find a particular project, industry or topic.",
+    all: "All projects", details: "View project",
+    open: "Open website", search: "Search projects", empty: "No projects match your search.", loading: "Loading projects…", more: "Show more projects",
+    share: "Share", copied: "Link copied", copyLink: "Copy the project link" },
+};
+
+const pageSize = 12;
+const sharedCover = /^https:\/\/(?:www\.)?guezelwebdesign\.com\/media\/shared\/content\/[a-f0-9]{64}\.(?:webp|jpe?g|png)$/i;
+const servicesLabel: Record<string, string> = { tr: "Verilen hizmetler", de: "Erbrachte Leistungen", en: "Services delivered" };
+
+function websiteKey(value: string | null | undefined) {
+  try {
+    const url = new URL(value ?? "");
+    const host = url.hostname.replace(/^www\./, "");
+    const path = url.pathname.replace(/^\/(?:tr|en|de)(?=\/|$)/, "").replace(/\/$/, "");
+    return host + path;
+  } catch {
+    return "";
+  }
+}
+
+function ShareProject({ title, href, text }: { title: string; href: string; text: typeof copy.en }) {
+  const [copied, setCopied] = useState(false);
+  const [fallback, setFallback] = useState("");
+
+  async function share() {
+    const url = new URL(href, window.location.origin).href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title, url });
+        return;
+      } catch (error) {
+        if (error instanceof DOMException && error.name === "AbortError") return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      setFallback("");
+    } catch { setFallback(url); }
+  }
+
+  return <>
+    <button className={styles.share} type="button" onClick={share} aria-label={`${text.share} · ${title}`}>
+      <i className="ri-share-line" aria-hidden="true" /> {text.share}
+    </button>
+    {copied && <span className={styles.meta} role="status">{text.copied}</span>}
+    {fallback && <input className={styles.shareLink} aria-label={text.copyLink} value={fallback} readOnly
+      ref={input => { input?.focus(); input?.select(); }} />}
+  </>;
+}
 
 export default function WorkClient({
   locale,
-  initialItems = [],
+  initialItems,
+  delivered,
+  portfolioReviews,
+  servicesByProject,
+  focusedProject,
 }: {
   locale: string;
-  initialItems?: Project[];
+  initialItems: Project[];
+  delivered: DeliveredWebsitePortfolio[];
+  portfolioReviews: Readonly<Record<string, PortfolioReviewData>>;
+  servicesByProject: Readonly<Record<string, string[]>>;
+  focusedProject?: string;
 }) {
-  const { data: uiSetting } = useGetSiteSettingByKeyQuery({
-    key: "ui_project",
-    locale,
-  });
-  const { value: staticUiSetting } = useStaticSiteSetting({
-    key: "ui_project",
-    locale,
-  });
-
-  const ui = useMemo(
-    () => normalizeUiProjectSettingValue(uiSetting?.value ?? staticUiSetting),
-    [uiSetting?.value, staticUiSetting],
+  const text = copy[locale as keyof typeof copy] ?? copy.en;
+  const [category, setCategory] = useState("");
+  const [query, setQuery] = useState("");
+  const [visible, setVisible] = useState(pageSize);
+  const { data, isLoading } = useListProjectsPublicQuery(
+    { orderBy: "display_order", orderDir: "asc", view: "card", limit: 200, locale },
+    { skip: initialItems.length > 0 },
   );
-  const copy = ui.work;
+  const projects = data?.length ? data : initialItems;
+  const date = useMemo(() => new Intl.DateTimeFormat(locale, { month: "short", year: "numeric", timeZone: "UTC" }), [locale]);
 
-  const hasServerList = initialItems.length > 0;
-
-  const { data, isLoading, isFetching } = useListProjectsPublicQuery(
-    {
-      orderBy: "display_order",
-      orderDir: "asc",
-      view: "card",
-      limit: 200,
-      locale,
-    },
-    { skip: hasServerList },
-  );
-
-  // KATEGORI SUZGECI — proje ve hizmetler ayni kategori kumesini kullanir.
-  const { value: categoriesSetting } = useStaticSiteSetting({
-    key: "content_categories",
-    locale,
-  });
-  const categoryOptions = useMemo(
-    () => parseCategoryOptions(categoriesSetting),
-    [categoriesSetting],
-  );
-  const categoryLabels = useMemo(() => {
-    const acc: Record<string, string> = {};
-    for (const c of categoryOptions) acc[c.slug] = c.label;
-    return acc;
-  }, [categoryOptions]);
-
-  const [activeCategory, setActiveCategory] = useState("");
-
-  const allItems = useMemo(
-    () => (Array.isArray(data) && data.length ? data : initialItems),
-    [data, initialItems],
-  );
-
-  const categoryCounts = useMemo(() => {
-    const acc: Record<string, number> = {};
-    for (const p of allItems) {
-      const key = String(p.category ?? "").trim();
-      if (key) acc[key] = (acc[key] ?? 0) + 1;
+  const { entries, options } = useMemo(() => {
+    const options = getPortfolioCategoryOptions(locale);
+    const labels = new Map(options.map(item => [item.slug, item.label]));
+    const publications = new Map<string, DeliveredWebsitePortfolio>();
+    for (const entry of delivered) {
+      const key = websiteKey(entry.url);
+      if (key && !publications.has(key)) publications.set(key, entry);
     }
-    return acc;
-  }, [allItems]);
+    const editorial = projects.map(project => {
+      const localized = parseProjectContent(project.content);
+      const group = getPortfolioCategory(project.id, project.category);
+      const label = labels.get(group);
+      const key = websiteKey(project.website_url);
+      const publication = publications.get(key);
+      publications.delete(key);
+      return {
+        id: project.id, group, label, title: project.title, summary: contentToSummary(project),
+        image: project.featured_image, alt: project.featured_image_alt || project.title,
+        href: `/${locale}${localizePath(locale, `/work/${project.slug}`)}`,
+        client: localized.localized_client_name || project.client_name, date: project.complete_date,
+        external: false, host: "", anchor: publication?.anchor,
+        services: servicesByProject[project.id] ?? [],
+        reviews: [publication?.review, portfolioReviews[project.id]].filter((review): review is PortfolioReviewData => Boolean(review)),
+      };
+    });
 
-  const items = useMemo(
-    () =>
-      activeCategory
-        ? allItems.filter(
-            (p) => String(p.category ?? "").trim() === activeCategory,
-          )
-        : allItems,
-    [allItems, activeCategory],
-  );
+    const websites = [...publications.values()].map(entry => {
+      return {
+        id: entry.url, group: "websites", label: labels.get("websites"), title: entry.title, summary: entry.summary,
+        image: entry.cover, alt: entry.title, href: entry.url, client: null, date: new Date(entry.deliveredAt).toISOString(),
+        external: true, host: new URL(entry.url).hostname.replace(/^www\./, ""), anchor: entry.anchor,
+        services: [], reviews: entry.review ? [entry.review] : [],
+      };
+    });
+    return { entries: [...websites, ...editorial], options };
+  }, [delivered, locale, projects, portfolioReviews, servicesByProject]);
+
+  const term = query.trim().toLocaleLowerCase(locale);
+  const matching = entries.filter(entry => !term ||
+    [entry.title, entry.summary, entry.client, entry.label, entry.host, ...entry.services].filter(Boolean).join(" ").toLocaleLowerCase(locale).includes(term));
+  const counts = Object.fromEntries(options.map(option => [option.slug, 0]));
+  for (const entry of matching) counts[entry.group] += 1;
+  const filtered = category ? matching.filter(entry => entry.group === category) : matching;
+  const limit = Math.max(visible, focusedProject ? filtered.findIndex(entry => entry.anchor === focusedProject) + 1 : 0);
+  const listing = `/${locale}${localizePath(locale, "/work")}`;
 
   return (
-    <>
-      <div className="container">
-        <div className="row">
-          <div className="col-lg-8 mx-lg-auto">
-            <div className="text-center">
-              <a
-                href="#"
-                className="btn btn-gradient d-inline-block text-uppercase"
-              >
-                {copy.badge}
-              </a>
-              <h3
-                className="ds-3 mt-3 mb-4 text-dark"
-                dangerouslySetInnerHTML={{
-                  __html: sanitizeHtml(copy.title_html),
-                }}
-              />
-              <p
-                className="text-300 fs-5"
-                dangerouslySetInnerHTML={{
-                  __html: sanitizeHtml(copy.intro_html),
-                }}
-              />
-
-              <CategoryFilter
-                categories={categoryOptions}
-                value={activeCategory}
-                onChange={setActiveCategory}
-                allLabel={copy.badge}
-                counts={categoryCounts}
-              />
-            </div>
+    <div className="container">
+      <ShowcaseNav locale={locale} current="work" />
+      <header className={styles.hero}><h1>{text.title}</h1><p>{text.intro}</p></header>
+      {entries.length > 0 && (
+        <div className={`mb-6 ${styles.filters}`}>
+          <div>
+            <label htmlFor="work-search" className="visually-hidden">{text.search}</label>
+            <input id="work-search" className={styles.search} type="search" value={query} placeholder={text.search}
+              onChange={event => { setQuery(event.target.value); setCategory(""); setVisible(pageSize); }} />
           </div>
+          <CategoryFilter categories={options} value={category} allLabel={text.all} counts={counts}
+            onChange={value => { setCategory(value); setVisible(pageSize); }} />
         </div>
-      </div>
-
-      <div className="container">
-        <div className="row">
-          <div className="card-scroll mt-8">
-            <div className="cards">
-              {isLoading ? (
-                <>
-                  {Array.from({ length: 4 }).map((_, i) => (
-                    <div key={i} className="card-custom" data-index={i}>
-                      <div className="card__inner bg-6 p-lg-6 p-md-4 p-3">
-                        <div className="card__image-container zoom-img position-relative">
-                          <div
-                            className="card__image"
-                            style={{
-                              width: "100%",
-                              height: 260,
-                              background: "rgba(0,0,0,0.05)",
-                            }}
-                          />
-                        </div>
-                        <div className="card__content px-md-4 px-3">
-                          <div className="card__title d-md-flex align-items-center mb-0 mb-lg-2">
-                            <div className="card_title_link">
-                              <p className="text-primary-1 mb-0 mb-md-2">...</p>
-                              <h3 className="fw-semibold">
-                                {copy.loading_title}
-                              </h3>
-                            </div>
-                          </div>
-                          <p className="text-300 mb-lg-auto mb-md-4 mb-3" />
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </>
-              ) : (
-                <>
-                  {items.map((p, idx) => {
-                    const href = `/${locale}/work/${p.slug}`; // ✅ LOCALE PREFIX
-                    const summary = contentToSummary(p);
-                    const localizedContent = parseProjectContent(p.content);
-                    const toolsArr = normalizeStringArray(p.techs);
-
-                    const img =
-                      p.featured_image ?? "/assets/imgs/work/img-1.webp";
-                    const alt = p.featured_image_alt ?? p.title ?? "";
-
-                    return (
-                      <div key={p.id} className="card-custom" data-index={idx}>
-                        <div className="card__inner bg-6 p-lg-6 p-md-4 p-3">
-                          <div className="card__image-container zoom-img position-relative">
-                            <Image
-                              className="card__image"
-                              src={img}
-                              alt={alt}
-                              // Kutunun orani CSS'te 16:9 (main.css, portfolyo
-                              // kart gorseli). Intrinsic olcu de ayni oranda
-                              // olmali; 800x800 iken duzen kare varsayiyordu.
-                              width={1600}
-                              height={900}
-                              sizes="(max-width: 992px) 100vw, 50vw"
-                              priority={idx < 2}
-                              unoptimized={shouldUnoptimizeImage(img)}
-                            />
-                            <Link
-                              href={href}
-                              className="card-image-overlay position-absolute start-0 end-0 w-100 h-100"
-                            />
-                          </div>
-
-                          <div className="card__content px-md-4 px-3">
-                            <div className="card__title d-md-flex align-items-center mb-0 mb-lg-2">
-                              <Link href={href} className="card_title_link">
-                                <p className="text-primary-1 mb-0 mb-md-2">
-                                  {localizedContent.localized_category ??
-                                    categoryLabels[
-                                      String(p.category ?? "").trim()
-                                    ] ??
-                                    p.category ??
-                                    ""}
-                                </p>
-                                <h3 className="fw-semibold">{p.title ?? ""}</h3>
-                              </Link>
-
-                              <Link
-                                href={href}
-                                className="card-icon d-none d-md-inline-flex border text-dark border-dark icon-shape ms-auto icon-md rounded-circle"
-                              >
-                                <i className="ri-arrow-right-up-line" />
-                              </Link>
-                            </div>
-
-                            {summary ? (
-                              <p className="text-300 mb-lg-auto mb-md-4 mb-3">
-                                {summary}
-                              </p>
-                            ) : (
-                              <p className="text-300 mb-lg-auto mb-md-4 mb-3" />
-                            )}
-
-                            <div className="d-md-flex content">
-                              <p className="mb-0 fs-7 text-dark text-uppercase w-40">
-                                {copy.label_client}
-                              </p>
-                              <p className="mb-0 card__description text-300 fs-6 mb-0">
-                                {localizedContent.localized_client_name ??
-                                  p.client_name ??
-                                  ""}
-                              </p>
-                            </div>
-
-                            <div className="d-md-flex content">
-                              <p className="mb-0 fs-7 text-dark text-uppercase w-40">
-                                {copy.label_completion_time}
-                              </p>
-                              <p className="mb-0 card__description text-300 fs-6 mb-0">
-                                {localizedContent.localized_completion_time ??
-                                  p.completion_time_label ??
-                                  ""}
-                              </p>
-                            </div>
-
-                            <div className="d-md-flex content">
-                              <p className="mb-0 fs-7 text-dark text-uppercase w-40">
-                                {copy.label_tools}
-                              </p>
-                              <p className="mb-0 card__description text-300 fs-6 mb-0">
-                                {toolsArr.join(", ")}
-                              </p>
-                            </div>
-
-                            {isFetching ? (
-                              <div className="mt-2">
-                                <span className="text-300 fs-7">
-                                  {copy.updating}
-                                </span>
-                              </div>
-                            ) : null}
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </>
-              )}
-
-              {!isLoading && items.length === 0 ? (
-                <div className="card-custom" data-index={0}>
-                  <div className="card__inner bg-6 p-lg-6 p-md-4 p-3">
-                    <div className="card__content px-md-4 px-3">
-                      <h3 className="fw-semibold">{copy.empty_title}</h3>
-                      <p className="text-300 mb-0">{copy.empty_text}</p>
-                    </div>
-                  </div>
+      )}
+      <div className={styles.grid}>
+        {filtered.slice(0, limit).map((entry, index) => {
+          const dateValue = entry.date ? Date.parse(entry.date) : NaN;
+          const media = entry.image ? <Image
+            src={entry.image} alt={entry.alt} width={1600} height={900}
+            sizes="(max-width: 639px) 100vw, (max-width: 991px) 50vw, 33vw"
+            preload={index === 0} unoptimized={!sharedCover.test(entry.image) && (entry.external || shouldUnoptimizeImage(entry.image))}
+          /> : <span className={`${styles.media} ${styles.siteCover}`}>
+            <i className="ri-global-line" aria-hidden="true" />{entry.host || entry.label}
+          </span>;
+          return (
+            <article key={entry.id} id={entry.anchor} className={styles.card}>
+              {entry.external ? (
+                <a className={styles.media} href={entry.href} aria-label={`${text.open} · ${entry.title}`}
+                  target="_blank" rel="noopener noreferrer">{media}</a>
+              ) : <Link className={styles.media} href={entry.href} prefetch={false} aria-label={entry.title}>{media}</Link>}
+              <div className={styles.body}>
+                <span className={styles.category}>{entry.label}</span>
+                <h2>{entry.external ? entry.title : <Link href={entry.href} prefetch={false}>{entry.title}</Link>}</h2>
+                {entry.summary && <p>{entry.summary}</p>}
+                {entry.services.length > 0 && (
+                  <ul className={styles.projectServices} aria-label={servicesLabel[locale] ?? servicesLabel.en}>
+                    {entry.services.map(service => <li key={service}>{service}</li>)}
+                  </ul>
+                )}
+                {entry.reviews.map((review, index) => <PortfolioReview key={index} review={review} locale={locale} />)}
+                {(entry.client || Number.isFinite(dateValue)) && <div className={styles.meta}>
+                  {entry.client}{entry.client && Number.isFinite(dateValue) ? " · " : ""}
+                  {Number.isFinite(dateValue) && <time dateTime={new Date(dateValue).toISOString().slice(0, 10)}>{date.format(dateValue)}</time>}
+                </div>}
+                <div className={styles.actions}>
+                  {entry.external ? <a href={entry.href} target="_blank" rel="noopener noreferrer">
+                    {text.open} <i className="ri-external-link-line" aria-hidden="true" />
+                  </a> : <Link href={entry.href} prefetch={false}>{text.details} <i className="ri-arrow-right-line" aria-hidden="true" /></Link>}
+                  <ShareProject title={entry.title} href={entry.anchor ? `${listing}?proje=${entry.anchor}#${entry.anchor}` : entry.href} text={text} />
                 </div>
-              ) : null}
-            </div>
-          </div>
-        </div>
+              </div>
+            </article>
+          );
+        })}
       </div>
-    </>
+      {filtered.length === 0 && <p className="text-center text-300 py-4" role="status">{isLoading ? text.loading : text.empty}</p>}
+      {filtered.length > limit && <div className="text-center mt-6">
+        <button className="btn btn-outline-secondary portfolio-show-more" type="button" onClick={() => setVisible(limit + pageSize)}>
+          {text.more} ({filtered.length - limit})
+        </button>
+      </div>}
+    </div>
   );
 }

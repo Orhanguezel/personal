@@ -17,6 +17,8 @@ import {
 import SiteLogo from './SiteLogo';
 import { useSiteMedia } from './siteAssets';
 import LocaleSwitcher from './LocaleSwitcher';
+import { copy as cartCopy } from '@/components/website-offer/copy';
+import { websiteAccountPath, websiteCartPath } from '@/components/website-offer/websiteCart';
 
 type MobileMenuProps = {
   isMobileMenu: boolean;
@@ -160,6 +162,16 @@ export default function MobileMenu({ isMobileMenu, handleMobileMenu }: MobileMen
             <div className="mobile-menu-wrap mobile-header-border">
               <nav>
                 <ul className="mobile-menu font-heading ps-0">
+                  <li className="nav-item">
+                    <Link prefetch={false} className="nav-link" href={websiteCartPath(localeForLinks)} onClick={onNavigate}>
+                      {cartCopy[localeForLinks as keyof typeof cartCopy]?.cart ?? cartCopy.en.cart}
+                    </Link>
+                  </li>
+                  <li className="nav-item">
+                    <a className="nav-link" href={websiteAccountPath(localeForLinks)} onClick={onNavigate}>
+                      {cartCopy[localeForLinks as keyof typeof cartCopy]?.account ?? cartCopy.en.account}
+                    </a>
+                  </li>
                   {isLoading && !items.length ? (
                     <li className="nav-item">
                       <span className="nav-link">…</span>

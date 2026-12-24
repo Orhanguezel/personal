@@ -1,3 +1,4 @@
+import Script from 'next/script';
 import {cookies} from 'next/headers';
 import ContentPreviewBanner from '@/components/layout/ContentPreviewBanner';
 export const dynamic = 'force-dynamic';
@@ -54,6 +55,9 @@ export default async function LocaleLayout({
       <body className={fontVars} suppressHydrationWarning>
         <JsonLd data={siteJsonLd} id="site" />
         <GlobalScripts locale={locale} />
+        {/^https:\/\/(?:www\.)?(?:gzlteknoloji|guezelwebdesign)\.com\/?$/.test(process.env.NEXT_PUBLIC_SITE_URL || '') && (
+          <Script id="annual-cart" src="/site-teklifi/hazir-site/sepet.js?v=1" strategy="afterInteractive" />
+        )}
         <StaticSiteSettingsProvider value={uiSettings}>
           <AppProviders>{(await cookies()).has('content_preview')&&<ContentPreviewBanner/>}{children}</AppProviders>
         </StaticSiteSettingsProvider>

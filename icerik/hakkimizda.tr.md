@@ -10,7 +10,7 @@ Yazılıma geçiş bir kariyer değişikliğinden fazlasıydı. Orhan Güzel, DC
 
 ## Kanıtlanabilir işler
 
-Portfolyomuzda **21 tamamlanmış proje** yer alıyor. Öne çıkanlar:
+29 Ağustos 2026 tarihli GZL Gelir CRM envanterimizde **103 kanonik yazılım projesi** bulunuyor; bunların **34'ü deploy ve canlılık kanıtıyla doğrulanmış aktif sistemdir**. [GitHub hesabımızda](https://github.com/Orhanguezel) bize ait **109 depo** yer alıyor: 93 herkese açık, 16 özel. Müşteri gizliliği nedeniyle portfolyo sayfamızda yalnızca yayın izni bulunan seçilmiş çalışmalar gösterilir. Öne çıkanlar:
 
 - **Sportoonline** — spor ve outdoor e-ticaret platformu (canlı)
 - **Ensotek** — çok kiracılı B2B SaaS platformu (canlı)
@@ -50,7 +50,9 @@ Bionluk üzerindeki hizmet geçmişimizde 16 tamamlanmış sipariş ve 4,50/5 de
 ## Kaynak / dayanak
 
 - Şirket künyesi (unvan, merkez, kuruluş tarihi, müdür, e-posta): iş emri / şirket kayıtları (2026-07-10)
-- Portfolyo sayısı ve proje adları: `backend/src/db/seed/sql/030_portfolio_projects_seed.sql` (21 proje) ve `docs/bionluk/bionluk-icerik.md` (21 portfolyo işi)
+- Kanonik proje ve canlı sistem sayıları: GZL Gelir CRM proje envanteri (29 Ağustos 2026: 103 proje, 34 canlı)
+- GitHub depo sayıları: Orhanguezel hesabı, yetkili GitHub API sorgusu (29 Ağustos 2026: 93 herkese açık, 16 özel)
+- Sayfada yayımlanan seçili proje adları: `backend/src/db/seed/sql/030_portfolio_projects_seed.sql` ve `docs/bionluk/bionluk-icerik.md`
 - Canlı site durumu (Sportoonline, Ensotek, Vista İnşaat, Bereket Fide): workspace proje envanteri (`/home/orhan/Documents/Projeler/CLAUDE.md`, canlı siteler tablosu)
 - Bionluk istatistikleri (16 sipariş, 4,50/5, DCI eğitimi 2025): `docs/bionluk/bionluk-icerik.md` (veri tarihi 2026-06-11)
 - Kurucu anlatısı (15 yıl kamu mühendisliği → yazılım): iş emri ile verilen şirket anlatısı; Person şeması ile uyumlu kullanım hedeflenir

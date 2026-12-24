@@ -23,6 +23,10 @@ import routeSlugs from './route-slugs.json';
 
 export const ROUTE_SLUGS: Record<string, Record<string, string>> = routeSlugs;
 
+export function publicLocaleOrigin(locale: string): string {
+  return locale === 'tr' ? 'https://gzlteknoloji.com' : 'https://www.guezelwebdesign.com';
+}
+
 /** Yerellestirilen rotalarin listesi (dosya sistemi adlari) */
 export const LOCALIZED_ROUTES = Object.keys(ROUTE_SLUGS);
 

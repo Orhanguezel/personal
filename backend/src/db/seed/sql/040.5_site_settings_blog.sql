@@ -65,6 +65,9 @@ VALUES
       'category_fallback','Blog',
       'read_time','3 min read',
       'author_section_title','About the author',
+      'author_name','Orhan Güzel',
+      'author_job_title','Full-Stack Developer and GEO/SEO Specialist',
+      'author_profile_href','/en#about',
       'author_bio_html','<p>Orhan Güzel builds production-ready web platforms and business software with Next.js, Fastify, and Laravel — based in Germany.</p>'
     )
   ) AS CHAR CHARACTER SET utf8mb4),
@@ -131,6 +134,9 @@ VALUES
       'category_fallback','Blog',
       'read_time','3 Min. Lesezeit',
       'author_section_title','Über den Autor',
+      'author_name','Orhan Güzel',
+      'author_job_title','Full-Stack-Entwickler und GEO/SEO-Spezialist',
+      'author_profile_href','/de#about',
       'author_bio_html','<p>Orhan Güzel entwickelt produktionsreife Webplattformen und Business-Software mit Next.js, Fastify und Laravel — in Deutschland.</p>'
     )
   ) AS CHAR CHARACTER SET utf8mb4),
@@ -197,6 +203,9 @@ VALUES
       'category_fallback','Blog',
       'read_time','3 dk okuma',
       'author_section_title','Yazar hakkında',
+      'author_name','Orhan Güzel',
+      'author_job_title','Full-Stack Yazılım Geliştirici ve GEO/SEO Uzmanı',
+      'author_profile_href','/tr#about',
       'author_bio_html','<p>Orhan Güzel, Next.js, Fastify ve Laravel ile üretime hazır web platformları ve iş yazılımları geliştiriyor; Almanya.</p>'
     )
   ) AS CHAR CHARACTER SET utf8mb4),

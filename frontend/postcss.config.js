@@ -26,8 +26,10 @@ module.exports = {
             defaultExtractor: (content) => {
               const broadMatches = content.match(/[^<>"'`\s]*[^<>"'`\s:]/g) || [];
               const innerMatches = content.match(/[^<>"'`\s.()]*[^<>"'`\s.():]/g) || [];
-              return broadMatches.concat(innerMatches);
+              const cssModuleClasses = Array.from(content.matchAll(/\bstyles\.([A-Za-z_$][\w$]*)/g), match => match[1]);
+              return broadMatches.concat(innerMatches, cssModuleClasses);
             },
+            dynamicAttributes: ['aria-pressed'],
             safelist: {
               standard: [
                 'html',

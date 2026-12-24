@@ -84,7 +84,7 @@ export default function BlogList({ locale, initialPosts = [] }: Props) {
                   <Link href="#" className="btn btn-gradient d-inline-block text-uppercase">
                     {copy.badge}
                   </Link>
-                  <h3
+                  <h1
                     className="ds-3 mt-3 mb-4 text-300"
                     dangerouslySetInnerHTML={{ __html: sanitizeHtml(copy.title_html) }}
                   />

@@ -129,29 +129,29 @@ export const PROJECT_CONTENT = [
     slug: 'ensotek-multi-tenant-b2b-saas-metahub',
     kw: 'Ensotek B2B platformu',
     client: 'Ensotek',
-    meta_title: 'Ensotek B2B Platformu: Çok Kiracılı Kurulum | GZL',
+    meta_title: 'Ensotek: Çok Markalı B2B Platform Ailesi | GZL',
     meta_description:
-      'B2B platform vaka çalışması: katalog, teklif, sipariş ve dokümantasyon modülleriyle çok dilli, çok kiracılı bir kurumsal sistem kuruldu.',
+      'B2B platform vaka çalışması: ortak yazılım çekirdeğiyle geliştirilen, markalara göre ayrı dağıtım ve veritabanlarına sahip çok dilli endüstriyel platform ailesi.',
     summary:
-      'Ensotek B2B platformu: katalog, teklif, sipariş ve dokümantasyon modüllerini tek altyapıda toplayan çok kiracılı ve çok dilli sistem.',
+      'Ensotek, Kühlturm ve Karbon Kompozit markaları için ortak paketleri kullanan; ayrı dağıtım ve veritabanlarıyla çalışan çok dilli B2B platform ailesi.',
     tech: ['Next.js', 'TypeScript', 'Fastify', 'MySQL', 'Docker', 'Nginx'],
     features: [
-      'Çok kiracılı (multi-tenant) mimari',
+      'Ortak çekirdek, ayrı marka dağıtımları ve veritabanları',
       'Katalog, teklif ve sipariş akışı',
       'Teknik dokümantasyon yönetimi',
       'Rol tabanlı yönetim paneli',
       'Çok dilli içerik',
     ],
-    lead: 'B2B platform ihtiyacı, ihracat yapan bir sanayi firmasının katalog, teklif ve dokümantasyon süreçlerini tek yerde toplama isteğiyle doğdu. GZL Teknoloji olarak çok kiracılı ve çok dilli bir altyapı kurduk.',
+    lead: 'B2B platform ailesi, farklı markaların katalog, teklif ve teknik dokümantasyon süreçlerini ortak bir yazılım çekirdeğiyle yönetme ihtiyacından doğdu. Her marka bağımsız dağıtım ve veritabanını korurken geliştirme altyapısı ortaklaştırıldı.',
     hakkinda:
       'Firma ürün kataloğunu PDF, teklifleri elektronik tablo, teknik belgeleri ise e-posta ekleriyle yönetiyordu. Farklı pazarlardaki bayiler aynı belgenin farklı sürümlerini kullanıyordu. Platform, tek doğru kaynağı oluşturmak için geliştirildi.',
     challenge:
-      'Aynı ürünün her pazarda farklı adı, farklı teknik belgesi ve farklı fiyatı vardı. Bu farklılıkları tek bir katalogda kaybetmeden yönetmek gerekiyordu; ayrıca her bayinin yalnızca kendi verisini görmesi şarttı.',
+      'Farklı markaların ürün, dil ve içerik ihtiyaçları değişirken aynı özelliklerin tekrar tekrar geliştirilmemesi gerekiyordu. Buna karşılık her markanın operasyonel verisi ve canlı kurulumu birbirinden bağımsız kalmalıydı.',
     approach:
-      'Veri modelini kiracı (tenant) ve dil ekseninde ayırdık: ürün tek kayıt, çevirisi ve pazara özel alanları ayrı. Yetkilendirme kiracı düzeyinde kurgulandı, böylece bayi kendi dışındaki hiçbir kayda erişemiyor.',
+      'Frontend, backend ve ortak paketler yeniden kullanılabilir bir çekirdekte toplandı. Ensotek, Kühlturm ve Karbon Kompozit uygulamaları ayrı yapılandırma, dağıtım ve veritabanlarıyla çalışacak biçimde ayrıştırıldı.',
     steps: [
       'Ürün ve belge envanteri çıkarıldı',
-      'Çok kiracılı veri modeli ve yetki katmanı kuruldu',
+      'Ortak paketler ile marka bazlı uygulama sınırları kuruldu',
       'Katalog, teklif ve dokümantasyon modülleri geliştirildi',
       'Çok dilli içerik aktarımı yapıldı',
     ],
@@ -159,14 +159,14 @@ export const PROJECT_CONTENT = [
       'Katalog artık tek kaynaktan yönetiliyor; bayiye giden belge her zaman güncel sürüm. Teklif süreci e-posta zincirinden çıkıp izlenebilir bir akışa dönüştü.',
     results: [
       'Tek doğru kaynak: belge sürüm karmaşası sona erdi',
-      'Bayi bazlı erişim ayrımı',
+      'Marka bazlı bağımsız veri ve dağıtım sınırları',
       'Çok dilli katalog tek panelden yönetiliyor',
-      'Yeni pazar eklemek yeni kurulum gerektirmiyor',
+      'Yeni marka ve pazar geliştirmelerinde ortak bileşenler yeniden kullanılabiliyor',
     ],
     sss: [
       [
-        'Çok kiracılı mimari ne kazandırdı?',
-        'Yeni bir bayi ya da pazar eklendiğinde ayrı bir kurulum ve ayrı bir bakım yükü doğmuyor; aynı sistem üzerinde izole bir alan açılıyor.',
+        'Ortak çekirdek mimarisi ne kazandırdı?',
+        'Ürün kataloğu, dokümantasyon ve teklif gibi ortak yetenekler tek kez geliştiriliyor; markalar kendi dağıtım ve veritabanlarını bağımsız biçimde koruyor.',
       ],
       [
         'Mevcut belgeler aktarıldı mı?',
@@ -650,11 +650,12 @@ export const PROJECT_CONTENT = [
       'İnşaat firması için çok dilli kurumsal site: proje galerisi, teklif modülü, PDF çıktısı ve yönetim paneli.',
     tech: ['Next.js', 'Fastify', 'MySQL', 'Drizzle ORM', 'Tailwind CSS', 'Cloudinary'],
     features: [
-      'Proje ve referans galerisi',
+      'Filtrelenebilir proje ve fotoğraf galerisi',
       'Çok dilli içerik yönetimi',
       'Teklif modülü ve PDF çıktısı',
       'Yönetim paneli',
       'Görsel optimizasyonu',
+      'Haberler ve kurumsal içerik yönetimi',
     ],
     lead: 'İnşaat kurumsal sitesi projesinde amaç, tamamlanan işleri görsel ağırlıklı biçimde anlatan ve teklif taleplerini kayıt altına alan bir yapı kurmaktı. Site ve yönetim paneli birlikte geliştirildi.',
     hakkinda:
@@ -747,29 +748,31 @@ export const PROJECT_CONTENT = [
     client: 'Sportoonline',
     meta_title: 'Spor E-Ticaret Platformu: Sportoonline | GZL Teknoloji',
     meta_description:
-      'Spor e-ticaret platformu vaka çalışması: çok kategorili ürün yapısı, sepet, kupon ve mağaza yönetimi tek sistemde kuruldu.',
+      'Sportoonline vaka çalışması: Laravel API, Next.js web ve yönetim paneli, Flutter mobil uygulama ve çok mağazalı e-ticaret akışları.',
     summary:
-      'Spor giyim, supplement ve outdoor ürünlerini listeleyen çok kategorili e-ticaret platformu.',
-    tech: ['Next.js', 'Fastify', 'MySQL', 'Drizzle ORM', 'Tailwind CSS', 'Cloudinary'],
+      'Laravel API, Next.js müşteri ve yönetim uygulamaları ile Flutter mobil uygulamayı birleştiren çok mağazalı spor ve yaşam e-ticaret platformu.',
+    tech: ['Laravel', 'PHP', 'Next.js', 'React', 'TypeScript', 'Flutter', 'MySQL', 'Tailwind CSS', 'Redux Toolkit', 'React Query'],
     features: [
       'Çok kategorili ürün yapısı',
       'Varyant ve stok yönetimi',
       'Sepet, kupon ve kampanya',
       'Sipariş yönetimi',
-      'Mağaza ve içerik yönetimi',
+      'Çoklu mağaza ve satıcı yönetimi',
+      'Flutter mobil müşteri uygulaması',
     ],
-    lead: 'Spor e-ticaret platformu, farklı ürün gruplarını tek mağazada toplayan bir satış kanalı kurmak için geliştirildi. Ürün yapısı, sepet akışı ve yönetim paneli birlikte tasarlandı.',
+    lead: 'Sportoonline, farklı spor ve yaşam ürünlerini çok kanallı bir satış altyapısında toplamak için QuickEcommerce ürün ailesi üzerinde geliştirildi. Laravel API, Next.js müşteri vitrini ve yönetim paneli ile Flutter mobil uygulama birlikte çalışıyor.',
     hakkinda:
-      'Spor giyim, supplement ve outdoor ürünleri farklı özellik setlerine sahiptir: birinde beden, diğerinde tat ve gramaj belirleyicidir. Tek bir ürün modeliyle bu farklılıkları taşımak projenin merkezindeki konuydu.',
+      'Spor, outdoor, supplement ve yaşam ürünleri farklı özellik setlerine sahiptir. Ürün, stok ve fiyat verisini web, yönetim paneli, mobil uygulama ve çoklu mağaza akışlarında tutarlı taşımak projenin merkezindeki konuydu.',
     challenge:
       'Kategoriler arasında ortak olmayan özellikler yüzünden filtreleme karmaşıklaşıyordu. Ayrıca kampanya kurgularının kategori bazlı çalışması gerekiyordu.',
     approach:
-      'Ürün modelini çekirdek alanlar ve kategoriye özel alanlar olarak ikiye ayırdık. Filtreler kategori bağlamında üretiliyor; kampanya kuralları da aynı yapıdan besleniyor.',
+      'Laravel tabanlı ticaret API’sini ortak kaynak olarak kurguladık. Next.js vitrini ve yönetim paneli ile Flutter mobil uygulama aynı ürün, mağaza, sepet, kampanya ve sipariş kurallarını kullanıyor.',
     steps: [
       'Kategori ve özellik matrisi çıkarıldı',
       'Ürün modeli ve varyant yapısı kuruldu',
       'Sepet, kupon ve sipariş akışı geliştirildi',
       'Test siparişleriyle uçtan uca doğrulandı',
+      'Ürün kaynağı ve fiyat-stok senkronizasyon işleri kuruldu',
     ],
     outcome:
       'Farklı ürün grupları aynı mağazada, kendi mantığına uygun biçimde listeleniyor. Kampanyalar kategori bazında tanımlanabiliyor ve sipariş akışı tek panelden izleniyor.',
@@ -778,6 +781,7 @@ export const PROJECT_CONTENT = [
       'Varyant yönetimi tek yerde',
       'Kampanya kuralları esnek',
       'Sipariş süreci uçtan uca izlenebiliyor',
+      'Web, yönetim ve mobil kanallar aynı ticaret çekirdeğini kullanıyor',
     ],
     durum: 'Platform 2026 itibarıyla canlıda ve ürün kataloğu genişletiliyor.',
     sss: [

@@ -34,6 +34,7 @@ const CONTACT_COPY = {
     emailAddress: 'E-Mail-Adresse',
     phoneField: 'Telefon',
     subject: 'Betreff',
+    message: 'Nachricht',
     submit: 'Nachricht senden',
     // Paket CTA'si ?paket= ile geldiginde konu alanina yazilir
     package_subject_prefix: 'Paketanfrage',
@@ -50,11 +51,12 @@ const CONTACT_COPY = {
     emailAddress: 'Email address',
     phoneField: 'Your phone',
     subject: 'Subject',
+    message: 'Message',
     submit: 'Send Message',
     package_subject_prefix: 'Package enquiry',
   },
   tr: {
-    headline: 'Iletisime gec',
+    headline: 'İletişime geçin',
     intro:
       'Projenizi, hedefinizi ve mevcut durumu kısaca anlatın. Size gerçekçi bir teknik değerlendirme ile dönüş yaparım.',
     phone: 'Telefon',
@@ -65,12 +67,15 @@ const CONTACT_COPY = {
     emailAddress: 'E-posta adresi',
     phoneField: 'Telefon',
     subject: 'Konu',
+    message: 'Mesaj',
     submit: 'Mesaj gönder',
     package_subject_prefix: 'Paket teklifi',
   },
 } as const;
 
-export default function Contact1() {
+export default function Contact1({ pageHeading = false }: { pageHeading?: boolean } = {}) {
+  const Heading = pageHeading ? 'h1' : 'h2';
+  const Subheading = pageHeading ? 'h2' : 'h3';
   const pathname = usePathname() || '/';
   const localeForLinks = useMemo(() => resolveLocaleForLinks(pathname, 'de'), [pathname]);
   const localeForApi = useMemo(() => resolveLocaleForApi(pathname), [pathname]);
@@ -167,7 +172,7 @@ export default function Contact1() {
       className="section-contact-1 bg-900 position-relative pt-150 pb-lg-250 pb-150 overflow-hidden"
     >
       <div className="container position-relative z-1">
-        <h2 className="ds-3 mt-3 mb-3 text-primary-1">{section.headline || copy.headline}</h2>
+        <Heading className="ds-3 mt-3 mb-3 text-primary-1">{section.headline || copy.headline}</Heading>
 
         <span className="fs-5 fw-medium text-200">{section.intro || copy.intro}</span>
 
@@ -183,7 +188,7 @@ export default function Contact1() {
                   <span className="text-400 fs-5">
                     {section.cards?.phone_label || copy.phone}
                   </span>
-                  <h3 className="h6 mb-0">{phone}</h3>
+                  <Subheading className="h6 mb-0">{phone}</Subheading>
                 </div>
                 <Link
                   href={`tel:${phone}`}
@@ -200,7 +205,7 @@ export default function Contact1() {
               </div>
               <div className="ps-3">
                 <span className="text-400 fs-5">{section.cards?.email_label || copy.email}</span>
-                <h3 className="h6 mb-0">{email || '-'}</h3>
+                <Subheading className="h6 mb-0">{email || '-'}</Subheading>
               </div>
               {email ? (
                 <Link
@@ -219,7 +224,7 @@ export default function Contact1() {
                 </div>
                 <div className="ps-3">
                   <span className="text-400 fs-5">{section.cards?.skype_label || 'Skype'}</span>
-                  <h3 className="h6 mb-0">{skype}</h3>
+                  <Subheading className="h6 mb-0">{skype}</Subheading>
                 </div>
                 <Link
                   href={`skype:${encodeURIComponent(skype)}?chat`}
@@ -236,7 +241,7 @@ export default function Contact1() {
               </div>
               <div className="ps-3">
                 <span className="text-400 fs-5">{section.cards?.address_label || copy.address}</span>
-                <h3 className="h6 mb-0">{address || '-'}</h3>
+                <Subheading className="h6 mb-0">{address || '-'}</Subheading>
               </div>
               {address ? (
                 <Link
@@ -251,7 +256,7 @@ export default function Contact1() {
           <div className="col-lg-7 offset-lg-1 ps-lg-0 pt-5 pt-lg-0">
             <div className="position-relative">
               <div className="position-relative z-2">
-                <h3>{section.form?.title || copy.formTitle}</h3>
+                <Subheading className="h3 text-100">{section.form?.title || copy.formTitle}</Subheading>
 
                 <form onSubmit={onSubmit}>
                   <div className="row mt-3">
@@ -267,9 +272,9 @@ export default function Contact1() {
                     />
 
                     <div className="col-md-6">
-                      <label className="mb-1 mt-3 text-dark" htmlFor="name">
+                      <label className="mb-1 mt-3 text-100" htmlFor="name">
                         {section.form?.name_label || copy.name}{' '}
-                        <span className="text-primary-1">*</span>
+                        <span aria-hidden="true">*</span>
                       </label>
                       <input
                         type="text"
@@ -284,9 +289,9 @@ export default function Contact1() {
                     </div>
 
                     <div className="col-md-6">
-                      <label className="mb-1 mt-3 text-dark" htmlFor="email">
+                      <label className="mb-1 mt-3 text-100" htmlFor="email">
                         {section.form?.email_label || copy.emailAddress}{' '}
-                        <span className="text-primary-1">*</span>
+                        <span aria-hidden="true">*</span>
                       </label>
                       <input
                         type="email"
@@ -301,7 +306,7 @@ export default function Contact1() {
                     </div>
 
                     <div className="col-md-6">
-                      <label className="mb-1 mt-3 text-dark" htmlFor="phone">
+                      <label className="mb-1 mt-3 text-100" htmlFor="phone">
                         {section.form?.phone_label || copy.phoneField}
                       </label>
                       <input
@@ -316,7 +321,7 @@ export default function Contact1() {
                     </div>
 
                     <div className="col-md-6">
-                      <label className="mb-1 mt-3 text-dark" htmlFor="subject">
+                      <label className="mb-1 mt-3 text-100" htmlFor="subject">
                         {section.form?.subject_label || copy.subject}
                       </label>
                       <input
@@ -331,9 +336,9 @@ export default function Contact1() {
                     </div>
 
                     <div className="col-12">
-                      <label className="mb-1 mt-3 text-dark" htmlFor="message">
-                        {section.form?.message_label || 'Message'}{' '}
-                        <span className="text-primary-1">*</span>
+                      <label className="mb-1 mt-3 text-100" htmlFor="message">
+                        {section.form?.message_label || copy.message}{' '}
+                        <span aria-hidden="true">*</span>
                       </label>
                       <textarea
                         className="form-control border rounded-3 pb-10"

@@ -2,17 +2,12 @@
 /**
  * Sunucuda derleme kilidi (2026-10-01, hepsihal ile ayni kural).
  *
- * vps-guezel sunucusu (72.61.23.36) 1 vCPU / 3.9 GB RAM ve 7 canli siteyi tasiyor.
- * Sunucuda next build / tsc dakikalarca tam CPU yer; build boyunca tum siteler
- * yavaslar (2026-09-03 CPU krizi: load 36, tum siteler dustu). Ayrica root ile
- * alinan bir build `.next`'i root'a birakmis, PM2 sureci ISR onbellegine yazamamis
- * ve sayfalar haftalarca yenilenmemisti.
- *
- * Derleme YEREL yapilir: `bash scripts/deploy-yerel.sh`.
+ * Sunucu kucuk ve birden cok canli siteyi tasiyor. Sunucuda next build / tsc dakikalarca
+ * tam CPU yer, build boyunca tum siteler yavaslar. Derleme isci bilgisayarda yapilir:
+ * scripts/deploy-yerel.sh.
  *
  * Sunucuda `/etc/vps-guezel-derleme-yasak` dosyasi durur; varken her build betigi
- * burada durur. Yalniz acil durumda (yerel makineye erisim yok, site kirik):
- * SUNUCUDA_DERLE=evet-acil
+ * burada durur. Yalniz acil durumda: SUNUCUDA_DERLE=evet-acil
  */
 import { existsSync } from 'node:fs';
 

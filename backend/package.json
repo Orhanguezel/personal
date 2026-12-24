@@ -8,7 +8,7 @@
     "lint": "biome lint .",
     "check": "biome check .",
     "check:fix": "biome check --write .",
-    "test": "bun test ../../packages/shared-backend/modules/social/*.test.ts ../../packages/shared-backend/modules/_shared/*.test.ts",
+    "test": "bun test test/*.test.ts ../../packages/shared-backend/modules/social/*.test.ts ../../packages/shared-backend/modules/_shared/*.test.ts",
     "start": "node --experimental-specifier-resolution=node dist/index.js",
     "start:bun": "bun dist/index.js",
     "projects:validate": "node scripts/validate-project-portfolios.mjs",

@@ -91,6 +91,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     '/faq',
     '/impressum',
     '/products',
+    '/contact',
   ];
 
   for (const locale of activeLocales) {

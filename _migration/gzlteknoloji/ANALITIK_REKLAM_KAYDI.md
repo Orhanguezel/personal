@@ -19,7 +19,7 @@
 | Google Ads / Conversion | — | Hiç yok |
 
 ## Diğer notlar
-- ekosistem-sosyal-medya projesinde gzlteknoloji **tenant kaydı YOK** (arandı, bulunamadı).
+- tanitio projesinde gzlteknoloji **tenant kaydı YOK** (arandı, bulunamadı).
 - Analitik altyapı kodu (consent-gated Pixel/GA/GTM) guezelwebdesign'da da mevcut/benzer — yeni gzlteknoloji.com deployment'ında Pixel ID `38701926646073227` site_settings.facebook_pixel_id'ye yazılarak aktive edilir.
 - Reklam hesabı / Meta Business / Google Ads hesap bilgileri **Orhan'da** (bu repoda tutulmuyordu).
 

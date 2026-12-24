@@ -2,6 +2,8 @@
   "services": { "tr": "hizmetler", "de": "leistungen", "en": "services" },
   "pricing":  { "tr": "paketler",  "de": "preise",     "en": "pricing" },
   "products": { "tr": "urunler",   "de": "produkte",   "en": "products" },
+  "cart":     { "tr": "sepet",     "de": "warenkorb",   "en": "cart" },
+  "sites":    { "tr": "sitelerim", "de": "meine-websites", "en": "my-sites" },
   "work":     { "tr": "portfolyo", "de": "projekte",   "en": "work" },
   "blog":     { "tr": "blog",      "de": "blog",       "en": "blog" },
   "contact":  { "tr": "iletisim",  "de": "kontakt",    "en": "contact" },

@@ -8,6 +8,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 
 import Layout from '@/components/layout/Layout';
+import styles from '@/components/content/legal.module.css';
 import BreadcrumbJsonLd from '@/seo/BreadcrumbJsonLd';
 import { unwrapRouteParams, normalizeLocaleParam } from '@/i18n/localeParam';
 import { BASE_URL } from '@/integrations/apiBase';
@@ -87,19 +88,19 @@ export default async function ImpressumPage({
       <section className="section-impressum pt-120 pb-150">
         <div className="container">
           <div className="row justify-content-center">
-            <div className="col-lg-9">
-              <h1 className="ds-3 mb-4 text-dark">{title}</h1>
+            <div className={styles.document}>
+              <h1>{title}</h1>
               {html ? (
                 <div
-                  className="text-300 fs-5 lh-lg blog-prose"
+                  className="blog-prose"
                   dangerouslySetInnerHTML={{ __html: html }}
                 />
               ) : (
-                <p className="text-300 fs-5">
+                <p>
                   {locale === 'de'
                     ? 'Impressum wird geladen...'
                     : locale === 'tr'
-                      ? 'Yasal bildirim yukleniyor...'
+                      ? 'Yasal bildirim yükleniyor…'
                       : 'Legal notice loading...'}
                 </p>
               )}

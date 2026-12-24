@@ -1,5 +1,5 @@
 import { BASE_URL } from '@/integrations/apiBase';
-import { localizePath, routeFromSegment } from '@/i18n/routes';
+import { localizePath, publicLocaleOrigin, routeFromSegment } from '@/i18n/routes';
 export const commonEnabled = process.env.NEXT_PUBLIC_SHARED_CONTENT === '1';
 export async function resolveCommon(kind: string, locale: string, slug: string) {
   const r = await fetch(
@@ -27,7 +27,7 @@ export function commonRoute(path: string) {
 }
 export async function commonAlternates(path: string) {
   const { locale, route, kind, slug } = commonRoute(path);
-  if (!kind && !!route) return null;
+  if (!kind && route && route !== 'contact') return null;
   if (kind && slug) {
     const r = await resolveCommon(kind, locale, decodeURIComponent(slug));
     return r
@@ -37,7 +37,7 @@ export async function commonAlternates(path: string) {
   const languages: Record<string, string> = {};
   for (const l of ['de', 'en', 'tr'])
     languages[l] =
-      (l === 'tr' ? 'https://gzlteknoloji.com' : 'https://www.guezelwebdesign.com') +
+      publicLocaleOrigin(l) +
       '/' +
       l +
       (route ? localizePath(l, '/' + route) : '');

@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 
 import Layout from '@/components/layout/Layout';
+import styles from '@/components/content/legal.module.css';
 import { BASE_URL } from '@/integrations/apiBase';
 import type { CustomPageView } from '@/integrations/shared';
 import { extractHtmlFromPost, normalizeCustomPage, sanitizeBlogHtml } from '@/integrations/shared';
@@ -40,10 +41,10 @@ export async function CustomContentPage({
       <section className="section-details pt-130 pb-100">
         <div className="container">
           <div className="row">
-            <div className="col-lg-10 mx-lg-auto">
+            <div className={styles.document}>
               <div className="text-center mb-6">
-                <h1 className="ds-3 mt-3 mb-3 text-dark">{page.title}</h1>
-                {summary ? <p className="text-300 fs-5 mb-0">{summary}</p> : null}
+                <h1>{page.title}</h1>
+                {summary ? <p className="mb-0">{summary}</p> : null}
               </div>
               <div className="blog-prose" dangerouslySetInnerHTML={{ __html: html }} />
             </div>

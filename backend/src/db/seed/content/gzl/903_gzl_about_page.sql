@@ -13,8 +13,8 @@
 SET NAMES utf8mb4;
 
 INSERT INTO `custom_pages` (`id`, `module_key`, `is_published`, `display_order`)
-VALUES ('8478ea33-66fd-5f08-912c-1aff9da9eb06', 'corporate', 1, 1)
-ON DUPLICATE KEY UPDATE `module_key` = VALUES(`module_key`), `is_published` = VALUES(`is_published`), `updated_at` = CURRENT_TIMESTAMP(3);
+VALUES ('8478ea33-66fd-5f08-912c-1aff9da9eb06', 'about', 1, 1)
+ON DUPLICATE KEY UPDATE `is_published` = VALUES(`is_published`), `updated_at` = CURRENT_TIMESTAMP(3);
 
 INSERT INTO `custom_pages_i18n`
   (`id`, `page_id`, `locale`, `title`, `slug`, `content`, `summary`, `meta_title`, `meta_description`)
@@ -24,7 +24,7 @@ VALUES
 <p>Kurucumuz <strong>Orhan Güzel</strong>, yazılım sektörüne geçmeden önce 15 yıl kamu sektöründe mühendis olarak görev yaptı. Bu dönemin kazandırdığı proje disiplini, şartname okuma alışkanlığı ve süreç yönetimi becerisi, bugün her yazılım projemizde uyguladığımız çalışma biçiminin temelini oluşturuyor: net kapsam, yazılı teslim kriterleri ve ölçülebilir sonuç.</p>
 <p>Yazılıma geçiş bir kariyer değişikliğinden fazlasıydı. Orhan Güzel, DCI Web Geliştirme programını (2025) tamamladıktan sonra Almanya ve Türkiye pazarlarında art arda gerçek projeler geliştirdi ve canlıya aldı. Almanya''daki çalışmalarımız guezelwebdesign.de üzerinden yürütülür. Bugün anlattığımız her yetkinliğin arkasında bizzat tasarlanmış, kodlanmış, yayına alınmış ve işletilen bir sistem vardır — ikinci elden aktarılan bilgi değil, birinci el deneyim.</p>
 <h2>Kanıtlanabilir işler</h2>
-<p>Portfolyomuzda <strong>21 tamamlanmış proje</strong> yer alıyor. Öne çıkanlar:</p>
+<p>29 Ağustos 2026 tarihli GZL Gelir CRM envanterimizde <strong>103 kanonik yazılım projesi</strong> bulunuyor; bunların <strong>34''ü deploy ve canlılık kanıtıyla doğrulanmış aktif sistemdir</strong>. <a href="https://github.com/Orhanguezel">GitHub hesabımızda</a> bize ait <strong>109 depo</strong> yer alıyor: 93 herkese açık, 16 özel. Müşteri gizliliği nedeniyle portfolyo sayfamızda yalnızca yayın izni bulunan seçilmiş çalışmalar gösterilir. Öne çıkanlar:</p>
 <ul>
 <li><strong>Sportoonline</strong> — spor ve outdoor e-ticaret platformu (canlı)</li>
 <li><strong>Ensotek</strong> — çok kiracılı B2B SaaS platformu (canlı)</li>
@@ -60,7 +60,7 @@ VALUES
 <li><strong>E-posta:</strong> info@gzlteknoloji.com</li>
 <li>Almanya''daki çalışmalarımız guezelwebdesign.de üzerinden yürütülür (ayrı tüzel yapı).</li>
 </ul>',
-   'GZL Teknoloji — Gemlik/Bursa merkezli yazılım ve dijital danışmanlık şirketi.', 'Hakkımızda | GZL Teknoloji', 'GZL Danışmanlık Hizmetleri ve Teknoloji Ltd. Şti. — Gemlik/Bursa merkezli yazılım şirketi. 21 tamamlanmış proje, özel yazılım, e-ticaret, otomasyon ve GEO/SEO danışmanlığı.')
+   'GZL Teknoloji — Gemlik/Bursa merkezli yazılım ve dijital danışmanlık şirketi.', 'Hakkımızda | GZL Teknoloji', 'GZL Teknoloji: 100+ projelik yazılım envanteri, 30+ doğrulanmış canlı sistem; özel yazılım, e-ticaret, otomasyon ve GEO/SEO deneyimi.')
 ON DUPLICATE KEY UPDATE `title` = VALUES(`title`), `content` = VALUES(`content`),
   `summary` = VALUES(`summary`), `meta_title` = VALUES(`meta_title`),
   `meta_description` = VALUES(`meta_description`), `updated_at` = CURRENT_TIMESTAMP(3);
@@ -73,7 +73,7 @@ VALUES
 <p>Our founder, <strong>Orhan Güzel</strong>, worked for 15 years as an engineer in the public sector before moving into software. The project discipline, specification-driven thinking and process management skills from that period form the foundation of how we run every software project today: a clear scope, written acceptance criteria and measurable results.</p>
 <p>The move into software was more than a career change. After completing the DCI Web Development program (2025), Orhan Güzel built and shipped a series of real, production projects for the German and Turkish markets. Our work in Germany is carried out through guezelwebdesign.de. Behind every capability we describe there is a system that was personally designed, coded, deployed and operated — first-hand experience, not second-hand knowledge.</p>
 <h2>Verifiable work</h2>
-<p>Our portfolio contains <strong>21 completed projects</strong>. Highlights include:</p>
+<p>As of 29 August 2026, our GZL Gelir CRM inventory contains <strong>103 canonical software projects</strong>; <strong>34 are active systems verified by deployment and live-service evidence</strong>. Our <a href="https://github.com/Orhanguezel">GitHub account</a> contains <strong>109 repositories</strong> owned by us: 93 public and 16 private. To protect client confidentiality, our portfolio page shows only selected work approved for publication. Highlights include:</p>
 <ul>
 <li><strong>Sportoonline</strong> — sports and outdoor e-commerce platform (live)</li>
 <li><strong>Ensotek</strong> — multi-tenant B2B SaaS platform (live)</li>
@@ -109,7 +109,7 @@ VALUES
 <li><strong>E-mail:</strong> info@gzlteknoloji.com</li>
 <li>Our work in Germany is carried out through guezelwebdesign.de (a separate legal entity).</li>
 </ul>',
-   'GZL Technology — software and digital consulting company based in Gemlik/Bursa, Türkiye.', 'About Us | GZL Technology', 'GZL Danismanlik Hizmetleri ve Teknoloji Ltd. Sti. — software company based in Gemlik/Bursa. 21 completed projects, custom software, e-commerce, automation and GEO/SEO consulting.')
+   'GZL Technology — software and digital consulting company based in Gemlik/Bursa, Türkiye.', 'About Us | GZL Technology', 'GZL Technology: 100+ software projects and 30+ verified live systems; custom software, e-commerce, automation and GEO/SEO expertise.')
 ON DUPLICATE KEY UPDATE `title` = VALUES(`title`), `content` = VALUES(`content`),
   `summary` = VALUES(`summary`), `meta_title` = VALUES(`meta_title`),
   `meta_description` = VALUES(`meta_description`), `updated_at` = CURRENT_TIMESTAMP(3);

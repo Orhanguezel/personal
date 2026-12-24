@@ -14,9 +14,16 @@ import { normalizeProduct } from '@/integrations/shared/products.types';
 import { mergeSeoPage } from '@/integrations/shared';
 import { getResourceLocalizedSlugsBySlug } from '@/seo/localizedSlugs.server';
 import { localizePath } from '@/i18n/routes';
+import { notFound } from 'next/navigation';
+import WebsiteOfferProduct from '@/components/website-offer/WebsiteOfferProduct';
+import { getWebsiteOffer, offerSlug } from '@/components/website-offer/websiteOffer.server';
+import '@/public/assets/css/website-commerce.css';
 
-async function getProductBySlug(slug: string, locale: string) {
-  const preview=await previewFor('products',slug);if(preview)return normalizeProduct(preview);
+async function getProductBySlug(slug: string, locale: string, allowPreview = true) {
+  if (allowPreview) {
+    const preview = await previewFor('products', slug);
+    if (preview) return normalizeProduct(preview);
+  }
   const base = String(BASE_URL || '').replace(/\/+$/, '');
   const url = `${base}/products/by-slug/${encodeURIComponent(slug)}?locale=${locale}&default_locale=${locale}`;
 
@@ -36,7 +43,14 @@ export default async function ProductDetailPage({
 }) {
   const { locale, slug } = await params;
   const safeLocale = normalizeLocaleParam(locale);
-  const product = await getProductBySlug(slug, safeLocale);
+  const offer = offerSlug.exec(slug);
+  if (offer) {
+    const website = await getWebsiteOffer(offer[1], safeLocale);
+    if (!website) notFound();
+    return <Layout headerStyle={1} footerStyle={1}><WebsiteOfferProduct offer={website} /></Layout>;
+  }
+  const preview = await previewFor('products', slug);
+  const product = preview ? normalizeProduct(preview) : await getProductBySlug(slug, safeLocale, false);
 
   if (!product) {
     const missingCopyByLocale = {
@@ -67,9 +81,13 @@ export default async function ProductDetailPage({
     );
   }
 
+  const checkoutId = `urun-${product.id.replaceAll('-', '')}`;
+  const purchase = !preview && /^urun-[a-f0-9]{32}$/.test(checkoutId)
+    ? await getWebsiteOffer(checkoutId, safeLocale).catch(() => null) : null;
+
   return (
     <Layout headerStyle={1} footerStyle={1}>
-      <ProductDetailClient locale={safeLocale} product={product} />
+      <ProductDetailClient locale={safeLocale} product={product} purchase={purchase} />
     </Layout>
   );
 }
@@ -82,6 +100,12 @@ export async function generateMetadata({
   const p = await unwrapRouteParams(params);
   const locale = normalizeLocaleParam(p?.locale);
   const slug = p?.slug || '';
+  const offer = offerSlug.exec(slug);
+  if (offer) {
+    const website = await getWebsiteOffer(offer[1], locale);
+    if (!website) notFound();
+    return { title: website.title, robots: { index: false, follow: false, nocache: true } };
+  }
 
   const [product, localizedSlugs] = await Promise.all([
     getProductBySlug(slug, locale),

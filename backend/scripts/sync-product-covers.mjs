@@ -56,7 +56,7 @@ const STANDARD_COVER = 'docs/portfolio/assets/00-cover.png';
  */
 const PRODUCTS = [
   { slug: 'geoserra', project: 'vps-guezel/geoserra', file: 'geoserra.webp' },
-  { slug: 'sosyal-medya-platformu', project: 'ekosistem-sosyal-medya', file: 'sozial.webp' },
+  { slug: 'sosyal-medya-platformu', project: 'tanitio', file: 'sozial.webp' },
   { slug: 'katalogai', project: 'tarim-dijital-ekosistem/projects/katalogAI', file: 'katalogai.webp' },
   { slug: 'scraper-api', project: 'vps-guezel/scraper-service', file: 'scraper-api.webp' },
   // 2026-08-29 karar (Orhan): kart yalnizca Ihracat Radari olarak kalir.

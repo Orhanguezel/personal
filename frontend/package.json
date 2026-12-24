@@ -14,7 +14,8 @@
     "lh:autorun": "lhci autorun --config=./lighthouserc.cjs",
     "lh:collect": "lhci collect --config=./lighthouserc.cjs",
     "ui:generate": "node scripts/generate-ui-settings.mjs",
-    "build:deploy": "node ../scripts/derleme-kilidi.mjs && node scripts/generate-ui-settings.mjs && next build"
+    "locale:audit": "node scripts/audit-public-locales.mjs",
+    "build:deploy": "node ../scripts/derleme-kilidi.mjs && node scripts/generate-ui-settings.mjs && node scripts/generate-llms.mjs && node scripts/audit-public-locales.mjs && next build"
   },
   "dependencies": {
     "@next/third-parties": "^16.1.6",

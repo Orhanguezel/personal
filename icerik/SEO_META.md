@@ -17,8 +17,8 @@
 | `/paketler` | EN | E-Commerce & Social Media Packages \| GZL Teknoloji (50) | Basic, Standard and Pro packages for e-commerce websites and social media management. Transparent pricing and defined delivery times. (133) |
 | `/urunler` | TR | SaaS Ürünler: Lead Paneli, Otomasyon \| GZL Teknoloji (52) | MarketPulse lead bulma ve rakip takip paneli, SocialPulse sosyal medya otomasyonu ve diğer SaaS ürünlerimiz. İnceleyin, demo talep edin. (136) |
 | `/urunler` | EN | SaaS Products: Lead Panel, Automation \| GZL Teknoloji (53) | MarketPulse lead generation and competitor tracking panel, SocialPulse social media automation and more. Explore our SaaS products and request a demo. (150) |
-| `/portfolyo` | TR | Portfolyo — 21 Tamamlanmış Proje \| GZL Teknoloji (48) | Sportoonline, Ensotek, Vista İnşaat ve MarketPulse dahil 21 tamamlanmış proje. Gerçek işler ve vaka çalışmalarıyla ne yaptığımızı görün. (136) |
-| `/portfolyo` | EN | Portfolio — 21 Completed Projects \| GZL Teknoloji (49) | 21 completed projects including Sportoonline, Ensotek, Vista Insaat and MarketPulse. See real work and case studies from our team. (130) |
+| `/portfolyo` | TR | Portfolyo ve 100+ Projelik Deneyim \| GZL Teknoloji | 103 projelik kanonik envanterden yayın izni bulunan seçili işler. 34 doğrulanmış canlı sistem ve gerçek vaka çalışmaları. |
+| `/portfolyo` | EN | Portfolio and 100+ Project Experience \| GZL Teknoloji | Selected work from a 103-project canonical inventory, including 34 verified live systems and real case studies. |
 | `/hakkimizda` | TR | Hakkımızda — Bursa Yazılım Firması \| GZL Teknoloji (50) | 15 yıl mühendislik deneyiminden yazılıma: Gemlik/Bursa merkezli GZL Teknoloji'nin kuruluş hikâyesi, kurucusu ve çalışma ilkeleri. (129) |
 | `/hakkimizda` | EN | About Us — Software Company, Bursa \| GZL Teknoloji (50) | From 15 years of engineering to software: the story, founder and working principles of GZL Teknoloji, based in Gemlik/Bursa, Turkiye. (133) |
 | `/teklif-al` | TR | Ücretsiz Teklif Alın \| GZL Teknoloji (36) | Web sitesi, e-ticaret, özel yazılım veya SEO/GEO projeniz için formu doldurun; kapsam ve fiyat içeren net bir teklif hazırlayalım. (130) |
@@ -115,6 +115,7 @@ Kaynak: `GEO_SEO_STRATEJI/01_ANAHTAR_KELIME_HARITASI.md` P0 satırları + iş em
 - Kelime listeleri ve P0 öncelikleri: `GEO_SEO_STRATEJI/01_ANAHTAR_KELIME_HARITASI.md` (Küme A–H + "hızlı zafer 10 kelime")
 - Title/description limitleri ve şablonlar: `GEO_SEO_STRATEJI/02_SAYFA_VE_INDEXLEME.md` (bölüm 3; title ≤60, desc ≤155)
 - Sayfa listesi (`/`, `/hizmetler`, `/paketler`, `/urunler`, `/portfolyo`, `/hakkimizda`, `/teklif-al`, `/faqs`, `/blog`, `/contact`): iş emri
-- Proje sayısı (21) ve adları: `backend/src/db/seed/sql/030_portfolio_projects_seed.sql`, `docs/bionluk/bionluk-icerik.md`
+- Proje sayıları: GZL Gelir CRM kanonik envanteri (29 Ağustos 2026: 103 proje, 34 canlı) ve yetkili GitHub API sorgusu (109 depo: 93 herkese açık, 16 özel)
+- Yayınlanan seçili proje adları: `backend/src/db/seed/sql/030_portfolio_projects_seed.sql`, `docs/bionluk/bionluk-icerik.md`
 - Ürün/hizmet envanteri: `docs/bionluk/bionluk-icerik.md` (16 ilan tablosu)
 - Karakter sayıları: Python `len()` ile satır satır doğrulandı (2026-07-10)

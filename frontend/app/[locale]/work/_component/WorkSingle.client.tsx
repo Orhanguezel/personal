@@ -9,6 +9,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useMemo } from "react";
+import type { PortfolioServiceDetails } from "@/components/content/portfolioServiceDetails.server";
+import { getPortfolioCategory, getPortfolioCategoryLabel } from "@/integrations/shared/portfolio-taxonomy";
 
 import {
   useGetSiteSettingByKeyQuery,
@@ -33,9 +35,11 @@ import { useStaticSiteSetting } from "@/utils/staticSiteSettings";
 export default function WorkSingleClient({
   locale,
   initialProject,
+  serviceDetails,
 }: {
   locale: string;
   initialProject?: unknown;
+  serviceDetails?: PortfolioServiceDetails;
 }) {
   const params = useParams<{ slug?: string; locale?: string }>();
   const slug = (params?.slug ?? "").trim();
@@ -135,10 +139,10 @@ export default function WorkSingleClient({
             <div className="col-lg-8 mx-lg-auto mb-lg-0">
               <div className="text-center">
                 <span className="btn btn-gradient d-inline-block text-uppercase">
-                  {copy.badge}
+                  {getPortfolioCategoryLabel(getPortfolioCategory(detail.id, detail.category), locale)}
                 </span>
 
-                <h3 className="ds-3 mt-3 mb-4 text-dark">{detail.title}</h3>
+                <h1 className="ds-3 mt-3 mb-4 text-dark">{detail.title}</h1>
 
                 {detail.summaryTop ? (
                   <p className="text-300 fs-5 mb-0">{detail.summaryTop}</p>
@@ -216,7 +220,20 @@ export default function WorkSingleClient({
 
             <div className="col-lg-8 mx-lg-auto mt-8">
               <h5 className="fs-5 fw-medium">{copy.description_label}</h5>
-              <p className="text-300">{detail.descriptionText}</p>
+              <p className="work-detail-prose">{detail.descriptionText}</p>
+
+              {serviceDetails && (
+                <>
+                  <h2 className="fs-5 fw-medium mt-4">
+                    {locale === 'tr' ? 'Verilen hizmetler' : locale === 'de' ? 'Erbrachte Leistungen' : 'Services delivered'}
+                  </h2>
+                  <ul className="work-detail-prose ps-3">
+                    {serviceDetails.services.map(service => <li key={service}>{service}</li>)}
+                  </ul>
+                  <h2 className="fs-5 fw-medium mt-4">{serviceDetails.seoTitle}</h2>
+                  <p className="work-detail-prose">{serviceDetails.seoDescription}</p>
+                </>
+              )}
 
               {detail.caseStudy &&
               (detail.caseStudy.challenge ||
@@ -322,7 +339,7 @@ export default function WorkSingleClient({
                 <>
                   <h5 className="fs-5 fw-medium mt-4">{copy.details_label}</h5>
                   <div
-                    className="text-300"
+                    className="work-detail-prose"
                     dangerouslySetInnerHTML={{
                       __html: sanitizeHtml(detail.content.html),
                     }}

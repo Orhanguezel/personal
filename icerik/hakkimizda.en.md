@@ -10,7 +10,7 @@ The move into software was more than a career change. After completing the DCI W
 
 ## Verifiable work
 
-Our portfolio contains **21 completed projects**. Highlights include:
+As of 29 August 2026, our GZL Gelir CRM inventory contains **103 canonical software projects**; **34 are active systems verified by deployment and live-service evidence**. Our [GitHub account](https://github.com/Orhanguezel) contains **109 repositories** owned by us: 93 public and 16 private. To protect client confidentiality, our portfolio page shows only selected work approved for publication. Highlights include:
 
 - **Sportoonline** — sports and outdoor e-commerce platform (live)
 - **Ensotek** — multi-tenant B2B SaaS platform (live)
@@ -50,7 +50,9 @@ Our service history on Bionluk shows 16 completed orders with a 4.50/5 rating (a
 ## Kaynak / dayanak
 
 - Company details (name, headquarters, incorporation date, director, e-mail): work order / company records (2026-07-10)
-- Portfolio count and project names: `backend/src/db/seed/sql/030_portfolio_projects_seed.sql` (21 projects) and `docs/bionluk/bionluk-icerik.md` (21 portfolio items)
+- Canonical project and live-system counts: GZL Gelir CRM project inventory (29 August 2026: 103 projects, 34 live)
+- GitHub repository counts: authorized GitHub API query for the Orhanguezel account (29 August 2026: 93 public, 16 private)
+- Selected project names published on the site: `backend/src/db/seed/sql/030_portfolio_projects_seed.sql` and `docs/bionluk/bionluk-icerik.md`
 - Live-site status (Sportoonline, Ensotek, Vista İnşaat, Bereket Fide): workspace project inventory (`/home/orhan/Documents/Projeler/CLAUDE.md`, live sites table)
 - Bionluk statistics (16 orders, 4.50/5, DCI education 2025): `docs/bionluk/bionluk-icerik.md` (data dated 2026-06-11)
 - Founder narrative (15 years of public-sector engineering → software): company narrative provided in the work order; intended to align with the Person schema

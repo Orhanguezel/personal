@@ -1,9 +1,13 @@
+import WebsitePlans from './WebsitePlans';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Project, ServiceDto, ProductDto, UiHomeCopy } from '@/integrations/shared';
 import { sanitizeHtml } from '@/integrations/shared';
 import { localizePath } from '@/i18n/routes';
 import brandGenerated from '@/config/brand.generated.json';
+import PortfolioReview from '@/components/content/PortfolioReview';
+import { featuredPortfolioReviews, portfolioReviews } from '@/components/content/portfolioReviews.server';
+import showcase from '@/components/content/showcase.module.css';
 import styles from './HomeLanding.module.css';
 
 const COPY = {
@@ -12,6 +16,7 @@ const COPY = {
     allServices: 'Tüm hizmetler', products: 'SaaS ürünlerimiz', productsIntro: 'İş süreçlerini hızlandıran, ölçülebilir ve ölçeklenebilir platformlar.',
     allProducts: 'Tüm ürünler', detail: 'Detayları incele', projects: 'Seçili projeler', projectsIntro: 'Üretime aldığımız platformlardan ve dijital çalışmalardan seçkiler.',
     allProjects: 'Tüm projeler', projectDetail: 'Projeyi incele', contactTitle: 'Projenizi birlikte netleştirelim.',
+    testimonials: 'Müşteri yorumları',
     contactText: 'İhtiyacınızı anlatın; kapsam, süre ve sonraki adımları açıkça paylaşalım.', contact: 'Projenizi anlatın', productsCta: 'SaaS ürünlerini keşfedin',
   },
   de: {
@@ -19,6 +24,7 @@ const COPY = {
     allServices: 'Alle Leistungen', products: 'Unsere SaaS-Produkte', productsIntro: 'Messbare und skalierbare Plattformen für effizientere Prozesse.',
     allProducts: 'Alle Produkte', detail: 'Details ansehen', projects: 'Ausgewählte Projekte', projectsIntro: 'Eine Auswahl produktiver Plattformen und digitaler Projekte.',
     allProjects: 'Alle Projekte', projectDetail: 'Projekt ansehen', contactTitle: 'Lassen Sie uns Ihr Projekt konkretisieren.',
+    testimonials: 'Kundenstimmen',
     contactText: 'Schildern Sie Ihren Bedarf; wir klären Umfang, Zeitrahmen und nächste Schritte.', contact: 'Projekt besprechen', productsCta: 'SaaS-Produkte entdecken',
   },
   en: {
@@ -26,6 +32,7 @@ const COPY = {
     allServices: 'All services', products: 'Our SaaS products', productsIntro: 'Measurable, scalable platforms that make operations faster.',
     allProducts: 'All products', detail: 'View details', projects: 'Selected projects', projectsIntro: 'A selection of platforms and digital products delivered to production.',
     allProjects: 'All projects', projectDetail: 'View project', contactTitle: 'Let’s make your project concrete.',
+    testimonials: 'Client testimonials',
     contactText: 'Tell us what you need and we will clarify scope, timing, and next steps.', contact: 'Discuss your project', productsCta: 'Explore SaaS products',
   },
 } as const;
@@ -46,6 +53,7 @@ export default function HomeLanding({
 }) {
   const lang = locale.startsWith('tr') ? 'tr' : locale.startsWith('de') ? 'de' : 'en';
   const copy = COPY[lang];
+  const { reviewTheme } = showcase;
   const route = (path: string) => `/${locale}${localizePath(locale, path)}`;
   const contactEmail = String(
     (brandGenerated as { contactEmail?: string; legalEntity?: { email?: string } }).contactEmail ||
@@ -81,6 +89,10 @@ export default function HomeLanding({
           </div>
         </div>
       </section>
+
+      {((lang === 'tr' && process.env.NEXT_PUBLIC_SITE_URL === 'https://gzlteknoloji.com') ||
+        (lang !== 'tr' && process.env.NEXT_PUBLIC_SITE_URL === 'https://www.guezelwebdesign.com')) &&
+        <WebsitePlans key={lang} lang={lang} />}
 
       {services.length > 0 && (
         <section className={styles.section}>
@@ -147,6 +159,24 @@ export default function HomeLanding({
           </div>
         </section>
       )}
+
+      <section id="testimonials" className={`${styles.section} ${styles.testimonials}`} aria-labelledby="testimonials-title">
+        <div className="container">
+          <div className="gzl-home-sectionlead">
+            <h2 id="testimonials-title">{copy.testimonials}</h2>
+          </div>
+          <div className={`${styles.testimonialGrid} ${reviewTheme}`}>
+            {featuredPortfolioReviews.map(({ reviewProjectId, slug, project }) => (
+              <article className={styles.testimonial} key={reviewProjectId}>
+                <PortfolioReview review={portfolioReviews[reviewProjectId]} locale={lang} />
+                <Link href={route(`/work/${slug}`)}>
+                  {project[lang]} <i className="ri-arrow-right-line" aria-hidden="true" />
+                </Link>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section id="contact" className={styles.contact}>
         <div className="container"><div className="gzl-home-contactinner">
