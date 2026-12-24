@@ -6,9 +6,12 @@ const shared = path.resolve(root, '../../packages/shared-backend');
 const shim = path.join(root, 'src/modules/shared-content/routing.ts');
 const test = process.argv.includes('--test');
 const result = await Bun.build({
-  entrypoints: [path.join(root, test ? 'test/shared-content/app.ts' : 'src/index.ts')],
+  // app.js: yayın denemesi uygulamayı port açmadan ve içerik işçisini başlatmadan kurar.
+  entrypoints: test
+    ? [path.join(root, 'test/shared-content/app.ts')]
+    : [path.join(root, 'src/index.ts'), path.join(root, 'src/app.ts')],
   outdir: path.join(root, 'dist'),
-  naming: test ? 'test-app.js' : 'index.js',
+  naming: test ? 'test-app.js' : '[name].js',
   target: 'bun',
   define: { 'process.env.NODE_ENV': JSON.stringify('production') },
   packages: 'external',
@@ -214,9 +217,9 @@ async function sourceFingerprint(dir) {
   await visit(dir);
   return h.digest('hex');
 }
-const sourceCommit = Bun.spawnSync(['git', '-C', root, 'rev-parse', 'HEAD'])
-  .stdout.toString()
-  .trim();
+const sourceCommit =
+  process.env.KAYNAK_COMMIT ||
+  Bun.spawnSync(['git', '-C', root, 'rev-parse', 'HEAD']).stdout.toString().trim();
 const sharedSourceSha256 = await sourceFingerprint(shared);
 const bundle = await fs.readFile(path.join(root, 'dist', test ? 'test-app.js' : 'index.js'));
 await fs.writeFile(

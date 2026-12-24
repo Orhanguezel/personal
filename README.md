@@ -21,7 +21,7 @@ cp admin_panel/.env.example admin_panel/.env
 2. Bağımlılıkları kurun:
 
 ```bash
-(cd backend && bun install)
+# Backend paketleri: ../packages/yayin/arka-uc.sh guezelwebdesign --kilit (kilit packages/yayin altında)
 (cd frontend && bun install)
 (cd admin_panel && bun install)
 ```

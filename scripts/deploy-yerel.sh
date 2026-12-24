@@ -5,7 +5,7 @@
 #   DEPLOY_HOST=<ssh adı> bash scripts/deploy-yerel.sh --yalniz-dene   derler, sunucuda yan portta dener, canlı değişmez
 #   DEPLOY_HOST=<ssh adı> bash scripts/deploy-yerel.sh --geri          bir önceki yayına döner
 # Üçü aynı Next paketini paylaştığı için ayrı ayrı yayınlanmaz. Marka verisi (public/ui, llms, config/brand.generated.json)
-# her kurulumun kendi API'sinden üretilir; bir kurulumun çıktısı ötekine gitmez. API (backend) bu betikle yayınlanmaz.
+# her kurulumun kendi API'sinden üretilir; bir kurulumun çıktısı ötekine gitmez. API (backend): ../packages/yayin/arka-uc.sh guezelwebdesign.
 export LC_ALL=C
 set -euo pipefail
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
