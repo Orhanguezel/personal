@@ -59,8 +59,6 @@ export const env = {
   STORAGE_PUBLIC_API_BASE: process.env.STORAGE_PUBLIC_API_BASE || '',
 
   DB: {
-    host: process.env.DB_HOST || '127.0.0.1',
-    port: toInt(process.env.DB_PORT, 3306),
     user: process.env.DB_USER || 'app',
     password: process.env.DB_PASSWORD || 'app',
     name: process.env.DB_NAME || 'app',

@@ -1,6 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks';
 import mysql, { type PoolConnection } from 'mysql2/promise';
 import { drizzle } from 'drizzle-orm/mysql2';
+import { mysqlAddress } from '@vps/shared-backend/db/address';
 import { enabled, contentConfig, workspaceSchema, publishedSchema, site } from './config';
 import { sharedTables, mediaTables, definitions, type ContentDefinition } from './definitions';
 export type ContentContext = {
@@ -23,8 +24,7 @@ let legacy: mysql.Pool | undefined, content: mysql.Pool | undefined,mediaLocks:m
 export function getMediaLockPool(){return mediaLocks??=mysql.createPool({...contentConfig,connectionLimit:1});}
 export function getLegacyPool() {
   return (legacy ??= mysql.createPool({
-    host: process.env.DB_HOST || 'localhost',
-    port: Number(process.env.DB_PORT) || 3306,
+    ...mysqlAddress(),
     user: process.env.DB_USER || 'root',
     password: process.env.DB_PASSWORD || '',
     database: process.env.DB_NAME || '',

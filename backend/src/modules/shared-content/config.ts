@@ -1,3 +1,4 @@
+import { mysqlAddress } from '@vps/shared-backend/db/address';
 import { schemaName } from './definitions';
 export const enabled = process.env.CONTENT_SHARED_ENABLED === '1';
 export const site = (process.env.CONTENT_SITE_ID || process.env.DEPLOY_PROFILE || 'gwd') as
@@ -9,8 +10,7 @@ export const publishedSchema = schemaName(process.env.CONTENT_PUBLISHED_DB || 'g
 export const isWriter = enabled && process.env.CONTENT_WRITER === '1';
 export const editorOrigin = 'https://panel.guezelwebdesign.com';
 export const contentConfig = {
-  host: process.env.CONTENT_DB_HOST || process.env.DB_HOST || 'localhost',
-  port: Number(process.env.CONTENT_DB_PORT || process.env.DB_PORT || 3306),
+  ...mysqlAddress('CONTENT_'),
   user: process.env.CONTENT_DB_USER || '',
   password: process.env.CONTENT_DB_PASSWORD || '',
   database: workspaceSchema,
