@@ -53,13 +53,13 @@ Iki kurulum da `vps-musteri-bulma` sunucusunda, systemd ile calisir (PM2 yok):
 - **Yayin yalniz:** `LOLA_ARAC=<arac> DEPLOY_HOST=vps-musteri-bulma bash scripts/deploy-yerel.sh`.
   origin/main'i isci bilgisayarda derler; sunucuda paketleri `/opt/guezelweb/runtime/<uygulama>-<kilit>`
   altina kurar, yan portta canliyla karsilastirir, site + panel + duzenleyiciyi birlikte gecirir.
-  Sorun olursa hepsi geri doner. `--yalniz-dene` canliyi degistirmez, `--geri` onceki yayina doner.
+  Sorun olursa hepsi geri doner. `--yalniz-dene` canliyi degistirmez.
 - Uygulamalar ayni Next paketini paylasir; ayri ayri yayinlanmaz, sunucuda elle paket kurulmaz.
 - `runtime-versions.json` kilitteki surumlerle ayni olmali; derleme ve kurulum bunu denetler.
 - Bu betik API'yi (`backend`) yayinlamaz.
 - **Sunucuda yasak:** `bun run build`, `next build`, `tsc`, `bun test`, Playwright, lighthouse, elle dosya degisikligi.
 - **Push yayin degildir.** Kalite kapisi (lint/tsc/build) `yerel-ci.json` ile isci bilgisayarda calisir.
-- Sunucuda calisan surum: `<uygulama dizini>/REVISION`. Yalniz canli ve bir onceki surum tutulur.
+- Sunucuda calisan surum: `<uygulama dizini>/REVISION`. Yalniz canli surum tutulur; eskiye o commit yeniden yayinlanarak donulur (K-007).
 - **Entegrasyon uclari (2026-10-01):** `/api/v1/integrations/tanitio` (Tanitio yalniz gzlteknoloji.com'u
   okur; anahtar yalniz gzl `.env`'inde, gwd'de BOS — onceden iki sitede ayni anahtar vardi) ve
   `/api/v1/integrations/gzl-crm` — 2026-10-01'de ACIK yalniz guezelwebdesign'da (anahtar gwd

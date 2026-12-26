@@ -3,7 +3,6 @@
 # Derleme işçi bilgisayarda yapılır; sunucu yalnız paketleri kurar, yan portta dener, geçer. Sorun olursa hepsi geri döner.
 #   DEPLOY_HOST=<ssh adı> bash scripts/deploy-yerel.sh                 derler, dener, yayınlar
 #   DEPLOY_HOST=<ssh adı> bash scripts/deploy-yerel.sh --yalniz-dene   derler, sunucuda yan portta dener, canlı değişmez
-#   DEPLOY_HOST=<ssh adı> bash scripts/deploy-yerel.sh --geri          bir önceki yayına döner
 # Üçü aynı Next paketini paylaştığı için ayrı ayrı yayınlanmaz. Marka verisi (public/ui, llms, config/brand.generated.json)
 # her kurulumun kendi API'sinden üretilir; bir kurulumun çıktısı ötekine gitmez. API (backend): ../packages/yayin/arka-uc.sh guezelwebdesign.
 export LC_ALL=C
@@ -12,7 +11,7 @@ REPO="$(cd "$(dirname "$0")/.." && pwd)"
 HOST="${DEPLOY_HOST:?DEPLOY_HOST gerekli (ssh adı)}"
 BASE=/var/www/vps-guezel
 MODE="${1:-yayin}"
-case "$MODE" in yayin|--yalniz-dene|--geri) ;; *) echo "Bilinmeyen seçenek: $MODE" >&2; exit 64 ;; esac
+case "$MODE" in yayin|--yalniz-dene) ;; *) echo "Bilinmeyen seçenek: $MODE" >&2; exit 64 ;; esac
 [[ "$HOST" =~ ^[A-Za-z0-9][A-Za-z0-9_.-]*$ ]] || { echo "Geçersiz sunucu adı" >&2; exit 64; }
 gate() { "$REPO/../../calisma-plani/yayin-kapisi" "${LOLA_ARAC:?LOLA_ARAC gerekli}" "$HOST" >/dev/null; }
 remote() { ssh -o BatchMode=yes -o ConnectTimeout=15 -o ServerAliveInterval=30 "$HOST" "$@"; }
@@ -30,7 +29,6 @@ run_on_server() {
   # Dosyadan koşar: standart girdiden okunsaydı içindeki bir komut betiğin kalanını yutabilirdi.
   remote "bash $stage/scripts/vps-yayin.sh $MODE $SHA </dev/null"
 }
-if [ "$MODE" = --geri ]; then run_on_server; exit; fi
 
 live="$(remote "cat $BASE/guezelwebdesign/frontend/REVISION 2>/dev/null || true")"
 [ -z "$live" ] || git -C "$REPO" merge-base --is-ancestor "$live" "$SHA" || { echo "Canlı sürüm main'de değil: $live" >&2; exit 1; }

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # deploy-yerel.sh tarafından sunucuda koşar: paketleri kurar, yeni sürümü yan portta canlıyla karşılaştırır, geçer; sorun olursa geri döner.
-#   vps-yayin.sh yayin|--yalniz-dene|--geri <commit>
+#   vps-yayin.sh yayin|--yalniz-dene <commit>
 export LC_ALL=C
 set -Eeuo pipefail
 umask 022
@@ -17,7 +17,6 @@ unit_of() { case "$1" in *-frontend) echo "guezel-$1" ;; *-admin_panel) echo "gu
 # Canlı yer: site ve panel kendi dizini, düzenleyici sürüm bağlantısı.
 live_of() { case "$1" in *-studio) echo "$STUDIOS/${1%%-*}/current" ;; *) echo "$BASE/$(tree_dir "$1")/${1#*-}" ;; esac; }
 next_of() { case "$1" in *-studio) echo "$STUDIOS/${1%%-*}/current.yeni" ;; *) echo "$(live_of "$1").yeni" ;; esac; }
-prev_of() { case "$1" in *-studio) echo "$STUDIOS/${1%%-*}/previous" ;; *) echo "$(live_of "$1").onceki" ;; esac; }
 port_of() { case "$1" in *-studio) sed -n 's/^PORT=//p' "/etc/musteri-bulma-platform/studio-${1%%-*}.env" ;; *) systemctl show -p ExecStart --value "$(unit_of "$1")" | grep -oE -- '-p [0-9]+' | head -n 1 | cut -c4- ;; esac; }
 setting() { systemctl show -p Environment --value "guezel-${1%%-*}-frontend" | tr ' ' '\n' | sed -n "s/^$2=//p"; }
 compare() { # hedef, canlı port, denenen port
@@ -29,16 +28,6 @@ compare() { # hedef, canlı port, denenen port
 swap() { mv --exchange --no-copy -T "$1" "$2"; }
 restart_all() { local t; for t in "${targets[@]}"; do systemctl restart "$(unit_of "$t")"; done; }
 healthy() { local t port; for t in "${targets[@]}"; do port="$(port_of "$t")"; compare "$t" 0 "$port" || return 1; done; }
-
-if [ "$MODE" = --geri ]; then
-  for t in "${targets[@]}"; do [ -e "$(prev_of "$t")" ] || { echo "Önceki yayın yok: $t" >&2; exit 1; }; done
-  for t in "${targets[@]}"; do swap "$(prev_of "$t")" "$(live_of "$t")"; done
-  restart_all
-  healthy
-  rm -rf -- "$STAGE"
-  echo "Önceki yayına dönüldü"
-  exit 0
-fi
 
 echo "· paketler kuruluyor"
 declare -A modules
@@ -57,7 +46,7 @@ for app in frontend admin_panel; do
 done
 
 trials=()
-finish() { # denemeleri kapatır, geçilmemiş hazırlığı siler
+finish() { # denemeleri kapatır, canlı olmayan sürümü siler: geçişten önce hazırlık, sonra önceki sürüm
   local t release
   for t in "${trials[@]}"; do systemctl stop "$t" 2>/dev/null || true; done
   for t in "${targets[@]}"; do
@@ -123,14 +112,14 @@ restart_all
 healthy
 trap - EXIT
 
-# Canlı ve bir önceki sürüm kalır, daha eskisi silinir.
-for t in "${targets[@]}"; do rm -rf -- "$(prev_of "$t")"; mv -T "$(next_of "$t")" "$(prev_of "$t")"; done
+# Yalnız canlı sürüm kalır; eskisine o commit yeniden yayınlanarak dönülür (K-007).
+finish
 for tree in gwd gzl; do
   for release in "$STUDIOS/$tree"/releases/*; do
-    case "$release" in "$(readlink -f "$STUDIOS/$tree/current")"|"$(readlink -f "$STUDIOS/$tree/previous")") ;; *) rm -rf -- "$release" ;; esac
+    [ "$release" = "$(readlink -f "$STUDIOS/$tree/current")" ] || rm -rf -- "$release"
   done
 done
-used="$(for t in "${targets[@]}"; do readlink -f "$(live_of "$t")/node_modules" "$(prev_of "$t")/node_modules" "$(prev_of "$t")/node_modules/next"; done)"
+used="$(for t in "${targets[@]}"; do readlink -f "$(live_of "$t")/node_modules"; done)"
 for dir in "$RUNTIME"/frontend* "$RUNTIME"/admin_panel-*; do
   [ -d "$dir" ] || continue
   grep -qF -- "$dir/" <<<"$used" || rm -rf -- "$dir"
