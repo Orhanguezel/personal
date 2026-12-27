@@ -39,7 +39,7 @@ export default function ProductDetailClient({ locale, product, purchase, modules
   const copy = COPY[baseLocale];
   const productsHref = `/${locale}${localizePath(locale, '/products')}`;
   const contactHref = `/${locale}${localizePath(locale, '/contact')}?subject=${encodeURIComponent(product.title || 'SaaS demo')}`;
-  // The part after the dash is a tagline. It reads better as its own line than as a five-line heading.
+  // The part after the dash is a tagline. The heading keeps it, set smaller on its own line.
   const [name, ...tagline] = (product.title ?? '').split(' — ');
   const gallery = product.screens.length ? [] : (product.gallery ?? []).slice(1, 5);
   const features = product.modules.length ? [] : product.features?.length ? product.features : product.tags ?? [];
@@ -64,8 +64,10 @@ export default function ProductDetailClient({ locale, product, purchase, modules
         <div className={styles.hero}>
           <div className={styles.intro}>
             {product.category && <span className={showcase.category}>{product.category}</span>}
-            <h1>{name}</h1>
-            {tagline.length > 0 && <p className={styles.tagline}>{tagline.join(' — ')}</p>}
+            <h1>{name}{tagline.length > 0 && <>
+              <span className="visually-hidden"> — </span>
+              <span className={styles.tagline}>{tagline.join(' — ')}</span>
+            </>}</h1>
             {product.subtitle && <p>{product.subtitle}</p>}
             {modules.length > 0 && <>
               {monthly && <p className={styles.price}><strong>{amount(monthly.item)}</strong> {copy.monthly}</p>}

@@ -5,7 +5,7 @@
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: center; gap: clamp(1.5rem, 4vw, 3.5rem); }
 .page .intro h1 { margin: .5rem 0 .75rem; color: var(--showcase-ink); font-size: clamp(2rem, 3.7vw, 3.2rem); line-height: 1.08; letter-spacing: -.035em; }
 .page .intro p { margin: 0 0 1.1rem; color: var(--showcase-muted); font-size: 1.1rem; line-height: 1.55; }
-.page .intro .tagline { margin-bottom: .75rem; color: var(--showcase-ink); font-size: 1.3rem; font-weight: 600; line-height: 1.35; }
+.page .intro .tagline { display: block; margin-top: .75rem; font-size: 1.3rem; font-weight: 600; line-height: 1.35; letter-spacing: normal; }
 .price strong { color: var(--showcase-accent); font-size: 1.7rem; }
 .actions, .closing { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
 .page .primary, .page .secondary { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 50px; padding: .6rem 1.35rem; border: 1px solid #6543da; border-radius: .65rem; font-weight: 700; text-decoration: none; }

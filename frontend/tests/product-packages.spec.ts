@@ -7,7 +7,7 @@ test('product page sells the base module with chosen extensions', async ({ page 
   await page.goto(page_);
   const cookies = page.getByRole('button', { name: 'Yalnızca gerekli' });
   if (await cookies.isVisible()) await cookies.click();
-  await expect(page.getByRole('heading', { level: 1, name: 'OSGB İşletme Yönetim Sistemi' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('OSGB İşletme Yönetim Sistemi — İSG Operasyonu Tek Panelde');
   await expect(page.getByRole('link', { name: 'Canlı demoyu aç' }).first()).toHaveAttribute('href', /^https:/);
   const sale = page.locator('#paketler');
   await expect(sale.getByRole('radio', { name: 'Aylık kullanım' })).toBeChecked();
