@@ -16,7 +16,9 @@ import { getResourceLocalizedSlugsBySlug } from '@/seo/localizedSlugs.server';
 import { localizePath } from '@/i18n/routes';
 import { notFound } from 'next/navigation';
 import WebsiteOfferProduct from '@/components/website-offer/WebsiteOfferProduct';
-import { getWebsiteOffer, offerSlug } from '@/components/website-offer/websiteOffer.server';
+import { getPackageCatalog, getWebsiteOffer, offerSlug } from '@/components/website-offer/websiteOffer.server';
+import { packageModules } from '@/components/website-offer/packageCart';
+import ProductJsonLd from '@/seo/ProductJsonLd';
 import '@/public/assets/css/website-commerce.css';
 
 async function getProductBySlug(slug: string, locale: string, allowPreview = true) {
@@ -82,12 +84,17 @@ export default async function ProductDetailPage({
   }
 
   const checkoutId = `urun-${product.id.replaceAll('-', '')}`;
-  const purchase = !preview && /^urun-[a-f0-9]{32}$/.test(checkoutId)
-    ? await getWebsiteOffer(checkoutId, safeLocale).catch(() => null) : null;
+  const [purchase, catalog] = await Promise.all([
+    !preview && /^urun-[a-f0-9]{32}$/.test(checkoutId)
+      ? getWebsiteOffer(checkoutId, safeLocale).catch(() => null) : null,
+    product.package ? getPackageCatalog(safeLocale) : null,
+  ]);
+  const modules = packageModules(catalog, product.package);
 
   return (
     <Layout headerStyle={1} footerStyle={1}>
-      <ProductDetailClient locale={safeLocale} product={product} purchase={purchase} />
+      <ProductJsonLd locale={safeLocale} product={product} modules={modules} />
+      <ProductDetailClient locale={safeLocale} product={product} purchase={purchase} modules={modules} />
     </Layout>
   );
 }

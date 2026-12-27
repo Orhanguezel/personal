@@ -3,117 +3,180 @@ import Image from 'next/image';
 import type { ProductDto } from '@/integrations/shared/products.types';
 import { sanitizeHtml } from '@/integrations/shared';
 import { localizePath } from '@/i18n/routes';
+import showcase from '@/components/content/showcase.module.css';
+import ModulePicker from '@/components/website-offer/ModulePicker';
+import { amount } from '@/components/website-offer/packageCart';
+import type { PackageModule } from '@/components/website-offer/packageCart';
 import OfferCart from '@/components/website-offer/OfferCart';
 import type { WebsiteOffer } from '@/components/website-offer/types';
+import styles from './product.module.css';
 
 const COPY = {
   tr: {
     home: 'Anasayfa', products: 'Ürünler', demo: 'Canlı demoyu aç', contact: 'Demo iste',
-    features: 'Öne çıkan özellikler', description: 'Ürün hakkında', tags: 'Kullanım alanları',
+    features: 'Öne çıkan özellikler', description: 'Ürün hakkında', tags: 'Kullanım alanları', packages: 'Modülleri seçin, sepete ekleyin', choose: 'Paketleri gör',
+    modules: 'Sistemde neler var?', screens: 'Ekranlardan görüntüler', steps: 'Kurulum nasıl ilerler?', questions: 'Sık sorulan sorular',
+    from: 'temel modülün tek seferlik kurulumu',
   },
   de: {
     home: 'Startseite', products: 'Produkte', demo: 'Live-Demo öffnen', contact: 'Demo anfragen',
-    features: 'Highlights', description: 'Über das Produkt', tags: 'Anwendungsbereiche',
+    features: 'Highlights', description: 'Über das Produkt', tags: 'Anwendungsbereiche', packages: 'Module auswählen', choose: 'Pakete ansehen',
+    modules: 'Funktionsumfang', screens: 'Einblicke', steps: 'So läuft die Einrichtung ab', questions: 'Häufige Fragen',
+    from: 'einmalige Einrichtung des Basismoduls',
   },
   en: {
     home: 'Home', products: 'Products', demo: 'Open live demo', contact: 'Request a demo',
-    features: 'Key features', description: 'About the product', tags: 'Use cases',
+    features: 'Key features', description: 'About the product', tags: 'Use cases', packages: 'Choose your modules', choose: 'See packages',
+    modules: 'What is included', screens: 'Screens', steps: 'How setup works', questions: 'Frequently asked questions',
+    from: 'one-time setup of the base module',
   },
 } as const;
 
-export default function ProductDetailClient({ locale, product, purchase }: { locale: string; product: ProductDto; purchase?: WebsiteOffer | null }) {
+export default function ProductDetailClient({ locale, product, purchase, modules = [] }: {
+  locale: string; product: ProductDto; purchase?: WebsiteOffer | null; modules?: PackageModule[];
+}) {
   const baseLocale = locale.startsWith('tr') ? 'tr' : locale.startsWith('de') ? 'de' : 'en';
   const copy = COPY[baseLocale];
   const productsHref = `/${locale}${localizePath(locale, '/products')}`;
   const contactHref = `/${locale}${localizePath(locale, '/contact')}?subject=${encodeURIComponent(product.title || 'SaaS demo')}`;
-  const gallery = product.gallery ?? [];
-  const features = product.features?.length ? product.features : product.tags ?? [];
+  // The part after the dash is a tagline. It reads better as its own line than as a five-line heading.
+  const [name, ...tagline] = (product.title ?? '').split(' — ');
+  const gallery = product.screens.length ? [] : (product.gallery ?? []).slice(1, 5);
+  const features = product.modules.length ? [] : product.features?.length ? product.features : product.tags ?? [];
+  const demo = product.demo_url && (
+    <a href={product.demo_url} target="_blank" rel="noopener noreferrer" className={styles.secondary}>
+      <i className="ri-play-circle-line" aria-hidden="true" /> {copy.demo}
+    </a>
+  );
+  const contact = <Link href={contactHref} className={modules.length || product.demo_url ? styles.text : styles.primary}>{copy.contact}</Link>;
 
   return (
-    <section className="pt-120 pb-150">
+    <section className={`pb-150 ${showcase.scope} ${styles.page}`}>
       <div className="container">
-        <nav aria-label="breadcrumb" className="mb-5">
+        <nav aria-label="breadcrumb" className={styles.crumbs}>
           <ol className="breadcrumb">
             <li className="breadcrumb-item"><Link href={`/${locale}`}>{copy.home}</Link></li>
             <li className="breadcrumb-item"><Link href={productsHref}>{copy.products}</Link></li>
-            <li className="breadcrumb-item active" aria-current="page">{product.title}</li>
+            <li className="breadcrumb-item active" aria-current="page">{name}</li>
           </ol>
         </nav>
 
-        <div className="row g-5 align-items-center mx-0">
-          <div className="col-lg-7">
-            {product.cover_image_url && (
-              <div className="position-relative rounded-4 overflow-hidden shadow-sm" style={{ minHeight: '420px' }}>
-                <Image
-                  src={product.cover_image_url}
-                  alt={product.title || copy.products}
-                  fill
-                  className="object-fit-cover"
-                  sizes="(max-width: 991px) 100vw, 58vw"
-                  priority
-                />
-              </div>
-            )}
-          </div>
-
-          <div className="col-lg-5">
-            <span className="text-uppercase text-primary-1 fs-7 fw-semibold">{product.category}</span>
-            <h1 className="ds-4 fw-bold text-dark mt-2 mb-3">{product.title}</h1>
-            {product.subtitle && <p className="fs-5 text-300 mb-4">{product.subtitle}</p>}
-
-            {product.tags && product.tags.length > 0 && (
-              <div className="mb-4">
-                <p className="fw-semibold text-dark mb-2">{copy.tags}</p>
-                <div className="d-flex flex-wrap gap-2">
-                  {product.tags.map((tag) => <span key={tag} className="badge bg-light text-dark border px-3 py-2">{tag}</span>)}
-                </div>
-              </div>
-            )}
-
+        <div className={styles.hero}>
+          <div className={styles.intro}>
+            {product.category && <span className={showcase.category}>{product.category}</span>}
+            <h1>{name}</h1>
+            {tagline.length > 0 && <p className={styles.tagline}>{tagline.join(' — ')}</p>}
+            {product.subtitle && <p>{product.subtitle}</p>}
+            {modules.length > 0 && <p className={styles.price}>
+              <strong>{amount(modules[0].item)}</strong> {copy.from}
+            </p>}
             {purchase && <div className="website-commerce mb-4"><OfferCart offer={purchase} /></div>}
-            <div className="d-flex flex-wrap gap-3">
-              <Link href={contactHref} className="btn btn-primary btn-lg">{copy.contact}</Link>
-              {product.demo_url && (
-                <a href={product.demo_url} target="_blank" rel="noopener noreferrer" className="btn btn-outline-secondary btn-lg">
-                  {copy.demo} <i className="ri-external-link-line" />
-                </a>
-              )}
+            <div className={styles.actions}>
+              {modules.length > 0 && <a href="#paketler" className={styles.primary}>
+                <i className="ri-shopping-cart-2-line" aria-hidden="true" /> {copy.choose}
+              </a>}
+              {demo}
+              {contact}
             </div>
+            {product.note && <p className={styles.note}><i className="ri-information-line" aria-hidden="true" /> {product.note}</p>}
           </div>
+          {product.cover_image_url && (
+            <Image className={styles.cover} src={product.cover_image_url} alt={name || copy.products} width={1600} height={900}
+              sizes="(max-width: 991px) 100vw, 55vw" preload />
+          )}
         </div>
 
-        {features.length > 0 && (
-          <div className="mt-8">
-            <h2 className="h3 fw-bold text-dark mb-4">{copy.features}</h2>
-            <div className="row g-3">
-              {features.map((feature) => (
-                <div key={feature} className="col-md-6 col-lg-4">
-                  <div className="card border-0 shadow-sm h-100 p-4 d-flex flex-row align-items-start gap-3">
-                    <i className="ri-checkbox-circle-fill text-primary-1 fs-4" />
-                    <span className="text-dark">{feature}</span>
-                  </div>
+        {modules.length > 0 && (
+          <section id="paketler" className={styles.block} aria-labelledby="paketler-baslik">
+            <h2 id="paketler-baslik">{copy.packages}</h2>
+            <ModulePicker modules={modules} name={name} />
+          </section>
+        )}
+
+        {product.screens.length > 0 && (
+          <section className={styles.block} aria-labelledby="ekranlar">
+            <div className={styles.head}><h2 id="ekranlar">{copy.screens}</h2>{demo}</div>
+            <div className={styles.screens}>
+              {product.screens.map(screen => (
+                <figure key={screen.src}>
+                  <a href={screen.src} target="_blank" rel="noopener noreferrer">
+                    <Image src={screen.src} alt={screen.title} width={1440} height={900} sizes="(max-width: 767px) 100vw, 50vw" />
+                  </a>
+                  <figcaption><strong>{screen.title}</strong><span>{screen.text}</span></figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {product.modules.length > 0 && (
+          <section className={styles.block} aria-labelledby="moduller">
+            <h2 id="moduller">{copy.modules}</h2>
+            <div className={styles.modules}>
+              {product.modules.map(row => (
+                <div key={row.title}>
+                  <h3><i className={row.icon} aria-hidden="true" /> {row.title}</h3>
+                  <ul>{row.items.map(item => <li key={item}>{item}</li>)}</ul>
                 </div>
               ))}
             </div>
-          </div>
+          </section>
+        )}
+
+        {features.length > 0 && (
+          <section className={styles.block} aria-labelledby="ozellikler">
+            <h2 id="ozellikler">{copy.features}</h2>
+            <ul className={styles.features}>
+              {features.map(feature => (
+                <li key={feature}><i className="ri-checkbox-circle-fill" aria-hidden="true" /> {feature}</li>
+              ))}
+            </ul>
+          </section>
         )}
 
         {product.description && (
-          <div className="mt-8">
-            <h2 className="h3 fw-bold text-dark mb-4">{copy.description}</h2>
-            <div className="text-300 fs-5 lh-lg" dangerouslySetInnerHTML={{ __html: sanitizeHtml(product.description) }} />
+          <section className={styles.block} aria-labelledby="hakkinda">
+            <h2 id="hakkinda">{copy.description}</h2>
+            <div className={styles.prose} dangerouslySetInnerHTML={{ __html: sanitizeHtml(product.description) }} />
+            {product.tags && product.tags.length > 0 && (
+              <ul className={showcase.tags} aria-label={copy.tags}>
+                {product.tags.map(tag => <li key={tag}>{tag}</li>)}
+              </ul>
+            )}
+          </section>
+        )}
+
+        {product.steps.length > 0 && (
+          <section className={styles.block} aria-labelledby="adimlar">
+            <h2 id="adimlar">{copy.steps}</h2>
+            <ol className={styles.steps}>
+              {product.steps.map(step => <li key={step.title}><strong>{step.title}</strong><span>{step.text}</span></li>)}
+            </ol>
+          </section>
+        )}
+
+        {product.questions.length > 0 && (
+          <section className={styles.block} aria-labelledby="sorular">
+            <h2 id="sorular">{copy.questions}</h2>
+            <div className={styles.questions}>
+              {product.questions.map(row => (
+                <details key={row.question}><summary>{row.question}</summary><p>{row.answer}</p></details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {gallery.length > 0 && (
+          <div className={`${styles.block} ${styles.screens}`}>
+            {gallery.map(image => <Image key={image} src={image} alt={name || copy.products} width={1600} height={900} sizes="50vw" />)}
           </div>
         )}
 
-        {gallery.length > 1 && (
-          <div className="row g-3 mt-5">
-            {gallery.slice(1, 5).map((image) => (
-              <div key={image} className="col-6 col-lg-3">
-                <div className="position-relative rounded-3 overflow-hidden" style={{ height: '180px' }}>
-                  <Image src={image} alt={product.title || copy.products} fill className="object-fit-cover" sizes="25vw" />
-                </div>
-              </div>
-            ))}
+        {modules.length > 0 && (
+          <div className={styles.closing}>
+            <a href="#paketler" className={styles.primary}>{copy.choose}</a>
+            {demo}
+            {contact}
           </div>
         )}
       </div>

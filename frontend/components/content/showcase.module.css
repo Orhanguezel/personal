@@ -61,7 +61,7 @@
   grid-column: 1 / -1;
 }
 .media { position: relative; display: block; min-width: 0; aspect-ratio: 16 / 9; overflow: hidden; background: var(--showcase-inset); }
-.feature .media { height: 100%; }
+.feature .media { height: 100%; aspect-ratio: auto; }
 .media img { width: 100%; height: 100%; object-fit: cover; object-position: center top; transition: transform .24s; }
 .media:hover img { transform: scale(1.025); }
 .siteCover {
@@ -129,6 +129,7 @@
 }
 @media (max-width: 639px) {
   .grid, .feature { grid-template-columns: minmax(0, 1fr); }
+  .feature .media { height: auto; aspect-ratio: 16 / 9; }
 }
 @media (prefers-reduced-motion: reduce) { .media img { transition: none; } }
 

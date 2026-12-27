@@ -15,9 +15,9 @@ import {
 import { localizePath } from '@/i18n/routes';
 import { SUPPORTED_LOCALES } from '@/i18n/config';
 import { PackagePicker, PurchaseActions } from '@/components/website-offer/PackagePicker';
-import { ErpPackage, ProjectPicker, inquiry } from '@/components/website-offer/ProjectPicker';
-import type { ErpProduct, PackageCatalog } from '@/components/website-offer/packageCart';
-import { amount } from '@/components/website-offer/packageCart';
+import { ErpPackage, ProductPackage, ProjectPicker, inquiry } from '@/components/website-offer/ProjectPicker';
+import type { ErpProduct, PackageCatalog, PackagedProduct } from '@/components/website-offer/packageCart';
+import { amount, packageModules } from '@/components/website-offer/packageCart';
 import ShowcaseNav from '@/components/content/ShowcaseNav';
 import styles from '@/components/content/showcase.module.css';
 
@@ -27,6 +27,7 @@ export type Props = {
   initialCopy: PricingPageCopy;
   catalog: PackageCatalog | null;
   erp?: ErpProduct;
+  packaged?: PackagedProduct[];
   templateId?: string;
   previewId?: string;
   /** `null` = server fetch failed → RTK fallback. */
@@ -93,7 +94,7 @@ const packageLabels = {
 export default function PricingClient({
   locale,
   initialCopy,
-  catalog, erp, templateId, previewId,
+  catalog, erp, packaged = [], templateId, previewId,
   initialPricing,
   initialFaqs,
   initialFxRates,
@@ -185,6 +186,11 @@ export default function PricingClient({
   const [choice, setChoice] = useState(templateId);
   const selected = templates.find(shop => shop.id === choice)?.id ?? templates[0]?.id;
 
+  const productPackages = packaged.flatMap(product => {
+    const modules = packageModules(catalog, product.package);
+    return modules.length ? [{ product, modules, name:product.title.split(' — ')[0] }] : [];
+  });
+
   const planGroups = useMemo(() => {
     const grouped = new Map<string, PricingPlan[]>();
     for (const plan of plans) {
@@ -254,6 +260,8 @@ export default function PricingClient({
               {!isBusy && !hasError && planGroups.length > 1 && (
                 <nav className={styles.index} aria-label={packageCopy.groups}>
                   {erp && <a href="#paket-erp">ERP Paketi</a>}
+                  {productPackages.map(({ product, name }) =>
+                    <a key={product.slug} href={`#paket-${product.package.group}`}>{name}</a>)}
                   {planGroups.map(({ key }) => <a key={key} href={`#paket-${key}`}>{planGroupTitle(key, locale)}</a>)}
                 </nav>
               )}
@@ -277,6 +285,8 @@ export default function PricingClient({
                 )}
 
                 {erp && <ErpPackage product={erp} />}
+                {!hasError && productPackages.map(({ product, modules }) =>
+                  <ProductPackage key={product.slug} product={product} modules={modules} />)}
                 {!isBusy &&
                   !hasError &&
                   planGroups.map(({ key: groupKey, entries: groupPlans }) => {

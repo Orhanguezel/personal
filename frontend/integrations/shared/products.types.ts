@@ -1,6 +1,13 @@
 // src/integrations/shared/products.types.ts
 // Site packages (products) types + normalizers
 
+export type ProductModule = { title: string; icon: string; items: string[] };
+export type ProductScreen = { src: string; title: string; text: string };
+export type ProductStep = { title: string; text: string };
+export type ProductQuestion = { question: string; answer: string };
+/** `group` is the package group sold for this product, `base` the module every order starts with. */
+export type ProductPackage = { group: string; base: string };
+
 export interface ProductDto {
   id: string;
   product_type: 'digital' | 'service';
@@ -26,6 +33,12 @@ export interface ProductDto {
   subtitle: string | null;
   description: string | null;
   features: string[] | null;
+  package: ProductPackage | null;
+  modules: ProductModule[];
+  screens: ProductScreen[];
+  steps: ProductStep[];
+  questions: ProductQuestion[];
+  note: string | null;
   seo_title: string | null;
   seo_description: string | null;
   locale_resolved: string | null;
@@ -60,6 +73,37 @@ function safeJsonArray(val: unknown): string[] | null {
   return null;
 }
 
+const text = (value: unknown) => (typeof value === 'string' ? value.trim() : '');
+const reference = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/** Rows without every required text are dropped instead of being rendered half empty. */
+function rows<K extends string>(value: unknown, keys: readonly K[]): (Record<K, string> & { items: string[] })[] {
+  if (!Array.isArray(value)) return [];
+  return value.flatMap((entry: unknown) => {
+    if (!entry || typeof entry !== 'object') return [];
+    const source = entry as Record<string, unknown>;
+    const row = Object.fromEntries(keys.map(key => [key, text(source[key])])) as Record<K, string>;
+    if (keys.some(key => !row[key])) return [];
+    return [{ ...row, items: safeJsonArray(source.items) ?? [] }];
+  });
+}
+
+function productPackage(value: unknown): ProductPackage | null {
+  const source = value && typeof value === 'object' ? (value as Record<string, unknown>) : {};
+  const group = text(source.group), base = text(source.base);
+  return reference.test(group) && reference.test(base) ? { group, base } : null;
+}
+
+/** The admin API keeps specification values as text, so the page sections arrive as one JSON string. */
+function productDetails(value: unknown): Record<string, unknown> {
+  try {
+    const parsed: unknown = typeof value === 'string' ? JSON.parse(value) : value;
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? (parsed as Record<string, unknown>) : {};
+  } catch {
+    return {};
+  }
+}
+
 export function normalizeProduct(raw: any): ProductDto {
   const category = raw.category;
   const categoryLabel =
@@ -72,6 +116,7 @@ export function normalizeProduct(raw: any): ProductDto {
     raw.specifications && typeof raw.specifications === 'object'
       ? raw.specifications
       : {};
+  const details = productDetails(specifications.details);
   const cover = raw.cover_image_url ?? raw.image_url ?? null;
 
   return {
@@ -88,7 +133,7 @@ export function normalizeProduct(raw: any): ProductDto {
       ? '/media/shared/portfolio/tanitio/kapak-1600x900.webp'
       : cover,
     gallery: safeJsonArray(raw.gallery ?? raw.images),
-    demo_url: raw.demo_url ?? specifications.demo_url ?? null,
+    demo_url: raw.demo_url || specifications.demo_url || null,
     download_url: raw.download_url ?? null,
     tags: safeJsonArray(raw.tags),
     tech_stack: safeJsonArray(raw.tech_stack ?? specifications.tech_stack),
@@ -100,6 +145,13 @@ export function normalizeProduct(raw: any): ProductDto {
     subtitle: raw.subtitle ?? raw.meta_description ?? null,
     description: raw.description ?? null,
     features: safeJsonArray(raw.features ?? specifications.features),
+    package: productPackage(details.package),
+    modules: rows(details.modules, ['title', 'icon'] as const).filter(row => row.items.length),
+    screens: rows(details.screens, ['src', 'title', 'text'] as const)
+      .filter(row => row.src.startsWith('/media/')),
+    steps: rows(details.steps, ['title', 'text'] as const),
+    questions: rows(details.questions, ['question', 'answer'] as const),
+    note: text(details.note) || null,
     seo_title: raw.seo_title ?? raw.meta_title ?? null,
     seo_description: raw.seo_description ?? raw.meta_description ?? null,
     locale_resolved: raw.locale_resolved ?? null,

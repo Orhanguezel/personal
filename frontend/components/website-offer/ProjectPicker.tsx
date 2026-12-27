@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { PricingPlan } from '@/integrations/shared';
 import { PurchaseActions } from './PackagePicker';
-import type { ErpProduct, PackageItem, ProjectReference } from './packageCart';
+import ModulePicker from './ModulePicker';
+import type { ErpProduct, PackageItem, PackageModule, PackagedProduct, ProjectReference } from './packageCart';
 import { amount } from './packageCart';
 import styles from './packages.module.css';
 
@@ -124,6 +125,32 @@ export function ProjectPicker({ projects, selected, select, plans, items, previe
       )}
       {current && <ProjectPreview project={current} plans={plans} items={items} close={() => setPreview(undefined)} />}
     </>
+  );
+}
+
+export function ProductPackage({ product, modules }: { product: PackagedProduct; modules: PackageModule[] }) {
+  const group = product.package.group;
+  const name = product.title.split(' — ')[0];
+  const href = '/tr/urunler/' + product.slug;
+  return (
+    <section id={'paket-' + group} aria-labelledby={'paket-baslik-' + group} className={styles.erp}>
+      <div className={styles.spotlight}>
+        <Link className={styles.cover} href={href} aria-label={product.title} prefetch={false}>
+          <Image unoptimized src={product.image} alt="" width={780} height={439} />
+        </Link>
+        <div className={styles.caption}>
+          <span>Hazır yazılım</span>
+          <h2 id={'paket-baslik-' + group}>{name}</h2>
+          <p>{product.summary}</p>
+          <div className={styles.projectActions}>
+            {product.demo && <a className={styles.quote} href={product.demo} target="_blank" rel="noopener noreferrer">
+              <i className="ri-play-circle-line" aria-hidden="true" /> Canlı demoyu aç</a>}
+            <Link className={styles.projectLink} prefetch={false} href={href}>Ürünü incele <i className="ri-arrow-right-up-line" aria-hidden="true" /></Link>
+          </div>
+        </div>
+      </div>
+      <ModulePicker modules={modules} name={name} />
+    </section>
   );
 }
 

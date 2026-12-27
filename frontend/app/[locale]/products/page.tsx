@@ -7,6 +7,7 @@ import Layout from '@/components/layout/Layout';
 import ProductsClient from './_component/ProductsClient';
 import { unwrapRouteParams, normalizeLocaleParam } from '@/i18n/localeParam';
 import { getSeoPage, SEO_PAGE_KEYS, buildMetadata } from '@/seo';
+import { getPackageCatalog } from '@/components/website-offer/websiteOffer.server';
 import { getProductsListServer } from '@/utils/publicLists.server';
 
 export const dynamic = 'force-dynamic';
@@ -18,11 +19,14 @@ export default async function ProductsPage({
 }) {
   const { locale } = await params;
   const safeLocale = normalizeLocaleParam(locale);
-  const initialItems = await getProductsListServer({ locale: safeLocale, limit: 50 });
+  const [initialItems, catalog] = await Promise.all([
+    getProductsListServer({ locale: safeLocale, limit: 50 }),
+    getPackageCatalog(safeLocale),
+  ]);
 
   return (
     <Layout headerStyle={1} footerStyle={1}>
-      <ProductsClient locale={safeLocale} initialItems={initialItems} />
+      <ProductsClient locale={safeLocale} initialItems={initialItems} catalog={catalog} />
     </Layout>
   );
 }

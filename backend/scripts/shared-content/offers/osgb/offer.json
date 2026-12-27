@@ -1,0 +1,79 @@
+{
+  "site": "gzl",
+  "product": {
+    "id": "8c556f80-ca9e-5729-9929-bf12a9b1ffca",
+    "locale": "tr",
+    "demo_url": "",
+    "description": "OSGB'nizin işi takvim, belge ve tahsilat yönetmektir. Bu iş çoğunlukla dağınık Excel dosyalarıyla yürür: hangi işyerine kim gitti, hangi evrakın süresi doluyor, hangi fatura bekliyor sorularının yanıtı farklı dosyalardadır. OSGB İşletme Yönetim Sistemi bu soruların hepsini tek panelde yanıtlar. Sistem bugün bir OSGB'nin günlük işinde kullanılıyor; sizin iş akışınıza göre kurulur, Excel ve İSG-KATİP dökümlerinizdeki veriler aktarılır.",
+    "details": {
+      "package": { "group": "osgb", "base": "osgb-operasyon" },
+      "note": "İBYS yazılımınızın yerine geçmez. İBYS Bakanlığa veri gönderir, bu sistem işletmenizi yönetir.",
+      "modules": [
+        { "title": "İşyerleri ve atamalar", "icon": "ri-building-line", "items": ["Firma kartı, sözleşme ve tehlike sınıfı", "İSG-KATİP dökümüyle atama karşılaştırması", "Uzman, işyeri hekimi ve diğer sağlık personeli ataması"] },
+        { "title": "Saha ziyaretleri", "icon": "ri-map-pin-line", "items": ["12 aylık ziyaret takvimi", "Eksik ziyaret uyarısı", "Telefondan ziyaret kaydı ve saha notu"] },
+        { "title": "Sağlık ve evrak", "icon": "ri-file-shield-2-line", "items": ["Sağlık raporu ve tarama takibi", "İşyeri bazında evrak kontrol listesi", "Süresi dolacak belgeler için uyarı"] },
+        { "title": "Teklif ve tahsilat", "icon": "ri-money-dollar-circle-line", "items": ["Tekliften müşteriye geçiş", "Kişi başı fiyattan aylık ciro hesabı", "Cari hesap ve geciken tahsilat takibi"] },
+        { "title": "Ekip ve performans", "icon": "ri-team-line", "items": ["Personel kayıtları ve görevler", "Uzman ve hekim doluluk raporu", "Aylık hedef ve performans"] },
+        { "title": "Yönetim ve yetki", "icon": "ri-shield-user-line", "items": ["Yönetim panosu ve raporlar", "Rol bazlı yetkiler", "Kullanıcı başına ek ücret yok"] }
+      ],
+      "screens": [],
+      "steps": [
+        { "title": "Demoyu gezin", "text": "Kurgusal verilerle dolu paneli yönetici ya da uzman gözüyle inceleyin." },
+        { "title": "Modülleri seçin", "text": "Operasyon Çekirdeği ile başlayın, ticari yönetim ve İK modüllerini ihtiyacınıza göre ekleyin." },
+        { "title": "Verinizi aktaralım", "text": "Excel listeleriniz ve İSG-KATİP dökümünüz önce kontrol edilir, sonra sisteme alınır." },
+        { "title": "Ekibinizle başlayın", "text": "Yetkiler tanımlanır, ekibinize kullanım gösterilir ve sistem kendi adresinizde açılır." }
+      ],
+      "questions": [
+        { "question": "İBYS yazılımımın yerine geçer mi?", "answer": "Hayır. İBYS, İSG profesyonellerinin Bakanlığa veri göndermesi için kullanılan yasal uyum yazılımıdır ve kullanılmaya devam edilir. Bu sistem İBYS'nin kapsamadığı işletme yönetimini üstlenir: firma takibi, ziyaret planı, ciro, tahsilat ve kapasite." },
+        { "question": "Kullanıcı başına ücret var mı?", "answer": "Hayır. Uzman, hekim ve ofis personelinizin tamamını ekleyebilirsiniz." },
+        { "question": "Fiyata neler dâhil?", "answer": "Fiyat, seçtiğiniz modüllerin tek seferlik kurulum bedelidir. Aylık bakım ve destek isteğe bağlıdır ve Bakım ve Destek paketlerinden ayrıca seçilir." },
+        { "question": "Excel ve İSG-KATİP verilerimiz aktarılır mı?", "answer": "Evet. İşyeri ve sözleşme listeleriniz aktarımdan önce sizinle birlikte kontrol edilir." },
+        { "question": "Uzmanlarımız telefondan kullanabilir mi?", "answer": "Evet. Uzman ekranı telefona göre hazırlanmıştır. Günün planı görülür, ziyaret kaydı ve saha notu sahadan girilir." }
+      ]
+    }
+  },
+  "plans": [
+    {
+      "code": "osgb-operasyon", "price_amount": "60000.00", "price_unit": "setup", "currency": "TRY", "display_order": 90,
+      "i18n": [
+        { "locale": "tr", "badge": "OSGB", "title": "OSGB Operasyon Çekirdeği", "cta_label": "Detay",
+          "description": "Excel'deki günlük operasyonun tamamı: işyerleri, ziyaretler, evrak ve görevler.",
+          "features": ["Firma ve sözleşme yönetimi", "12 aylık İSG ziyaret takibi ve eksik ziyaret uyarısı", "Görev yönetimi", "Arşiv ve evrak kontrol listesi", "Sağlık raporu takibi", "Rol ve yetki matrisi", "İSG-KATİP ve Excel veri aktarımı"] },
+        { "locale": "en", "badge": "OHS", "title": "OHS Operational Core", "cta_label": "View details",
+          "description": "Clients, site visits, documents and tasks in one panel.",
+          "features": ["Client and contract management", "12-month visit tracking with missed-visit alerts", "Task management", "Archive and document checklist", "Health report tracking", "Role and permission matrix", "Data import from Excel"] },
+        { "locale": "de", "badge": "Arbeitsschutz", "title": "Arbeitsschutz: Operativer Kern", "cta_label": "Details ansehen",
+          "description": "Kunden, Besuche, Dokumente und Aufgaben in einem Panel.",
+          "features": ["Kunden- und Vertragsverwaltung", "Besuchsverfolgung über 12 Monate mit Warnung bei fehlenden Besuchen", "Aufgabenverwaltung", "Archiv und Dokumenten-Checkliste", "Verfolgung von Gesundheitsberichten", "Rollen- und Rechtematrix", "Datenimport aus Excel"] }
+      ]
+    },
+    {
+      "code": "osgb-ticari", "price_amount": "36000.00", "price_unit": "setup", "currency": "TRY", "display_order": 91,
+      "i18n": [
+        { "locale": "tr", "badge": "OSGB", "title": "OSGB Ticari Yönetim", "cta_label": "Detay",
+          "description": "Tekliften tahsilata para akışı. Operasyon Çekirdeği ile çalışır.",
+          "features": ["Kişi başı fiyattan otomatik aylık ciro hesabı", "Teklif süreçleri", "Cari ve tahsilat takibi", "Uzman ve hekim kapasite, doluluk raporu"] },
+        { "locale": "en", "badge": "OHS", "title": "OHS Commercial Management", "cta_label": "View details",
+          "description": "From quote to payment. Works with the Operational Core.",
+          "features": ["Monthly revenue calculated from per-person prices", "Quotes", "Accounts and collections", "Expert and physician capacity report"] },
+        { "locale": "de", "badge": "Arbeitsschutz", "title": "Arbeitsschutz: Kaufmännische Verwaltung", "cta_label": "Details ansehen",
+          "description": "Vom Angebot bis zum Zahlungseingang. Setzt den operativen Kern voraus.",
+          "features": ["Monatsumsatz aus Preisen pro Person", "Angebote", "Konten und Forderungen", "Auslastungsbericht für Fachkräfte und Ärzte"] }
+      ]
+    },
+    {
+      "code": "osgb-ik", "price_amount": "24000.00", "price_unit": "setup", "currency": "TRY", "display_order": 92,
+      "i18n": [
+        { "locale": "tr", "badge": "OSGB", "title": "OSGB İK ve Performans", "cta_label": "Detay",
+          "description": "Ekibinizin yükü ve sonucu. Operasyon Çekirdeği ile çalışır.",
+          "features": ["Personel ve İK takibi", "Aylık hedef ve performans", "Yönetim panosu ve raporlar"] },
+        { "locale": "en", "badge": "OHS", "title": "OHS HR and Performance", "cta_label": "View details",
+          "description": "Workload and results of your team. Works with the Operational Core.",
+          "features": ["Staff and HR records", "Monthly targets and performance", "Management dashboard and reports"] },
+        { "locale": "de", "badge": "Arbeitsschutz", "title": "Arbeitsschutz: Personal und Leistung", "cta_label": "Details ansehen",
+          "description": "Auslastung und Ergebnisse Ihres Teams. Setzt den operativen Kern voraus.",
+          "features": ["Personalverwaltung", "Monatsziele und Leistung", "Management-Dashboard und Berichte"] }
+      ]
+    }
+  ]
+}

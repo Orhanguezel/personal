@@ -1,4 +1,5 @@
 import type { PricingPlan } from '@/integrations/shared';
+import type { ProductPackage } from '@/integrations/shared/products.types';
 
 export type StoreTemplate = {
   id: string;
@@ -33,12 +34,29 @@ export type ProjectReference = {
 
 export type ErpProduct = Pick<ProjectReference, 'title' | 'image' | 'slug'>;
 
+/** A product sold through its own package group, shown as one block instead of separate plan cards. */
+export type PackagedProduct = ErpProduct & { package: ProductPackage; summary: string; demo: string | null };
+
 export type PackageCatalog = {
   items: PackageItem[];
   templates: StoreTemplate[];
   plans: PricingPlan[];
   groups: {key: string; codes: string[]; projects: ProjectReference[]}[];
 };
+
+export type PackageModule = { item: PackageItem; plan: PricingPlan; base: boolean };
+
+/** Modules on sale for one product, the base module first. Empty when the base module cannot be bought. */
+export function packageModules(catalog: PackageCatalog | null, product: ProductPackage | null): PackageModule[] {
+  const codes = product ? catalog?.groups.find(group => group.key === product.group)?.codes ?? [] : [];
+  const modules = codes.flatMap(code => {
+    const plan = catalog?.plans.find(row => row.code === code);
+    const item = catalog?.items.find(row => row.code === code && !row.projectId && !row.templateId);
+    return plan && item ? [{ item, plan, base: code === product?.base }] : [];
+  });
+  const base = modules.find(row => row.base);
+  return base ? [base, ...modules.filter(row => !row.base && row.item.currency === base.item.currency)] : [];
+}
 
 export const packageStorageKey = 'website:package-cart';
 const reference = /^paket-[a-z0-9][a-z0-9_-]{0,40}$/;

@@ -147,3 +147,17 @@ sipariş satırı güncel ortak başlık ile ülke tutarını snapshot olarak sa
 Checkout'taki `product` eski web paketidir: `site_packages` ve yerel teklif/provider
 bilgisini okur; editoryal `products` ile aynı tablo veya kimlik sayılmaz. Başlangıçta
 iki ülkede de web paketi sayısı sıfırdır. Bu çalışma ödeme veya satış izni açmaz.
+
+## Ürün ve paket satışı
+
+`offers/<ürün>/offer.json` bir ürün sayfasının içeriğini, ekran görüntülerini ve satılan modüllerin fiyatını tutar.
+`publish-offer.mjs` bunu yazar API'sinden yayınlar. İlk komut yalnız farkı gösterir, `--apply` yazar ve üç dil onayıyla
+yayınlar. Aynı dosyayla tekrar çalıştırmak bir şey değiştirmez.
+
+```bash
+CONTENT_API=https://www.guezelwebdesign.com/api node backend/scripts/shared-content/publish-offer.mjs backend/scripts/shared-content/offers/osgb
+```
+
+Giriş bilgisi `CONTENT_ADMIN_EMAIL` ve `CONTENT_ADMIN_PASSWORD` ortam değişkenlerinden gelir, komuta yazılmaz. Paket
+kodları `gzl-gelir-crm/lead/backend/package-projects.json` içindeki satış grubunda da bulunmalıdır. Sayfalar
+`bash frontend/tests/run-packages.sh` ile sınanır.

@@ -42,6 +42,8 @@ export default async function PricingPage({ params, searchParams }: {
     searchParams,
   ]);
 
+  const packaged = products.flatMap(({ package:pack, title, slug, cover_image_url:image, subtitle, demo_url:demo }) =>
+    pack && title && slug && image ? [{ package:pack, title, slug, image, summary:subtitle ?? '', demo }] : []);
   const erp = products.find(entry => entry.slug === 'firmaya-ozel-erp');
   return (
     <Layout headerStyle={1} footerStyle={1}>
@@ -56,6 +58,7 @@ export default async function PricingPage({ params, searchParams }: {
         catalog={catalog}
         templateId={query.onizle ?? query.sablon}
         previewId={query.onizle}
+        packaged={packaged}
         initialCopy={initialCopy}
         erp={erp?.title && erp.slug && erp.cover_image_url
           ? {title:erp.title, slug:erp.slug, image:erp.cover_image_url} : undefined}

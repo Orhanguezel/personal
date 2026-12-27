@@ -38,6 +38,7 @@ export default defineConfig({
       name: 'chromium-desktop',
       use: { 
         ...devices['Desktop Chrome'],
+        ...(process.env.PLAYWRIGHT_CHANNEL && { channel: process.env.PLAYWRIGHT_CHANNEL }),
         // Ensotek desktop optimization
         viewport: { width: 1920, height: 1080 }
       }

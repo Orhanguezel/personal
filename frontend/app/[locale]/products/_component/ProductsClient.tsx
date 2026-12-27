@@ -4,6 +4,8 @@ import type { ProductDto } from '@/integrations/shared/products.types';
 import { localizePath } from '@/i18n/routes';
 import ShowcaseNav from '@/components/content/ShowcaseNav';
 import styles from '@/components/content/showcase.module.css';
+import { amount, packageModules } from '@/components/website-offer/packageCart';
+import type { PackageCatalog } from '@/components/website-offer/packageCart';
 import { shouldUnoptimizeImage } from '@/utils/nextImage';
 
 const COPY = {
@@ -11,21 +13,21 @@ const COPY = {
     title: 'Yazılım ürünlerimiz',
     intro: 'Pazarlama, ihracat, üretim ve müşteri yönetimi için geliştirdiğimiz platformları keşfedin.',
     details: 'Ürünü incele',
-    demo: 'Canlı demo',
+    demo: 'Canlı demo', packages: 'Paketleri gör', from: 'temel modül kurulumu',
     empty: 'Henüz yayınlanmış bir SaaS ürünü bulunmuyor.',
   },
   de: {
     title: 'Unsere Softwareprodukte',
     intro: 'Entdecken Sie unsere Plattformen für Marketing, Export, Produktion und Kundenmanagement.',
     details: 'Produkt ansehen',
-    demo: 'Live-Demo',
+    demo: 'Live-Demo', packages: 'Pakete ansehen', from: 'Einrichtung des Basismoduls',
     empty: 'Derzeit sind keine SaaS-Produkte veröffentlicht.',
   },
   en: {
     title: 'Our software products',
     intro: 'Explore our platforms for marketing, exports, production, and customer management.',
     details: 'View product',
-    demo: 'Live demo',
+    demo: 'Live demo', packages: 'See packages', from: 'base module setup',
     empty: 'There are no published SaaS products yet.',
   },
 } as const;
@@ -33,9 +35,11 @@ const COPY = {
 export default function ProductsClient({
   locale,
   initialItems = [],
+  catalog = null,
 }: {
   locale: string;
   initialItems?: ProductDto[];
+  catalog?: PackageCatalog | null;
 }) {
   const baseLocale = locale.startsWith('tr') ? 'tr' : locale.startsWith('de') ? 'de' : 'en';
   const copy = COPY[baseLocale];
@@ -54,6 +58,7 @@ export default function ProductsClient({
               const href = `/${locale}${localizePath(locale, `/products/${product.slug}`)}`;
               const isLead = product === featured;
               const image = product.cover_image_url;
+              const [base] = packageModules(catalog, product.package);
 
               return (
                   <article key={product.id} className={`${styles.card}${isLead ? ` ${styles.feature}` : ''}`}>
@@ -80,8 +85,13 @@ export default function ProductsClient({
                         </ul>
                       )}
 
+                      {base && <p><strong>{amount(base.item)}</strong> {copy.from}</p>}
                       <div className={styles.actions}>
-                        <Link href={href} prefetch={false} className="btn btn-primary">
+                        {base && <Link href={`${href}#paketler`} prefetch={false} className="btn btn-primary">
+                          <i className="ri-shopping-cart-2-line" aria-hidden="true" /> {copy.packages}
+                        </Link>}
+                        <Link href={href} prefetch={false}
+                          className={base ? `btn btn-outline-secondary ${styles.secondary}` : 'btn btn-primary'}>
                           {copy.details} <i className="ri-arrow-right-line" aria-hidden="true" />
                         </Link>
                         {product.demo_url && (
