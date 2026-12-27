@@ -40,7 +40,14 @@
           "items": ["Yönetim panosu ve raporlar", "Rol bazlı yetkiler", "Kullanıcı başına ek ücret yok"]
         }
       ],
-      "screens": [],
+      "screens": [
+        { "file": "ozet.webp", "title": "Bugünkü durum tek ekranda", "text": "Aktif işyerleri, ziyaret tamamlama oranı, eksik evrak, açık görev ve bu ayın tahsilatı." },
+        { "file": "ziyaret-takvimi.webp", "title": "12 aylık ziyaret takvimi", "text": "Uzman ve hekim ziyaretlerini ay ay izleyin, bu ay gidilmeyen işyerlerini ayırın." },
+        { "file": "evrak-takibi.webp", "title": "Evrak kontrol listesi", "text": "Her işyerinde hangi belgenin geçerli, hangisinin süresi yaklaşan ya da eksik olduğu." },
+        { "file": "isyerleri.webp", "title": "İşyerleri ve atamalar", "text": "İSG-KATİP ataması ya da bu ayki ziyareti eksik olan işyerleri listede işaretlenir." },
+        { "file": "geciken-tahsilat.webp", "title": "Geciken tahsilat", "text": "Hangi işyeri kaç gündür ödeme yapmadı, toplam gecikme ne kadar." },
+        { "file": "teklifler.webp", "title": "Tekliften müşteriye", "text": "Verilen teklifleri aşama aşama izleyin, kabul edileni işyeri kaydına çevirin." }
+      ],
       "steps": [
         { "title": "Demoyu gezin", "text": "Kurgusal verilerle dolu paneli yönetici ya da uzman gözüyle inceleyin." },
         {
