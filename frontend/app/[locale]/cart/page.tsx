@@ -2,14 +2,16 @@ import type { Metadata } from 'next';
 import Layout from '@/components/layout/Layout';
 import WebsiteCartPage from '@/components/website-offer/WebsiteCartPage';
 import { copy } from '@/components/website-offer/copy';
-import { getWebsiteOffer } from '@/components/website-offer/websiteOffer.server';
+import PackageBasket from '@/components/website-offer/PackageBasket';
+import { packageIds } from '@/components/website-offer/packageCart';
+import { getPackageCatalog, getWebsiteOffer } from '@/components/website-offer/websiteOffer.server';
 import { websiteOfferId } from '@/components/website-offer/websiteCart';
 import { normalizeLocaleParam } from '@/i18n/localeParam';
 import '@/public/assets/css/website-commerce.css';
 
 type Props = {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ site?: string | string[]; addon?: string | string[]; restore?: string }>;
+  searchParams: Promise<{ site?: string | string[]; addon?: string | string[]; restore?: string; paket?: string | string[] }>;
 };
 
 const cartLocale = (locale: string) => normalizeLocaleParam(locale) as keyof typeof copy;
@@ -30,9 +32,15 @@ export default async function CartPage({ params, searchParams }: Props) {
       }) : null;
   const fallback = query.restore === '1' ? [query.addon ?? []].flat().slice(0, 12) : null;
 
+  const cart = <WebsiteCartPage key={offer?.id ?? locale} locale={locale} offer={offer} requested={query.site !== undefined} fallback={fallback} loadFailed={loadFailed} />;
+  const showPackages = locale === 'tr' && query.site === undefined;
   return (
     <Layout headerStyle={1} footerStyle={1}>
-      <WebsiteCartPage key={offer?.id ?? locale} locale={locale} offer={offer} requested={query.site !== undefined} fallback={fallback} loadFailed={loadFailed} />
+      {showPackages ? (
+        <PackageBasket catalog={await getPackageCatalog(locale)} fallback={packageIds([query.paket ?? []].flat())}>
+          {cart}
+        </PackageBasket>
+      ) : cart}
     </Layout>
   );
 }

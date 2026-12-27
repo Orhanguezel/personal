@@ -131,6 +131,7 @@ export default function WebsiteCartPage({
           <div className={styles.basketEmpty}>
             <i className="ri-shopping-cart-2-line" aria-hidden="true" />
             <h2>{emptyLabel}</h2>
+            {locale === 'tr' && <p><Link href="/tr/paketler">Paketlere dön</Link></p>}
             <Link href={products}>{text.products}<i className="ri-arrow-right-line" aria-hidden="true" /></Link>
           </div>
         )}

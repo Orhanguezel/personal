@@ -14,6 +14,9 @@ import {
 } from '@/utils/pricingDisplay';
 import { localizePath } from '@/i18n/routes';
 import { SUPPORTED_LOCALES } from '@/i18n/config';
+import { PackagePicker, PurchaseActions } from '@/components/website-offer/PackagePicker';
+import type { PackageCatalog } from '@/components/website-offer/packageCart';
+import { amount } from '@/components/website-offer/packageCart';
 import ShowcaseNav from '@/components/content/ShowcaseNav';
 import styles from '@/components/content/showcase.module.css';
 
@@ -21,6 +24,9 @@ export type Props = {
   locale: string;
   /** From server (`public/ui` + fallbacks). */
   initialCopy: PricingPageCopy;
+  catalog: PackageCatalog | null;
+  templateId?: string;
+  previewId?: string;
   /** `null` = server fetch failed → RTK fallback. */
   initialPricing: PricingPublicResponse | null;
   /** `null` = server fetch failed → RTK fallback. */
@@ -85,6 +91,7 @@ const packageLabels = {
 export default function PricingClient({
   locale,
   initialCopy,
+  catalog, templateId, previewId,
   initialPricing,
   initialFaqs,
   initialFxRates,
@@ -166,6 +173,14 @@ export default function PricingClient({
       .slice()
       .sort((a, b) => (a.display_order ?? 0) - (b.display_order ?? 0));
   }, [pricingData]);
+
+  // Do not display a purchase action against a different version of the price card.
+  const offers = catalog?.items.filter(row => plans.some(plan =>
+    plan.code === row.code && plan.currency === row.currency && plan.price_unit === row.unit &&
+    Math.round(Number(plan.price_amount) * 100) === row.priceMinor)) ?? [];
+  const templates = catalog?.templates.filter(shop => offers.some(row => row.templateId === shop.id)) ?? [];
+  const [choice, setChoice] = useState(templateId);
+  const selected = templates.find(shop => shop.id === choice)?.id ?? templates[0]?.id;
 
   const planGroups = useMemo(() => {
     const grouped = new Map<string, PricingPlan[]>();
@@ -265,12 +280,17 @@ export default function PricingClient({
                       <div className="text-center mb-5">
                         <h2 id={`paket-baslik-${groupKey}`} className="mt-2 mb-0">{planGroupTitle(groupKey, locale)}</h2>
                       </div>
+                      {groupKey === 'ecommerce' && selected && (
+                        <PackagePicker templates={templates} selected={selected} select={setChoice}
+                          items={offers} previewId={previewId} />
+                      )}
                       <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 justify-content-center">
                         {groupPlans.map((p) => {
                           const useContact = /^https?:\/\/(?:sosial\.tarvista\.com|(?:www\.)?geoserra\.com)(?:\/|$)/i.test(p.cta_href ?? '');
                           const ctaHref = localizeCtaHref(useContact
                             ? `/contact?paket=${encodeURIComponent(p.code)}` : p.cta_href);
                           const ctaLabel = useContact ? packageCopy.inquire : p.cta_label || copy.cta_default_label;
+                          const item = offers.find(row => row.code === p.code && (!row.templateId || row.templateId === selected));
                           const features = safeArr<string>(p.features);
                           const { text: priceText } = displayPriceForPlan(p, locale, fxRates);
 
@@ -279,22 +299,32 @@ export default function PricingClient({
                               <div className={`card-pricing-1 p-6 rounded-4 h-100 d-flex flex-column ${styles.priceCard}`}>
                                 <h3 className="h4 mt-2 mb-3">{p.title || p.code}</h3>
                                 <p className={`h2 fw-medium mb-4 d-flex flex-wrap align-items-baseline gap-2 ${styles.price}`}>
-                                  <span>{priceText}</span>
+                                  <span>{item ? amount(item) : priceText}</span>
                                   <span className={`fs-6 fw-normal ${styles.priceUnit}`}>
-                                    {unitLabelForLocale(p.price_unit, locale)}
+                                    {p.price_amount != null && unitLabelForLocale(p.price_unit, locale)}
                                   </span>
                                 </p>
-                                <ul className="ps-3 border-top border-600 pt-5 mb-auto">
+                                <ul className={styles.planFeatures}>
                                   {features.map((f, idx) => (
                                     <li key={`${p.id}-f-${idx}`}>
-                                      <p className="mb-2">{f}</p>
+                                      <i className="ri-check-line" aria-hidden="true" /><p>{f}</p>
                                     </li>
                                   ))}
                                 </ul>
-                                <Link href={ctaHref} className="btn btn-primary mt-5 w-100 justify-content-center">
+                                {item ? (
+                                  <>
+                                    {item.templateId && <small className={styles.selection}>
+                                      Seçilen mağaza · {templates.find(shop => shop.id === selected)?.name}
+                                    </small>}
+                                    {item.unit === 'month' && <small className={styles.selection}>1 ay · Otomatik yenileme yok</small>}
+                                    <PurchaseActions item={item}>
+                                      <Link href={ctaHref}>{ctaLabel}</Link>
+                                    </PurchaseActions>
+                                  </>
+                                ) : <Link href={ctaHref} className="btn btn-primary mt-5 w-100 justify-content-center">
                                   {ctaLabel}
                                   <i className="ri-arrow-right-up-line" />
-                                </Link>
+                                </Link>}
                               </div>
                             </div>
                           );

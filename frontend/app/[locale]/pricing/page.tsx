@@ -3,6 +3,7 @@
 // Pricing — server data for plans/FAQs/copy (SSR + client fallback)
 // =============================================================
 
+import { getPackageCatalog } from '@/components/website-offer/websiteOffer.server';
 import Layout from '@/components/layout/Layout';
 import PricingClient from './_component/PricingClient';
 import BreadcrumbJsonLd from '@/seo/BreadcrumbJsonLd';
@@ -21,23 +22,22 @@ const BREADCRUMB_LABELS: Record<string, { home: string; pricing: string }> = {
   tr: { home: 'Anasayfa', pricing: 'Fiyatlar' },
 };
 
-type PageProps = {
+export default async function PricingPage({ params, searchParams }: {
   params: Promise<{ locale: string }>;
-};
-
-export default async function PricingPage({
-  params,
-}: { params: Promise<{ locale: string }> }) {
+  searchParams: Promise<{ sablon?: string; onizle?: string }>;
+}) {
   const p = await unwrapRouteParams(params);
   const locale = normalizeLocaleParam(p?.locale);
 
   const labels = BREADCRUMB_LABELS[locale] ?? BREADCRUMB_LABELS.en;
 
-  const [initialCopy, initialPricing, initialFaqs, initialFxRates] = await Promise.all([
+  const [initialCopy, initialPricing, initialFaqs, initialFxRates, catalog, query] = await Promise.all([
     getPricingPageCopyServer(locale),
     getPricingPublicServer({ locale, plans_limit: 50 }),
     getFaqsListServer({ locale, limit: 50, offset: 0 }),
     fetchFrankfurterUsdRates(),
+    getPackageCatalog(locale),
+    searchParams,
   ]);
 
   return (
@@ -50,6 +50,9 @@ export default async function PricingPage({
       />
       <PricingClient
         locale={locale}
+        catalog={catalog}
+        templateId={query.onizle ?? query.sablon}
+        previewId={query.onizle}
         initialCopy={initialCopy}
         initialPricing={initialPricing}
         initialFaqs={initialFaqs}

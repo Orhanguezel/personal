@@ -29,7 +29,7 @@ module.exports = {
               const cssModuleClasses = Array.from(content.matchAll(/\bstyles\.([A-Za-z_$][\w$]*)/g), match => match[1]);
               return broadMatches.concat(innerMatches, cssModuleClasses);
             },
-            dynamicAttributes: ['aria-pressed'],
+            dynamicAttributes: ['aria-pressed', 'data-selected', 'data-shop', 'open'],
             safelist: {
               standard: [
                 'html',

@@ -1,3 +1,4 @@
+import type { PackageCatalog } from './packageCart';
 import { cache } from 'react';
 import { get } from 'node:http';
 import type { DeliveredWebsitePortfolio, WebsiteOffer } from './types';
@@ -51,3 +52,10 @@ export async function getDeliveredWebsitePortfolio() {
       typeof review.body === 'string' && review.body.length <= 1500 && { review }),
   })) : [];
 }
+
+// No sale controls in other markets or when the order service cannot quote.
+export const getPackageCatalog = cache(async (locale: string) => {
+  if (locale !== 'tr') return null;
+  const feed = await offerJson<PackageCatalog>('paketler.json').catch(() => null);
+  return feed && Array.isArray(feed.items) && Array.isArray(feed.templates) ? feed : null;
+});

@@ -209,3 +209,12 @@
 @media (prefers-reduced-motion: reduce) {
   .previewAction { transition: none; }
 }
+
+.packageRow + .packageRow { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--commerce-line); }
+.packageRow .basketProduct img { width: clamp(80px, 22vw, 136px); object-fit: cover; object-position: 76% center; border-radius: 8px; }
+.packageRow .basketProduct { align-items: flex-start; margin-bottom: 10px; }
+.page .packageRow .basketProduct p { font-size: .9rem; margin-top: .45rem; }
+.page .packageRow label { color: var(--commerce-text); display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .9rem; }
+.packageRow select { max-width: 100%; padding: 8px; background: var(--commerce-inset); color: var(--commerce-text); border: 1px solid var(--commerce-line); border-radius: 6px; }
+.packageRow .remove { min-height: 44px; }
+.page .cart a.primaryAction { color: white; text-decoration: none; }

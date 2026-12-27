@@ -131,3 +131,13 @@
   .grid, .feature { grid-template-columns: minmax(0, 1fr); }
 }
 @media (prefers-reduced-motion: reduce) { .media img { transition: none; } }
+
+.scope .priceCard { padding: clamp(1.15rem, 2vw, 1.65rem) !important; }
+.scope .priceCard h3 { font-size: clamp(1.26rem, 1.85vw, 1.6rem); font-weight: 700; }
+.scope .priceCard .price { font-size: clamp(1.9rem, 3.2vw, 2.45rem); line-height: 1.1; font-weight: 700 !important; }
+.scope .priceCard .priceUnit { width: 100%; }
+.planFeatures { margin: 0 0 auto; padding: 0; list-style: none; }
+.planFeatures li { display: flex; align-items: baseline; gap: .65rem; margin-bottom: .35rem; }
+.planFeatures i { color: var(--showcase-accent); font-weight: bold; }
+.scope .planFeatures li p { color: var(--showcase-ink); margin: 0; font-size: 1rem; line-height: 1.4; }
+.selection { margin-top: 1rem; color: var(--showcase-muted); font-weight: 600; }
