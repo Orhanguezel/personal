@@ -1,5 +1,11 @@
 import { expect, test } from '@playwright/test';
 
+test('cart title is present before browser storage is loaded', async ({ request }) => {
+  const response = await request.get('/tr/sepet');
+  expect(response.ok()).toBe(true);
+  expect(await response.text()).toMatch(/<h1[^>]*>Sepet<\/h1>/);
+});
+
 // The pricing feed and checkout service must be wired to the sandbox.
 test('preview, change template, persist package cart, review and remove', async ({ page }) => {
   await page.goto('/tr/paketler');
