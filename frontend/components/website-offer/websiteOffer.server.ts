@@ -57,5 +57,6 @@ export async function getDeliveredWebsitePortfolio() {
 export const getPackageCatalog = cache(async (locale: string) => {
   if (locale !== 'tr') return null;
   const feed = await offerJson<PackageCatalog>('paketler.json').catch(() => null);
-  return feed && Array.isArray(feed.items) && Array.isArray(feed.templates) ? feed : null;
+  return feed && Array.isArray(feed.items) && Array.isArray(feed.templates) &&
+    Array.isArray(feed.plans) && Array.isArray(feed.groups) ? feed : null;
 });

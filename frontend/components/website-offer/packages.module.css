@@ -98,3 +98,33 @@
   .store { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 }
 @media (max-height: 540px) { .purchase { position: static; } }
+
+.spotlight { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); align-items: center; gap: clamp(1.25rem, 3vw, 3rem); background: var(--showcase-inset); border: 1px solid var(--showcase-line); border-radius: 1rem; padding: 1rem; margin-bottom: 1.6rem; }
+.spotlight .cover, .sample .cover { display: block; width: 100%; padding: 0; border: 0; background: transparent; border-radius: .65rem; overflow: hidden; cursor: pointer; }
+.cover img { display: block; width: 100%; height: auto; aspect-ratio: 16/9; object-fit: cover; object-position: center top; }
+.caption { padding: .8rem 1rem .8rem 0; }
+.caption > span { display: block; font-size: .96rem; font-weight: 650; color: var(--showcase-accent); margin-bottom: .45rem; }
+.spotlight .caption h3, .spotlight .caption h2 { font-size: clamp(1.65rem, 2.4vw, 2.3rem); letter-spacing: -.025em; color: var(--showcase-ink); margin: 0 0 .65rem; }
+.spotlight .caption p, .dialog .projectDetails p { color: var(--showcase-muted); font-size: 1.05rem; line-height: 1.6; margin-bottom: 1rem; }
+.projectActions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
+.projectActions button, .projectActions .quote, .purchase .quote { display: inline-flex; gap: .5rem; align-items: center; justify-content: center; background: #6543da; color: white; border-radius: .65rem; min-height: 46px; padding: .55rem 1.1rem; border: 0; font-weight: 700; }
+.projectActions button:hover, .projectActions .quote:hover, .purchase .quote:hover { background: #4e30b8; color: #fff; }
+.projectActions .projectLink, .sample .projectLink, .dialog .projectLink { display:inline-flex; align-items:center; gap:.3rem; padding: .55rem .25rem; color: var(--showcase-accent); font-weight: 600; }
+.projectLink:hover { text-decoration: underline; }
+.erp { scroll-margin-top: 114px; margin-bottom: clamp(3rem, 6vw, 6rem); }
+.modules { display: flex; flex-wrap: wrap; margin: .25rem 0 1.35rem; gap: .55rem; }
+.modules label { display: inline-flex; align-items:center; gap: .5rem; min-height: 44px; margin: 0; padding: .45rem .8rem; border: 1px solid var(--showcase-line); color: var(--showcase-ink); font-size: .94rem; border-radius: .55rem; cursor: pointer; }
+.modules input { accent-color: #6543da; margin: 0; width: 1rem; height: 1rem; }
+.modules label:has(input:checked) { border-color: var(--showcase-accent); background: var(--showcase-surface); }
+.projectDetails { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+.projectDetails img { display: block; width: 100%; height: auto; max-height: 48dvh; object-fit: contain; object-position: center top; }
+.projectDetails > div { padding: .55rem 1.25rem 1.2rem; }
+.dialog .projectDetails ul { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .45rem 1.3rem; padding-left: 1.1rem; margin: 0; }
+.dialog .projectDetails li { color: var(--showcase-ink); list-style: disc; }
+@media (max-width: 860px) {
+  .spotlight { grid-template-columns: 1fr; gap: 1rem; padding: .75rem; }
+  .caption { padding: .3rem .25rem; }
+  .projectActions { gap: .45rem 1rem; }
+  .dialog .projectDetails ul { grid-template-columns: 1fr; }
+  .modules label { font-size: .89rem; padding: .4rem .55rem; }
+}

@@ -15,7 +15,8 @@ import {
 import { localizePath } from '@/i18n/routes';
 import { SUPPORTED_LOCALES } from '@/i18n/config';
 import { PackagePicker, PurchaseActions } from '@/components/website-offer/PackagePicker';
-import type { PackageCatalog } from '@/components/website-offer/packageCart';
+import { ErpPackage, ProjectPicker, inquiry } from '@/components/website-offer/ProjectPicker';
+import type { ErpProduct, PackageCatalog } from '@/components/website-offer/packageCart';
 import { amount } from '@/components/website-offer/packageCart';
 import ShowcaseNav from '@/components/content/ShowcaseNav';
 import styles from '@/components/content/showcase.module.css';
@@ -25,6 +26,7 @@ export type Props = {
   /** From server (`public/ui` + fallbacks). */
   initialCopy: PricingPageCopy;
   catalog: PackageCatalog | null;
+  erp?: ErpProduct;
   templateId?: string;
   previewId?: string;
   /** `null` = server fetch failed → RTK fallback. */
@@ -91,7 +93,7 @@ const packageLabels = {
 export default function PricingClient({
   locale,
   initialCopy,
-  catalog, templateId, previewId,
+  catalog, erp, templateId, previewId,
   initialPricing,
   initialFaqs,
   initialFxRates,
@@ -179,13 +181,14 @@ export default function PricingClient({
     plan.code === row.code && plan.currency === row.currency && plan.price_unit === row.unit &&
     Math.round(Number(plan.price_amount) * 100) === row.priceMinor)) ?? [];
   const templates = catalog?.templates.filter(shop => offers.some(row => row.templateId === shop.id)) ?? [];
+  const [selectedProjects, setSelectedProjects] = useState<Record<string, string>>({});
   const [choice, setChoice] = useState(templateId);
   const selected = templates.find(shop => shop.id === choice)?.id ?? templates[0]?.id;
 
   const planGroups = useMemo(() => {
     const grouped = new Map<string, PricingPlan[]>();
     for (const plan of plans) {
-      const key = planGroupKey(plan.code);
+      const key = catalog?.groups.find(group => group.codes.includes(plan.code))?.key ?? planGroupKey(plan.code);
       const entries = grouped.get(key);
       if (entries) entries.push(plan);
       else grouped.set(key, [plan]);
@@ -194,7 +197,7 @@ export default function PricingClient({
       const entries = grouped.get(key);
       return entries ? [{ key, entries }] : [];
     });
-  }, [plans]);
+  }, [plans, catalog]);
 
   const faqs = useMemo(() => {
     const raw = safeArr<Faq>(faqsRaw);
@@ -205,7 +208,7 @@ export default function PricingClient({
     (usePricingFallback && (pricingLoading || pricingFetching)) ||
     (useFaqsFallback && (faqsLoading || faqsFetching));
 
-  const hasError =
+  const hasError = (locale === 'tr' && !catalog) ||
     (usePricingFallback && pricingError) || (useFaqsFallback && faqsError);
 
   const contactHref = `/${locale}/#contact`;
@@ -250,6 +253,7 @@ export default function PricingClient({
               </header>
               {!isBusy && !hasError && planGroups.length > 1 && (
                 <nav className={styles.index} aria-label={packageCopy.groups}>
+                  {erp && <a href="#paket-erp">ERP Paketi</a>}
                   {planGroups.map(({ key }) => <a key={key} href={`#paket-${key}`}>{planGroupTitle(key, locale)}</a>)}
                 </nav>
               )}
@@ -272,10 +276,13 @@ export default function PricingClient({
                   </div>
                 )}
 
+                {erp && <ErpPackage product={erp} />}
                 {!isBusy &&
                   !hasError &&
-                  planGroups.map(({ key: groupKey, entries: groupPlans }) => (
-                    <section id={`paket-${groupKey}`} className={`pricing-plan-group mb-9 ${styles.group}`} key={groupKey}
+                  planGroups.map(({ key: groupKey, entries: groupPlans }) => {
+                    const projects = catalog?.groups.find(group => group.key === groupKey)?.projects ?? [];
+                    const project = projects.find(row => row.key === (selectedProjects[groupKey] ?? templateId)) ?? projects[0];
+                    return <section id={`paket-${groupKey}`} className={`pricing-plan-group mb-9 ${styles.group}`} key={groupKey}
                       aria-labelledby={`paket-baslik-${groupKey}`}>
                       <div className="text-center mb-5">
                         <h2 id={`paket-baslik-${groupKey}`} className="mt-2 mb-0">{planGroupTitle(groupKey, locale)}</h2>
@@ -284,13 +291,18 @@ export default function PricingClient({
                         <PackagePicker templates={templates} selected={selected} select={setChoice}
                           items={offers} previewId={previewId} />
                       )}
+                      {project && <ProjectPicker projects={projects} selected={project} plans={groupPlans}
+                        select={key => setSelectedProjects(current => ({...current, [groupKey]:key}))}
+                        items={offers} previewId={previewId} />}
                       <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4 justify-content-center">
                         {groupPlans.map((p) => {
                           const useContact = /^https?:\/\/(?:sosial\.tarvista\.com|(?:www\.)?geoserra\.com)(?:\/|$)/i.test(p.cta_href ?? '');
                           const ctaHref = localizeCtaHref(useContact
                             ? `/contact?paket=${encodeURIComponent(p.code)}` : p.cta_href);
                           const ctaLabel = useContact ? packageCopy.inquire : p.cta_label || copy.cta_default_label;
-                          const item = offers.find(row => row.code === p.code && (!row.templateId || row.templateId === selected));
+                          const item = offers.find(row => row.code === p.code && row.projectId === project?.id &&
+                            (!row.templateId || row.templateId === selected));
+                          const details = project && ctaHref.startsWith('/tr/iletisim') ? inquiry(p,project) : ctaHref;
                           const features = safeArr<string>(p.features);
                           const { text: priceText } = displayPriceForPlan(p, locale, fxRates);
 
@@ -311,6 +323,7 @@ export default function PricingClient({
                                     </li>
                                   ))}
                                 </ul>
+                                {project && <small className={styles.selection}>Referans proje · {project.name}</small>}
                                 {item ? (
                                   <>
                                     {item.templateId && <small className={styles.selection}>
@@ -318,10 +331,10 @@ export default function PricingClient({
                                     </small>}
                                     {item.unit === 'month' && <small className={styles.selection}>1 ay · Otomatik yenileme yok</small>}
                                     <PurchaseActions item={item}>
-                                      <Link href={ctaHref}>{ctaLabel}</Link>
+                                      <Link href={details}>{ctaLabel}</Link>
                                     </PurchaseActions>
                                   </>
-                                ) : <Link href={ctaHref} className="btn btn-primary mt-5 w-100 justify-content-center">
+                                ) : <Link href={details} className="btn btn-primary mt-5 w-100 justify-content-center">
                                   {ctaLabel}
                                   <i className="ri-arrow-right-up-line" />
                                 </Link>}
@@ -330,8 +343,8 @@ export default function PricingClient({
                           );
                         })}
                       </div>
-                    </section>
-                  ))}
+                    </section>;
+                  })}
               </div>
             </div>
           </div>

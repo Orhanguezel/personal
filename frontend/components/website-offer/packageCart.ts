@@ -1,3 +1,5 @@
+import type { PricingPlan } from '@/integrations/shared';
+
 export type StoreTemplate = {
   id: string;
   name: string;
@@ -11,13 +13,32 @@ export type PackageItem = {
   code: string;
   title: string;
   templateId: string | null;
+  projectId?: string;
+  projectKey?: string;
   priceMinor: number;
   currency: string;
   unit: string;
   note: string;
 };
 
-export type PackageCatalog = { items: PackageItem[]; templates: StoreTemplate[] };
+export type ProjectReference = {
+  key: string;
+  id: string;
+  name: string;
+  title: string;
+  summary: string;
+  image: string;
+  slug: string;
+};
+
+export type ErpProduct = Pick<ProjectReference, 'title' | 'image' | 'slug'>;
+
+export type PackageCatalog = {
+  items: PackageItem[];
+  templates: StoreTemplate[];
+  plans: PricingPlan[];
+  groups: {key: string; codes: string[]; projects: ProjectReference[]}[];
+};
 
 export const packageStorageKey = 'website:package-cart';
 const reference = /^paket-[a-z0-9][a-z0-9_-]{0,40}$/;

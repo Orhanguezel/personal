@@ -126,14 +126,19 @@ export default function Contact1({ pageHeading = false }: { pageHeading?: boolea
   // sinirina zorluyor. Etki yalnizca istemcide, ilk boyamadan sonra.
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    const paket = new URLSearchParams(window.location.search).get('paket');
+    const query = new URLSearchParams(window.location.search);
+    const paket = query.get('paket');
     if (!paket) return;
     const readable = paket
       .split('-')
       .filter(Boolean)
       .map((word) => word.charAt(0).toLocaleUpperCase(localeForApi || 'tr') + word.slice(1))
       .join(' ');
-    setSubject((current) => current || `${copy.package_subject_prefix}: ${readable}`);
+    const heading = query.get('baslik') || readable;
+    const project = query.get('proje');
+    const modules = query.getAll('modul').slice(0, 6).join(', ');
+    const selection = [heading, project, modules].filter(Boolean).join(' · ');
+    setSubject(current => current || `${copy.package_subject_prefix}: ${selection}`.slice(0, 150));
   }, [copy.package_subject_prefix, localeForApi]);
 
   const onSubmit = async (e: React.FormEvent) => {

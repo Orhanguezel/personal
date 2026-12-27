@@ -80,33 +80,51 @@ export default function PackageBasket({ catalog, fallback, children }: Props) {
         return (
           <div className={styles.basketGrid} key={currency}>
             <section className={styles.purchaseOptions} aria-label="Paketler">
-              {items.map(item => (
-                <article className={styles.packageRow} key={item.id}>
-                  <div className={styles.basketProduct}>
-                    {item.templateId && <Image src={photo(item.templateId)} alt="" width={136} height={96} unoptimized />}
-                    <div>
-                      <h2>{item.title}</h2>
-                      <strong>{amount(item)}</strong>
-                      {item.note && <p>{item.note}</p>}
+              {items.map(item => {
+                const projects = catalog?.groups.find(group => group.codes.includes(item.code))?.projects ?? [];
+                const project = projects.find(entry => entry.id === item.projectId);
+                return (
+                  <article className={styles.packageRow} key={item.id}>
+                    <div className={styles.basketProduct}>
+                      {project && <Image src={project.image} alt="" width={136} height={96} unoptimized />}
+                      {item.templateId && <Image src={photo(item.templateId)} alt="" width={136} height={96} unoptimized />}
+                      <div>
+                        <h2>{item.title}</h2>
+                        <strong>{amount(item)}</strong>
+                        {item.note && <p>{item.note}</p>}
+                      </div>
                     </div>
-                  </div>
-                  <div className={styles.basketLinks}>
-                    {item.templateId && <label>Mağaza şablonu
-                      <select value={item.templateId} onChange={event => {
-                        const replacement = catalog?.items.find(row => row.code === item.code && row.templateId === event.target.value);
-                        if (replacement) update(ids.map(id => id === item.id ? replacement.id : id));
-                      }}>
-                        {catalog?.templates.map(t => <option key={t.id} value={t.id}
-                          disabled={items.some(row => row.code === item.code && row.templateId === t.id && row.id !== item.id)}>
-                          {t.name} · {t.category}
-                        </option>)}
-                      </select>
-                    </label>}
-                    <button type="button" className={styles.remove} aria-label={'Kaldır — ' + item.title}
-                      onClick={() => update(ids.filter(id => id !== item.id))}>Kaldır</button>
-                  </div>
-                </article>
-              ))}
+                    <div className={styles.basketLinks}>
+                      {item.templateId && <label>Mağaza şablonu
+                        <select value={item.templateId} onChange={event => {
+                          const replacement = catalog?.items.find(row => row.code === item.code && row.templateId === event.target.value);
+                          if (replacement) update(ids.map(id => id === item.id ? replacement.id : id));
+                        }}>
+                          {catalog?.templates.map(t => <option key={t.id} value={t.id}
+                            disabled={items.some(row => row.code === item.code && row.templateId === t.id && row.id !== item.id)}>
+                            {t.name} · {t.category}
+                          </option>)}
+                        </select>
+                      </label>}
+                      {projects.length > 1 && <label>Referans proje
+                        <select value={item.projectKey ?? ''} onChange={event => {
+                          const replacement = catalog?.items.find(row => row.code === item.code && row.projectKey === event.target.value);
+                          if (replacement) update(ids.map(id => id === item.id ? replacement.id : id));
+                        }}>
+                          {!project && <option value="" disabled>Proje seçin</option>}
+                          {projects.map(entry => <option key={entry.id} value={entry.key}
+                            disabled={items.some(row => row.code === item.code && row.projectId === entry.id && row.id !== item.id)}>
+                            {entry.name}
+                          </option>)}
+                        </select>
+                      </label>}
+                      {project && <Link prefetch={false} href={'/tr/portfolyo/' + project.slug}>Projeyi incele</Link>}
+                      <button type="button" className={styles.remove} aria-label={'Kaldır — ' + item.title}
+                        onClick={() => update(ids.filter(id => id !== item.id))}>Kaldır</button>
+                    </div>
+                  </article>
+                );
+              })}
             </section>
             <section className={styles.cart}>
               <h2>Sipariş özeti</h2>

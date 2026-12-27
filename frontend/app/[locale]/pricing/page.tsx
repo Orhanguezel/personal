@@ -12,6 +12,7 @@ import { getSeoPage, SEO_PAGE_KEYS, buildMetadata } from '@/seo';
 import {
   getPricingPageCopyServer,
   getPricingPublicServer,
+  getProductsListServer,
   getFaqsListServer,
 } from '@/utils/publicLists.server';
 import { fetchFrankfurterUsdRates } from '@/utils/usdFx.server';
@@ -31,15 +32,17 @@ export default async function PricingPage({ params, searchParams }: {
 
   const labels = BREADCRUMB_LABELS[locale] ?? BREADCRUMB_LABELS.en;
 
-  const [initialCopy, initialPricing, initialFaqs, initialFxRates, catalog, query] = await Promise.all([
+  const [initialCopy, initialPricing, initialFaqs, initialFxRates, catalog, products, query] = await Promise.all([
     getPricingPageCopyServer(locale),
-    getPricingPublicServer({ locale, plans_limit: 50 }),
+    locale === 'tr' ? null : getPricingPublicServer({ locale, plans_limit: 50 }),
     getFaqsListServer({ locale, limit: 50, offset: 0 }),
     fetchFrankfurterUsdRates(),
     getPackageCatalog(locale),
+    locale === 'tr' ? getProductsListServer({locale}).catch(() => []) : [],
     searchParams,
   ]);
 
+  const erp = products.find(entry => entry.slug === 'firmaya-ozel-erp');
   return (
     <Layout headerStyle={1} footerStyle={1}>
       <BreadcrumbJsonLd
@@ -54,7 +57,9 @@ export default async function PricingPage({ params, searchParams }: {
         templateId={query.onizle ?? query.sablon}
         previewId={query.onizle}
         initialCopy={initialCopy}
-        initialPricing={initialPricing}
+        erp={erp?.title && erp.slug && erp.cover_image_url
+          ? {title:erp.title, slug:erp.slug, image:erp.cover_image_url} : undefined}
+        initialPricing={locale === 'tr' ? {plans:catalog?.plans ?? []} : initialPricing}
         initialFaqs={initialFaqs}
         initialFxRates={initialFxRates}
       />
