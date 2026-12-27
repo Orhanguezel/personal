@@ -161,3 +161,18 @@ export function schemaName(v: string): string {
   if (!/^[a-z][a-z0-9_]{1,62}$/.test(v)) throw Error('Invalid shared content schema');
   return v;
 }
+
+/** Names what is wrong with a country offer, or null when it can be stored. */
+export function offerProblem(commercial: string[], offer: unknown): string | null {
+  if (!offer || typeof offer !== 'object' || Array.isArray(offer)) return 'invalid_offer';
+  for (const [name, value] of Object.entries(offer)) {
+    if (!commercial.includes(name)) return 'invalid_offer_field';
+    if (name === 'currency' && !/^[A-Z]{3}$/.test(String(value))) return 'invalid_currency';
+    if (value === null) continue;
+    if (name === 'price_unit') {
+      if (!/^[a-z][a-z_]{0,31}$/.test(String(value))) return 'invalid_price_unit';
+    } else if (/price|amount|quantity/.test(name) && !/^\d+(\.\d{1,2})?$/.test(String(value)))
+      return 'invalid_amount';
+  }
+  return null;
+}

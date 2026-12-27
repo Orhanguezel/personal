@@ -2,7 +2,7 @@ import { createPreview, readPreview } from './preview';
 import type { FastifyInstance } from 'fastify';
 import { enabled, isWriter, site, workspaceSchema, publishedSchema, editorOrigin } from './config';
 import { getContentPool } from './routing';
-import { byKind, definitions, type ContentKind } from './definitions';
+import { byKind, definitions, offerProblem, type ContentKind } from './definitions';
 import {
   metadata,
   transaction,
@@ -326,20 +326,8 @@ export async function registerSharedContentAdmin(app: FastifyInstance) {
     if (!d.commercial?.length || !['gwd', 'gzl'].includes(req.params.site))
       throw Object.assign(Error('invalid_offer'), { statusCode: 400 });
     const offer = req.body?.offer;
-    if (!offer || typeof offer !== 'object' || Array.isArray(offer))
-      throw Object.assign(Error('invalid_offer'), { statusCode: 400 });
-    for (const [k, v] of Object.entries(offer)) {
-      if (!d.commercial.includes(k))
-        throw Object.assign(Error('invalid_offer_field'), { statusCode: 400 });
-      if (k === 'currency' && !/^[A-Z]{3}$/.test(String(v)))
-        throw Object.assign(Error('invalid_currency'), { statusCode: 400 });
-      if (
-        /price|amount|quantity/.test(k) &&
-        v !== null &&
-        (!/^\d+(\.\d{1,2})?$/.test(String(v)) || Number(v) < 0)
-      )
-        throw Object.assign(Error('invalid_amount'), { statusCode: 400 });
-    }
+    const problem = offerProblem(d.commercial, offer);
+    if (problem) throw Object.assign(Error(problem), { statusCode: 400 });
     await transaction(async (c) => {
       const rev = await lock(c, req, d);
       const expected = Number(req.body?.expected_offer_revision);
