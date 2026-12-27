@@ -14,26 +14,26 @@ import styles from './product.module.css';
 const COPY = {
   tr: {
     home: 'Anasayfa', products: 'Ürünler', demo: 'Canlı demoyu aç', contact: 'Demo iste',
-    features: 'Öne çıkan özellikler', description: 'Ürün hakkında', tags: 'Kullanım alanları', packages: 'Modülleri seçin, sepete ekleyin', choose: 'Paketleri gör',
+    features: 'Öne çıkan özellikler', description: 'Ürün hakkında', tags: 'Kullanım alanları', packages: 'Paketinizi seçin', choose: 'Paketleri gör',
     modules: 'Sistemde neler var?', screens: 'Ekranlardan görüntüler', steps: 'Kurulum nasıl ilerler?', questions: 'Sık sorulan sorular',
-    from: 'temel modülün tek seferlik kurulumu',
+    from: 'temel modülün tek seferlik kurulumu', monthly: 'aylık, bütün modüller',
   },
   de: {
     home: 'Startseite', products: 'Produkte', demo: 'Live-Demo öffnen', contact: 'Demo anfragen',
-    features: 'Highlights', description: 'Über das Produkt', tags: 'Anwendungsbereiche', packages: 'Module auswählen', choose: 'Pakete ansehen',
+    features: 'Highlights', description: 'Über das Produkt', tags: 'Anwendungsbereiche', packages: 'Paket wählen', choose: 'Pakete ansehen',
     modules: 'Funktionsumfang', screens: 'Einblicke', steps: 'So läuft die Einrichtung ab', questions: 'Häufige Fragen',
-    from: 'einmalige Einrichtung des Basismoduls',
+    from: 'einmalige Einrichtung des Basismoduls', monthly: 'monatlich, alle Module',
   },
   en: {
     home: 'Home', products: 'Products', demo: 'Open live demo', contact: 'Request a demo',
-    features: 'Key features', description: 'About the product', tags: 'Use cases', packages: 'Choose your modules', choose: 'See packages',
+    features: 'Key features', description: 'About the product', tags: 'Use cases', packages: 'Choose your package', choose: 'See packages',
     modules: 'What is included', screens: 'Screens', steps: 'How setup works', questions: 'Frequently asked questions',
-    from: 'one-time setup of the base module',
+    from: 'one-time setup of the base module', monthly: 'per month, all modules',
   },
 } as const;
 
-export default function ProductDetailClient({ locale, product, purchase, modules = [] }: {
-  locale: string; product: ProductDto; purchase?: WebsiteOffer | null; modules?: PackageModule[];
+export default function ProductDetailClient({ locale, product, purchase, modules = [], monthly = null }: {
+  locale: string; product: ProductDto; purchase?: WebsiteOffer | null; modules?: PackageModule[]; monthly?: PackageModule | null;
 }) {
   const baseLocale = locale.startsWith('tr') ? 'tr' : locale.startsWith('de') ? 'de' : 'en';
   const copy = COPY[baseLocale];
@@ -67,9 +67,10 @@ export default function ProductDetailClient({ locale, product, purchase, modules
             <h1>{name}</h1>
             {tagline.length > 0 && <p className={styles.tagline}>{tagline.join(' — ')}</p>}
             {product.subtitle && <p>{product.subtitle}</p>}
-            {modules.length > 0 && <p className={styles.price}>
-              <strong>{amount(modules[0].item)}</strong> {copy.from}
-            </p>}
+            {modules.length > 0 && <>
+              {monthly && <p className={styles.price}><strong>{amount(monthly.item)}</strong> {copy.monthly}</p>}
+              <p className={styles.price}><strong>{amount(modules[0].item)}</strong> {copy.from}</p>
+            </>}
             {purchase && <div className="website-commerce mb-4"><OfferCart offer={purchase} /></div>}
             <div className={styles.actions}>
               {modules.length > 0 && <a href="#paketler" className={styles.primary}>
@@ -89,7 +90,7 @@ export default function ProductDetailClient({ locale, product, purchase, modules
         {modules.length > 0 && (
           <section id="paketler" className={styles.block} aria-labelledby="paketler-baslik">
             <h2 id="paketler-baslik">{copy.packages}</h2>
-            <ModulePicker modules={modules} name={name} />
+            <ModulePicker modules={modules} monthly={monthly} name={name} />
           </section>
         )}
 

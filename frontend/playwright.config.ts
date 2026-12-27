@@ -22,7 +22,8 @@ export default defineConfig({
     baseURL,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
-    video: 'retain-on-failure',
+    // A system browser channel ships without the recorder that video needs.
+    video: process.env.PLAYWRIGHT_CHANNEL ? 'off' : 'retain-on-failure',
     
     // Ensotek için browser settings
     viewport: { width: 1920, height: 1080 },

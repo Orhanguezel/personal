@@ -17,7 +17,7 @@ import { localizePath } from '@/i18n/routes';
 import { notFound } from 'next/navigation';
 import WebsiteOfferProduct from '@/components/website-offer/WebsiteOfferProduct';
 import { getPackageCatalog, getWebsiteOffer, offerSlug } from '@/components/website-offer/websiteOffer.server';
-import { packageModules } from '@/components/website-offer/packageCart';
+import { packageModules, packageMonthly } from '@/components/website-offer/packageCart';
 import ProductJsonLd from '@/seo/ProductJsonLd';
 import '@/public/assets/css/website-commerce.css';
 
@@ -94,7 +94,8 @@ export default async function ProductDetailPage({
   return (
     <Layout headerStyle={1} footerStyle={1}>
       <ProductJsonLd locale={safeLocale} product={product} modules={modules} />
-      <ProductDetailClient locale={safeLocale} product={product} purchase={purchase} modules={modules} />
+      <ProductDetailClient locale={safeLocale} product={product} purchase={purchase} modules={modules}
+        monthly={packageMonthly(catalog, product.package)} />
     </Layout>
   );
 }

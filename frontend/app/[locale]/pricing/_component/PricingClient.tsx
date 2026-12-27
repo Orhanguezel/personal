@@ -17,7 +17,7 @@ import { SUPPORTED_LOCALES } from '@/i18n/config';
 import { PackagePicker, PurchaseActions } from '@/components/website-offer/PackagePicker';
 import { ErpPackage, ProductPackage, ProjectPicker, inquiry } from '@/components/website-offer/ProjectPicker';
 import type { ErpProduct, PackageCatalog, PackagedProduct } from '@/components/website-offer/packageCart';
-import { amount, packageModules } from '@/components/website-offer/packageCart';
+import { amount, packageModules, packageMonthly } from '@/components/website-offer/packageCart';
 import ShowcaseNav from '@/components/content/ShowcaseNav';
 import styles from '@/components/content/showcase.module.css';
 
@@ -286,7 +286,8 @@ export default function PricingClient({
 
                 {erp && <ErpPackage product={erp} />}
                 {!hasError && productPackages.map(({ product, modules }) =>
-                  <ProductPackage key={product.slug} product={product} modules={modules} />)}
+                  <ProductPackage key={product.slug} product={product} modules={modules}
+                    monthly={packageMonthly(catalog, product.package)} />)}
                 {!isBusy &&
                   !hasError &&
                   planGroups.map(({ key: groupKey, entries: groupPlans }) => {

@@ -46,14 +46,23 @@ export type PackageCatalog = {
 
 export type PackageModule = { item: PackageItem; plan: PricingPlan; base: boolean };
 
+function packageModule(catalog: PackageCatalog | null, code: string, base = false): PackageModule[] {
+  const plan = catalog?.plans.find(row => row.code === code);
+  const item = catalog?.items.find(row => row.code === code && !row.projectId && !row.templateId);
+  return plan && item ? [{ item, plan, base }] : [];
+}
+
+/** The plan that rents the whole product by the month instead of buying its modules. */
+export function packageMonthly(catalog: PackageCatalog | null, product: ProductPackage | null): PackageModule | null {
+  const [row] = product?.monthly ? packageModule(catalog, product.monthly) : [];
+  return row?.item.unit === 'month' ? row : null;
+}
+
 /** Modules on sale for one product, the base module first. Empty when the base module cannot be bought. */
 export function packageModules(catalog: PackageCatalog | null, product: ProductPackage | null): PackageModule[] {
   const codes = product ? catalog?.groups.find(group => group.key === product.group)?.codes ?? [] : [];
-  const modules = codes.flatMap(code => {
-    const plan = catalog?.plans.find(row => row.code === code);
-    const item = catalog?.items.find(row => row.code === code && !row.projectId && !row.templateId);
-    return plan && item ? [{ item, plan, base: code === product?.base }] : [];
-  });
+  const modules = codes.filter(code => code !== product?.monthly)
+    .flatMap(code => packageModule(catalog, code, code === product?.base));
   const base = modules.find(row => row.base);
   return base ? [base, ...modules.filter(row => !row.base && row.item.currency === base.item.currency)] : [];
 }

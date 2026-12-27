@@ -4,7 +4,7 @@ import type { ProductDto } from '@/integrations/shared/products.types';
 import { localizePath } from '@/i18n/routes';
 import ShowcaseNav from '@/components/content/ShowcaseNav';
 import styles from '@/components/content/showcase.module.css';
-import { amount, packageModules } from '@/components/website-offer/packageCart';
+import { amount, packageModules, packageMonthly } from '@/components/website-offer/packageCart';
 import type { PackageCatalog } from '@/components/website-offer/packageCart';
 import { shouldUnoptimizeImage } from '@/utils/nextImage';
 
@@ -13,21 +13,21 @@ const COPY = {
     title: 'Yazılım ürünlerimiz',
     intro: 'Pazarlama, ihracat, üretim ve müşteri yönetimi için geliştirdiğimiz platformları keşfedin.',
     details: 'Ürünü incele',
-    demo: 'Canlı demo', packages: 'Paketleri gör', from: 'temel modül kurulumu',
+    demo: 'Canlı demo', packages: 'Paketleri gör', from: 'temel modül kurulumu', monthly: 'aylık, bütün modüller',
     empty: 'Henüz yayınlanmış bir SaaS ürünü bulunmuyor.',
   },
   de: {
     title: 'Unsere Softwareprodukte',
     intro: 'Entdecken Sie unsere Plattformen für Marketing, Export, Produktion und Kundenmanagement.',
     details: 'Produkt ansehen',
-    demo: 'Live-Demo', packages: 'Pakete ansehen', from: 'Einrichtung des Basismoduls',
+    demo: 'Live-Demo', packages: 'Pakete ansehen', from: 'Einrichtung des Basismoduls', monthly: 'monatlich, alle Module',
     empty: 'Derzeit sind keine SaaS-Produkte veröffentlicht.',
   },
   en: {
     title: 'Our software products',
     intro: 'Explore our platforms for marketing, exports, production, and customer management.',
     details: 'View product',
-    demo: 'Live demo', packages: 'See packages', from: 'base module setup',
+    demo: 'Live demo', packages: 'See packages', from: 'base module setup', monthly: 'per month, all modules',
     empty: 'There are no published SaaS products yet.',
   },
 } as const;
@@ -59,6 +59,7 @@ export default function ProductsClient({
               const isLead = product === featured;
               const image = product.cover_image_url;
               const [base] = packageModules(catalog, product.package);
+              const monthly = base ? packageMonthly(catalog, product.package) : null;
 
               return (
                   <article key={product.id} className={`${styles.card}${isLead ? ` ${styles.feature}` : ''}`}>
@@ -85,6 +86,7 @@ export default function ProductsClient({
                         </ul>
                       )}
 
+                      {monthly && <p><strong>{amount(monthly.item)}</strong> {copy.monthly}</p>}
                       {base && <p><strong>{amount(base.item)}</strong> {copy.from}</p>}
                       <div className={styles.actions}>
                         {base && <Link href={`${href}#paketler`} prefetch={false} className="btn btn-primary">

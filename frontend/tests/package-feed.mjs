@@ -40,4 +40,4 @@ serve(Number(process.env.PACKAGE_CONTENT_PORT || 18897), overlay);
 serve(Number(process.env.PACKAGE_FEED_PORT || 18896), feed => !Array.isArray(feed.items) ? feed : { ...feed, plans: [...feed.plans, ...plans],
   groups: [...feed.groups, { key: group, codes: plans.map(row => row.code), projects: [] }],
   items: [...feed.items, ...plans.map(plan => ({ id: 'paket-' + plan.code, code: plan.code, templateId: null, unit: plan.price_unit,
-    title: plan.title + ' · kurulum', priceMinor: Math.round(Number(plan.price_amount) * 100), currency: plan.currency, note: '', features: plan.features }))] });
+    title: plan.title + (plan.price_unit === 'month' ? ' · 1 ay' : ' · kurulum'), priceMinor: Math.round(Number(plan.price_amount) * 100), currency: plan.currency, note: '', features: plan.features }))] });

@@ -10,6 +10,9 @@ test('product page sells the base module with chosen extensions', async ({ page 
   await expect(page.getByRole('heading', { level: 1, name: 'OSGB İşletme Yönetim Sistemi' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Canlı demoyu aç' }).first()).toHaveAttribute('href', /^https:/);
   const sale = page.locator('#paketler');
+  await expect(sale.getByRole('radio', { name: 'Aylık kullanım' })).toBeChecked();
+  await expect(sale.getByRole('link', { name: 'Satın al' })).toHaveAttribute('href', '/site-teklifi/paket-osgb-aylik/odeme');
+  await sale.getByRole('radio', { name: 'Tek seferlik kurulum' }).check();
   await expect(sale.getByRole('checkbox', { name: /Operasyon Çekirdeği/ })).toBeDisabled();
   await expect(sale.getByText('₺120.000,00')).toBeVisible();
   await sale.getByRole('checkbox', { name: /İK ve Performans/ }).uncheck();
@@ -21,11 +24,9 @@ test('product page sells the base module with chosen extensions', async ({ page 
   await expect(page.getByRole('heading', { name: /OSGB Ticari Yönetim/ })).toBeVisible();
   // Choosing again replaces the earlier selection of this product.
   await page.goto(page_ + '#paketler');
-  await sale.getByRole('checkbox', { name: /Ticari Yönetim/ }).uncheck();
-  await sale.getByRole('checkbox', { name: /İK ve Performans/ }).uncheck();
   await sale.getByRole('button', { name: 'Sepete ekle' }).click();
-  await expect(page.getByRole('heading', { name: /OSGB Operasyon Çekirdeği/ })).toBeVisible();
-  await expect(page.getByRole('heading', { name: /OSGB Ticari Yönetim/ })).toHaveCount(0);
+  await expect(page.getByRole('heading', { name: /OSGB Tam Sistem/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /OSGB (Operasyon Çekirdeği|Ticari Yönetim)/ })).toHaveCount(0);
 });
 
 test('packages page and product list lead to the same sale', async ({ page }) => {

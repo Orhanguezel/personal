@@ -5,8 +5,8 @@ export type ProductModule = { title: string; icon: string; items: string[] };
 export type ProductScreen = { src: string; title: string; text: string };
 export type ProductStep = { title: string; text: string };
 export type ProductQuestion = { question: string; answer: string };
-/** `group` is the package group sold for this product, `base` the module every order starts with. */
-export type ProductPackage = { group: string; base: string };
+/** `group` is sold for this product, `base` is the module every purchase starts with, `monthly` rents all modules. */
+export type ProductPackage = { group: string; base: string; monthly: string | null };
 
 export interface ProductDto {
   id: string;
@@ -90,8 +90,9 @@ function rows<K extends string>(value: unknown, keys: readonly K[]): (Record<K, 
 
 function productPackage(value: unknown): ProductPackage | null {
   const source = value && typeof value === 'object' ? (value as Record<string, unknown>) : {};
-  const group = text(source.group), base = text(source.base);
-  return reference.test(group) && reference.test(base) ? { group, base } : null;
+  const group = text(source.group), base = text(source.base), monthly = text(source.monthly);
+  return reference.test(group) && reference.test(base)
+    ? { group, base, monthly: reference.test(monthly) ? monthly : null } : null;
 }
 
 /** The admin API keeps specification values as text, so the page sections arrive as one JSON string. */

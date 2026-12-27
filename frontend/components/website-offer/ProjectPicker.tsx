@@ -128,7 +128,9 @@ export function ProjectPicker({ projects, selected, select, plans, items, previe
   );
 }
 
-export function ProductPackage({ product, modules }: { product: PackagedProduct; modules: PackageModule[] }) {
+export function ProductPackage({ product, modules, monthly }: {
+  product: PackagedProduct; modules: PackageModule[]; monthly: PackageModule | null;
+}) {
   const group = product.package.group;
   const name = product.title.split(' — ')[0];
   const href = '/tr/urunler/' + product.slug;
@@ -149,7 +151,7 @@ export function ProductPackage({ product, modules }: { product: PackagedProduct;
           </div>
         </div>
       </div>
-      <ModulePicker modules={modules} name={name} />
+      <ModulePicker modules={modules} monthly={monthly} name={name} />
     </section>
   );
 }
