@@ -3,6 +3,7 @@ import type { FastifyInstance } from 'fastify';
 import { enabled, isWriter, site, workspaceSchema, publishedSchema, editorOrigin } from './config';
 import { getContentPool } from './routing';
 import { byKind, definitions, offerProblem, type ContentKind } from './definitions';
+import { contentUrl, origins, paths } from './address';
 import {
   metadata,
   transaction,
@@ -14,14 +15,6 @@ import {
 } from './repository';
 const q = (t: string) => '`' + workspaceSchema + '`.`' + t + '`';
 const actor = (req: any) => String(req.user?.sub || req.user?.id || 'admin');
-export const origins = { gwd: 'https://www.guezelwebdesign.com', gzl: 'https://gzlteknoloji.com' };
-export const paths: Record<string, Record<string, string>> = {
-  projects: { tr: '/portfolyo', de: '/projekte', en: '/work' },
-  services: { tr: '/hizmetler', de: '/leistungen', en: '/services' },
-  products: { tr: '/urunler', de: '/produkte', en: '/products' },
-  blog: { tr: '/blog', de: '/blog', en: '/blog' },
-  faqs: { tr: '/sss', de: '/faq', en: '/faq' },
-};
 function definition(req: any) {
   const d = byKind.get(req.params.kind as ContentKind);
   if (!d) throw Object.assign(Error('invalid_content_kind'), { statusCode: 400 });
@@ -438,16 +431,7 @@ export async function registerSharedContentPublic(app: FastifyInstance) {
       [id],
     );
     const urls: any = {};
-    for (const tr of translations) {
-      const target = tr.locale === 'tr' ? 'gzl' : 'gwd';
-      urls[tr.locale] =
-        origins[target] +
-        '/' +
-        tr.locale +
-        paths[kind][tr.locale] +
-        '/' +
-        encodeURIComponent(tr.slug);
-    }
+    for (const tr of translations) urls[tr.locale] = contentUrl(kind, tr.locale, tr.slug);
     const m = await metadata(kind, id);
     reply.header('cache-control', 'no-store');
     return {

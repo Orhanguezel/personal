@@ -5,14 +5,21 @@ import { z } from 'zod';
 import { env } from '@/core/env';
 import {routedPool as pool,getContentPool} from '../shared-content/routing';
 import {enabled,workspaceSchema} from '../shared-content/config';
+import { contentUrl } from '../shared-content/address';
 
 // Adres kurulumdan gelir (marka kurali): ayni kod guezelwebdesign.com'da da kosar.
 const WEBSITE = String(env.FRONTEND_URL || '').replace(/\/+$/, '');
 const LOCALES = ['tr', 'en', 'de'] as const;
 const ROUTES = {
+  blog: { tr: 'blog', en: 'blog', de: 'blog' },
   services: { tr: 'hizmetler', en: 'services', de: 'leistungen' },
-  work: { tr: 'portfolyo', en: 'work', de: 'projekte' },
+  projects: { tr: 'portfolyo', en: 'work', de: 'projekte' },
 } as const;
+
+// Ortak içerikte her dil kendi sitesinde yayınlanır; bu sitenin adresi verilirse öteki dil yönlenen adresle gider.
+function pageUrl(kind: keyof typeof ROUTES, locale: Query['locale'], slug: unknown) {
+  return enabled ? contentUrl(kind, locale, String(slug)) : `${WEBSITE}/${locale}/${ROUTES[kind][locale]}/${slug}`;
+}
 
 const querySchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(24),
@@ -155,7 +162,7 @@ export async function registerTanitioContentSource(app: FastifyInstance) {
     const total = Number(countResult[0][0]?.total ?? 0);
     const items = rowsResult[0].map((row) => ({
       id: String(row.id), kind: 'article', content_type: 'blog', slug: row.slug, title: row.title,
-      excerpt: row.excerpt, url: `${WEBSITE}/${q.locale}/blog/${row.slug}`, image_url: imageUrl(row.image),
+      excerpt: row.excerpt, url: pageUrl('blog', q.locale, row.slug), image_url: imageUrl(row.image),
       tags: row.tags, published_at: dateOrNull(row.created_at), updated_at: dateOrNull(row.updated_at),
     }));
     return page(total, q, items);
@@ -175,7 +182,7 @@ export async function registerTanitioContentSource(app: FastifyInstance) {
     const total = Number(countResult[0][0]?.total ?? 0);
     const items = rowsResult[0].map((row) => ({
       id: String(row.id), kind: 'product', content_type: 'service', slug: row.slug, title: row.name,
-      excerpt: row.summary, url: `${WEBSITE}/${q.locale}/${ROUTES.services[q.locale]}/${row.slug}`,
+      excerpt: row.summary, url: pageUrl('services', q.locale, row.slug),
       image_url: imageUrl(row.featured_image ?? row.image_url), category: row.type,
       price: row.price_onetime == null ? null : Number(row.price_onetime), currency: row.currency,
       in_stock: Boolean(row.is_purchasable), popularity: row.featured ? 1 : 0,
@@ -198,7 +205,7 @@ export async function registerTanitioContentSource(app: FastifyInstance) {
     const total = Number(countResult[0][0]?.total ?? 0);
     const items = rowsResult[0].map((row) => ({
       id: String(row.id), kind: 'project', content_type: 'case-study', slug: row.slug, title: row.title,
-      excerpt: row.summary, url: `${WEBSITE}/${q.locale}/${ROUTES.work[q.locale]}/${row.slug}`, image_url: imageUrl(row.featured_image),
+      excerpt: row.summary, url: pageUrl('projects', q.locale, row.slug), image_url: imageUrl(row.featured_image),
       website_url: row.website_url, category: row.category, popularity: row.is_featured ? 1 : 0,
       published_at: dateOrNull(row.created_at), updated_at: dateOrNull(row.updated_at),
     }));
