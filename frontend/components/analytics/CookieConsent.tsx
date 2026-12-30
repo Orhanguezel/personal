@@ -24,18 +24,21 @@ declare global {
   }
 }
 
-function updateGoogleConsent(choice: ConsentChoice) {
+/** Google komutu yalnız `arguments` nesnesi olarak tanır; düz dizi sessizce yok sayılır ve izin hiç ulaşmaz. */
+function googleCommand(..._command: unknown[]) {
   window.dataLayer = window.dataLayer || [];
-  window.dataLayer.push([
-    'consent',
-    'update',
-    {
-      analytics_storage: choice.analytics ? 'granted' : 'denied',
-      ad_storage: choice.marketing ? 'granted' : 'denied',
-      ad_user_data: choice.marketing ? 'granted' : 'denied',
-      ad_personalization: choice.marketing ? 'granted' : 'denied',
-    },
-  ]);
+  // eslint-disable-next-line prefer-rest-params
+  window.dataLayer.push(arguments);
+}
+
+function updateGoogleConsent(choice: ConsentChoice) {
+  googleCommand('consent', 'update', {
+    analytics_storage: choice.analytics ? 'granted' : 'denied',
+    ad_storage: choice.marketing ? 'granted' : 'denied',
+    ad_user_data: choice.marketing ? 'granted' : 'denied',
+    ad_personalization: choice.marketing ? 'granted' : 'denied',
+  });
+  window.dataLayer = window.dataLayer || [];
   window.dataLayer.push({
     event: 'consent_update',
     analytics_storage: choice.analytics ? 'granted' : 'denied',
