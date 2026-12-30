@@ -4,7 +4,8 @@ import { createServer } from 'node:http';
 
 const sql = readFileSync(process.argv[2], 'utf8');
 const measurementId = sql.match(/"(G-[A-Z0-9]+)"/)[1];
-const sections = Object.fromEntries([...sql.matchAll(/'(<h3>6\.[^']+)'[\s\S]*?`slug` = '([^']+)'/g)].map(([, html, slug]) => [slug, html]));
+const sections = Object.fromEntries([...sql.matchAll(/CONCAT\(\n([\s\S]*?)\)\), `i`[\s\S]*?`slug` = '([^']+)'/g)]
+  .map(([, parts, slug]) => [slug, [...parts.matchAll(/'([^']*)'/g)].map(([, part]) => part).join('')]));
 
 createServer(async (request, response) => {
   const send = (status, body) => response.writeHead(status, { 'content-type': 'application/json' }).end(body);
@@ -17,8 +18,6 @@ createServer(async (request, response) => {
     }
     const slug = Object.keys(sections).find((name) => request.url.includes('/' + name));
     if (!slug || !live.ok) return send(live.status, body);
-    const page = JSON.parse(body);
-    const html = JSON.parse(page.content).html;
-    return send(200, JSON.stringify({ ...page, content: JSON.stringify({ html: html.includes('Google Analytics') ? html : html + sections[slug] }) }));
+    return send(200, JSON.stringify({ ...JSON.parse(body), content: JSON.stringify({ html: sections[slug] }) }));
   } catch (error) { return send(502, JSON.stringify({ error: String(error) })); }
 }).listen(18898, '127.0.0.1');

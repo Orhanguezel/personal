@@ -35,8 +35,11 @@ test('Google Analytics yalnız izinle yüklenir, form olayını sayar ve izin ge
   await page.locator('form button[type="submit"]').first().click();
   await expect.poll(() => seen('generate_lead'), { timeout: 20000 }).toBe(1);
 
-  await page.goto('/de/custompages/policy/datenschutz');
-
+  for (const path of ['/en/custompages/policy/privacy-policy', '/de/custompages/policy/datenschutz']) {
+    await page.goto(path);
+    await expect(page.getByRole('heading', { name: '8. Google Analytics' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /^\d+\. / })).toHaveCount(12);
+  }
   await page.getByRole('link', { name: 'Cookie-Einstellungen' }).click();
   await page.getByRole('button', { name: 'Nur notwendige' }).click();
   await page.waitForTimeout(6000);
