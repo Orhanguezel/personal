@@ -161,3 +161,13 @@ CONTENT_API=https://www.guezelwebdesign.com/api node backend/scripts/shared-cont
 Giriş bilgisi `CONTENT_ADMIN_EMAIL` ve `CONTENT_ADMIN_PASSWORD` ortam değişkenlerinden gelir, komuta yazılmaz. Paket
 kodları `gzl-gelir-crm/lead/backend/package-projects.json` içindeki satış grubunda da bulunmalıdır. Sayfalar
 `bash frontend/tests/run-packages.sh` ile sınanır.
+
+## Bozuk yazı metinleri
+
+`repair-post-html.mjs`, `{"html":"…"}` sarmalı tırnakları kaçışsız kaydedildiği için JSON olarak okunamayan blog
+metinlerini yazar API'sinden onarır ve üç dil onayıyla yayınlar. Metnin kendisi değişmez. İlk komut yalnız listeler,
+`--apply` yazar; yayımlanmamış değişikliği olan yazı atlanır. Giriş bilgisi ürün yayınıyla aynıdır.
+
+```bash
+CONTENT_API=https://www.guezelwebdesign.com/api node backend/scripts/shared-content/repair-post-html.mjs
+```

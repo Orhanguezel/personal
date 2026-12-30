@@ -2,11 +2,9 @@
 //   node backend/scripts/shared-content/publish-offer.mjs <offer directory> [--apply]
 // Without --apply it only reads and lists the changes. CONTENT_API, CONTENT_ADMIN_EMAIL and
 // CONTENT_ADMIN_PASSWORD come from the environment. A second run with the same file changes nothing.
-import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-
-const LOCALES = ['tr', 'en', 'de'];
+import { openWriter, runAsCommand } from './writer.mjs';
 
 export function same(left, right) {
   const norm = value => typeof value === 'string' ? value.trim() : value ?? null;
@@ -37,30 +35,7 @@ export function pageDetails(details, uploaded) {
 
 export async function publishOffer({ directory, api, login, apply, fetcher = fetch, log = console.log }) {
   const offer = JSON.parse(await readFile(join(directory, 'offer.json'), 'utf8'));
-  let token = '';
-  async function call(method, path, { body, form, headers } = {}) {
-    if (method !== 'GET' && path !== '/auth/token' && !apply) throw Error('write_without_apply');
-    const response = await fetcher(api + path, { method, redirect: 'error', signal: AbortSignal.timeout(30000),
-      headers: { accept: 'application/json', 'accept-language': 'tr', ...(token && { authorization: 'Bearer ' + token }),
-        ...(body && { 'content-type': 'application/json' }), ...headers },
-      body: form ?? (body && JSON.stringify(body)) });
-    const data = await response.json().catch(() => null);
-    if (!response.ok) throw Error(`${method} ${path} ${response.status} ${data?.error?.message ?? data?.message ?? ''}`);
-    return data;
-  }
-  const key = value => createHash('sha256').update(JSON.stringify(value)).digest('hex').slice(0, 48);
-  token = (await call('POST', '/auth/token', { body: { grant_type: 'password', ...login } })).access_token;
-  if (!token) throw Error('login_failed');
-
-  const entry = (kind, id) => call('GET', `/admin/shared-content/entries/${kind}/${id}`);
-  async function release(kind, id) {
-    const { revision, published_revision: live, state } = await entry(kind, id);
-    if (state === 'published' && live === revision) return;
-    const body = { expected_revision: Number(revision) };
-    for (const locale of LOCALES) await call('POST', `/admin/shared-content/entries/${kind}/${id}/approve`, { body: { ...body, locale } });
-    await call('POST', `/admin/shared-content/entries/${kind}/${id}/publish`, { body });
-    log(`yayında ${kind} ${id} r${revision}`);
-  }
+  const { call, entry, key, release } = await openWriter({ api, login, apply, fetcher, log });
 
   // Prices first: the page offers a module only once its plan can be ordered.
   const plans = await call('GET', '/admin/pricing/plans');
@@ -109,8 +84,4 @@ export async function publishOffer({ directory, api, login, apply, fetcher = fet
   await release('products', id);
 }
 
-if (process.argv[1] && import.meta.url === new URL('file://' + resolve(process.argv[1])).href) {
-  const need = name => process.env[name] || (() => { throw Error(name + ' gerekli'); })();
-  await publishOffer({ directory: resolve(process.argv[2] ?? ''), api: need('CONTENT_API').replace(/\/$/, ''),
-    login: { email: need('CONTENT_ADMIN_EMAIL'), password: need('CONTENT_ADMIN_PASSWORD') }, apply: process.argv.includes('--apply') });
-}
+await runAsCommand(import.meta.url, options => publishOffer({ ...options, directory: resolve(process.argv[2] ?? '') }));

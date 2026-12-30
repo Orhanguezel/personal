@@ -15,7 +15,7 @@ SET @MODULE_KEY := 'legal';
 SET @EMPTY_ARR := '[]';
 
 -- helper pattern:
--- CONCAT('{"html":"', REPLACE(REPLACE(REPLACE(CONCAT(...), '"','\"'), '\n','\\n'), '\r',''), '"}')
+-- CONCAT('{"html":"', REPLACE(REPLACE(REPLACE(CONCAT(...), '"','\\"'), '\n','\\n'), '\r',''), '"}')
 
 -- =============================================================
 -- PAGE #1 — Privacy Policy
@@ -71,7 +71,7 @@ VALUES
       '<p>You may request access, correction, or deletion of your data at any time.</p>',
       '<h3>5. Contact</h3>',
       '<p>For privacy requests, contact us at orhanguzell@gmail.com.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'How we collect, use, and protect your data.',
@@ -110,7 +110,7 @@ VALUES
       '<p>Verilerinize erişim, düzeltme veya silme talep edebilirsiniz.</p>',
       '<h3>5. İletişim</h3>',
       '<p>Gizlilik talepleri için orhanguzell@gmail.com adresiyle iletişime geçin.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'Kişisel verilerin nasıl toplandığı ve korunduğu.',
@@ -149,7 +149,7 @@ VALUES
       '<p>Sie können Auskunft, Berichtigung oder Löschung Ihrer Daten verlangen.</p>',
       '<h3>5. Kontakt</h3>',
       '<p>Für Datenschutzanfragen: orhanguzell@gmail.com</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'Wie wir Daten erheben, nutzen und schützen.',
@@ -203,7 +203,7 @@ VALUES
       '<p>Data is stored only for the required legal or operational period.</p>',
       '<h3>Security</h3>',
       '<p>We implement technical and organizational measures to protect data.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'KVKK-focused data protection summary.',
@@ -230,7 +230,7 @@ VALUES
       '<p>Veriler, gerekli yasal/operasyonel süre boyunca saklanır.</p>',
       '<h3>Güvenlik</h3>',
       '<p>Verilerin korunması için teknik ve idari tedbirler uygulanır.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'KVKK kapsamında veri işleme özeti.',
@@ -257,7 +257,7 @@ VALUES
       '<p>Daten werden nur so lange wie erforderlich gespeichert.</p>',
       '<h3>Sicherheit</h3>',
       '<p>Wir setzen technische und organisatorische Maßnahmen zum Schutz ein.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'Datenschutz-Übersicht nach KVKK.',
@@ -311,7 +311,7 @@ VALUES
       '<p>All content and assets are owned by the site owner unless stated otherwise.</p>',
       '<h3>Liability</h3>',
       '<p>We are not liable for indirect or consequential damages.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'Website usage terms and conditions.',
@@ -338,7 +338,7 @@ VALUES
       '<p>Tüm içerik ve varlıklar aksi belirtilmedikçe site sahibine aittir.</p>',
       '<h3>Sorumluluk</h3>',
       '<p>Dolaylı veya sonuçsal zararlardan sorumlu değiliz.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'Site kullanım şartları.',
@@ -365,7 +365,7 @@ VALUES
       '<p>Alle Inhalte und Assets gehören dem Betreiber, sofern nicht anders angegeben.</p>',
       '<h3>Haftung</h3>',
       '<p>Wir haften nicht für indirekte oder Folgeschäden.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'Nutzungsbedingungen der Website.',
@@ -424,14 +424,14 @@ VALUES
       '<h3>Inhaltlich Verantwortlicher gem&auml;&szlig; &sect; 18 Abs. 2 MStV</h3>',
       '<p>Orhan G&uuml;zel (Anschrift wie oben)</p>',
       '<h3>EU-Streitbeilegung</h3>',
-      '<p>Die Europ&auml;ische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href=\\\"https://ec.europa.eu/consumers/odr/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">https://ec.europa.eu/consumers/odr/</a>. Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>',
+      '<p>Die Europ&auml;ische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr/</a>. Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>',
       '<h3>Haftung f&uuml;r Inhalte</h3>',
       '<p>Die Inhalte dieser Seiten wurden mit gr&ouml;&szlig;ter Sorgfalt erstellt. F&uuml;r die Richtigkeit, Vollst&auml;ndigkeit und Aktualit&auml;t der Inhalte k&ouml;nnen wir jedoch keine Gew&auml;hr &uuml;bernehmen. Als Diensteanbieter sind wir gem&auml;&szlig; &sect; 7 Abs. 1 DDG f&uuml;r eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich.</p>',
       '<h3>Haftung f&uuml;r Links</h3>',
       '<p>Unser Angebot enth&auml;lt Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. F&uuml;r die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter verantwortlich.</p>',
       '<h3>Urheberrecht</h3>',
       '<p>Die Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielf&auml;ltigung, Bearbeitung oder Verbreitung bedarf der schriftlichen Zustimmung des Autors.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'Pflichtangaben gemaess DDG, Kontakt, Haftung und Urheberrecht.',
@@ -463,14 +463,14 @@ VALUES
       '<h3>Responsible for Content (&sect; 18 Abs. 2 MStV)</h3>',
       '<p>Orhan G&uuml;zel (address as above)</p>',
       '<h3>EU Dispute Resolution</h3>',
-      '<p>The European Commission provides a platform for online dispute resolution (ODR): <a href=\\\"https://ec.europa.eu/consumers/odr/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">https://ec.europa.eu/consumers/odr/</a>. We are neither obligated nor willing to participate in dispute resolution proceedings before a consumer arbitration board.</p>',
+      '<p>The European Commission provides a platform for online dispute resolution (ODR): <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr/</a>. We are neither obligated nor willing to participate in dispute resolution proceedings before a consumer arbitration board.</p>',
       '<h3>Liability for Content</h3>',
       '<p>The contents of our pages were created with great care. However, we cannot guarantee the accuracy, completeness, or timeliness of the content. As a service provider, we are responsible for our own content pursuant to &sect; 7 (1) DDG.</p>',
       '<h3>Liability for Links</h3>',
       '<p>Our website contains links to external third-party websites over whose content we have no control. The respective provider is always responsible for the content of linked pages.</p>',
       '<h3>Copyright</h3>',
       '<p>The content and works on these pages are subject to German copyright law. Duplication, processing, or distribution requires written consent of the author.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'Legal notice per German Digital Services Act, contact, disclaimer.',
@@ -502,12 +502,12 @@ VALUES
       '<h3>&Idot;&ccedil;erikten Sorumlu Ki&scedil;i (&sect; 18 Abs. 2 MStV)</h3>',
       '<p>Orhan G&uuml;zel (yukar&inodot;daki adres)</p>',
       '<h3>AB Uyu&scedil;mazl&inodot;k &Ccedil;&ouml;z&uuml;m&uuml;</h3>',
-      '<p>Avrupa Komisyonu &ccedil;evrimi&ccedil;i uyu&scedil;mazl&inodot;k &ccedil;&ouml;z&uuml;m&uuml; (ODR) platformu sunmaktad&inodot;r: <a href=\\\"https://ec.europa.eu/consumers/odr/\\\" target=\\\"_blank\\\" rel=\\\"noopener noreferrer\\\">https://ec.europa.eu/consumers/odr/</a>.</p>',
+      '<p>Avrupa Komisyonu &ccedil;evrimi&ccedil;i uyu&scedil;mazl&inodot;k &ccedil;&ouml;z&uuml;m&uuml; (ODR) platformu sunmaktad&inodot;r: <a href="https://ec.europa.eu/consumers/odr/" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr/</a>.</p>',
       '<h3>Sorumluluk Reddi</h3>',
       '<p>Sayfalar&inodot;m&inodot;z&inodot;n i&ccedil;eri&gbreve;i b&uuml;y&uuml;k bir &ouml;zenle olu&scedil;turulmu&scedil;tur. Ancak i&ccedil;eri&gbreve;in do&gbreve;rulu&gbreve;u, eksiksizli&gbreve;i veya g&uuml;ncelli&gbreve;i konusunda garanti veremeyiz.</p>',
       '<h3>Telif Hakk&inodot;</h3>',
       '<p>Bu sayfalardaki i&ccedil;erik ve eserler Alman telif hakk&inodot; yasas&inodot;na tabidir.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'Alman DDG kapsaminda yasal bildirim, iletisim ve sorumluluk reddi.',

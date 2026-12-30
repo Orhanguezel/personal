@@ -3,6 +3,7 @@
 // Blog detail page (server) — Article JSON-LD + Breadcrumb + SSR data
 // =============================================================
 
+import { notFound } from 'next/navigation';
 import Layout from '@/components/layout/Layout';
 import BlogDetail from '../_components/BlogDetail';
 import { unwrapRouteParams, normalizeLocaleParam } from '@/i18n/localeParam';
@@ -54,6 +55,7 @@ export default async function BlogDetailPage({
     getBlogDetailServer({ locale, slug }),
     getSeoAll({ routeLocale: locale }),
   ]);
+  if (!post) notFound();
 
   const canonicalBase = seoAll.defaults.canonicalBase;
   const orgId = `${canonicalBase}/#org`;

@@ -18,14 +18,14 @@ SET @EMPTY_ARR := '[]';
 SET @AUTHOR_ID := '11111111-1111-1111-1111-111111111111';
 
 -- helper pattern:
--- CONCAT('{"html":"', REPLACE(REPLACE(REPLACE(CONCAT(...), '"','\"'), '\n','\\n'), '\r',''), '"}')
+-- CONCAT('{"html":"', REPLACE(REPLACE(REPLACE(CONCAT(...), '"','\\"'), '\n','\\n'), '\r',''), '"}')
 
 -- =============================================================
 -- BLOG POST #1
 -- =============================================================
 SET @PAGE1 := UUID();
 SET @IMG1  := '/assets/imgs/blog/blog-1/img-1.png';
-SET @IMAGES1 := CONCAT('["', REPLACE(@IMG1, '"', '\"'), '"]');
+SET @IMAGES1 := CONCAT('["', REPLACE(@IMG1, '"', '\\"'), '"]');
 
 INSERT INTO `custom_pages`
 (`id`,`module_key`,`is_published`,`display_order`,`order_num`,
@@ -99,7 +99,7 @@ VALUES
       '</div>',
       '<h4>Conclusion</h4>',
       '<p>In 2026, the best teams will pair speed with control: accessible motion, measurable systems, and performance-first UI decisions.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'A practical, outcome-driven overview of UI/UX trends for modern products: personalization, accessibility, design systems, and performance.',
@@ -152,7 +152,7 @@ VALUES
       '</div>',
       '<h4>Sonuç</h4>',
       '<p>2026’da en iyi ekipler hız + kontrol dengesini kuracak: erişilebilir motion, ölçülebilir sistem ve performans odaklı kararlar.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'Modern ürünler için sonuç odaklı UI/UX trendleri: kişiselleştirme, erişilebilirlik, design system ve performans.',
@@ -203,7 +203,7 @@ VALUES
       '</div>',
       '<h4>Fazit</h4>',
       '<p>2026 gewinnen Teams, die Geschwindigkeit mit Kontrolle verbinden: Accessibility, messbare Systeme und Performance-first Entscheidungen.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'Ein outcome-orientierter Überblick über UI/UX Trends: Personalisierung, Accessibility, Design-Systeme und Performance.',
@@ -220,7 +220,7 @@ VALUES
 -- =============================================================
 SET @PAGE2 := UUID();
 SET @IMG2  := '/assets/imgs/blog/blog-1/img-2.png';
-SET @IMAGES2 := CONCAT('["', REPLACE(@IMG2, '"', '\"'), '"]');
+SET @IMAGES2 := CONCAT('["', REPLACE(@IMG2, '"', '\\"'), '"]');
 
 INSERT INTO `custom_pages`
 (`id`,`module_key`,`is_published`,`display_order`,`order_num`,
@@ -281,7 +281,7 @@ VALUES
       '</ul>',
       '<h4>Conclusion</h4>',
       '<p>Research doesn’t slow you down; it prevents you from building the wrong thing faster.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'User research makes design decisions clearer and outcomes more predictable by validating assumptions early.',
@@ -322,7 +322,7 @@ VALUES
       '</div>',
       '<h4>Fazit</h4>',
       '<p>Araştırma yavaşlatmaz; yanlış şeyi hızlıca üretmeni engeller.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'Kullanıcı araştırması; kararları netleştirir, varsayımları doğrular ve ürün çıktısını daha öngörülebilir yapar.',
@@ -363,7 +363,7 @@ VALUES
       '</div>',
       '<h4>Fazit</h4>',
       '<p>Research verlangsamt nicht – es verhindert, dass du schneller das Falsche baust.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'User Research macht Entscheidungen klarer und Ergebnisse verlässlicher, weil Annahmen früh validiert werden.',
@@ -380,7 +380,7 @@ VALUES
 -- =============================================================
 SET @PAGE3 := UUID();
 SET @IMG3  := '/assets/imgs/blog/blog-1/img-3.png';
-SET @IMAGES3 := CONCAT('["', REPLACE(@IMG3, '"', '\"'), '"]');
+SET @IMAGES3 := CONCAT('["', REPLACE(@IMG3, '"', '\\"'), '"]');
 
 INSERT INTO `custom_pages`
 (`id`,`module_key`,`is_published`,`display_order`,`order_num`,
@@ -434,7 +434,7 @@ VALUES
       '</div>',
       '<h4>Conclusion</h4>',
       '<p>Color should support the message. If users must “decode” the UI, the palette is working against you.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'A practical guide to using color with intent—without overwhelming the UI.',
@@ -474,7 +474,7 @@ VALUES
       '</div>',
       '<h4>Sonuç</h4>',
       '<p>Renk mesajı desteklemeli. Kullanıcı UI’ı çözmeye çalışıyorsa palet ters çalışıyordur.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'UI’ı boğmadan, renkleri amaçlı kullanmak için pratik bir yaklaşım.',
@@ -514,7 +514,7 @@ VALUES
       '</div>',
       '<h4>Fazit</h4>',
       '<p>Farbe unterstützt die Botschaft. Wenn Nutzer das UI “entschlüsseln” müssen, arbeitet die Palette gegen dich.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'Praktische Hinweise, wie Farben gezielt eingesetzt werden—ohne das UI zu überladen.',
@@ -531,7 +531,7 @@ VALUES
 -- =============================================================
 SET @PAGE4 := UUID();
 SET @IMG4  := '/assets/imgs/blog/blog-1/img-4.png';
-SET @IMAGES4 := CONCAT('["', REPLACE(@IMG4, '"', '\"'), '"]');
+SET @IMAGES4 := CONCAT('["', REPLACE(@IMG4, '"', '\\"'), '"]');
 
 INSERT INTO `custom_pages`
 (`id`,`module_key`,`is_published`,`display_order`,`order_num`,
@@ -618,7 +618,7 @@ VALUES
       '</ol>',
       '<h4>Conclusion</h4>',
       '<p>AI is not just for typing code. Used as a Tech Lead, it becomes a decision engine: faster delivery, less rework, and more consistent architecture.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'A practical workflow to use OpenAI like a Tech Lead: checklist-first delivery, adapter layers, and ruthless QA review.',
@@ -691,7 +691,7 @@ VALUES
       '</ol>',
       '<h4>Sonuç</h4>',
       '<p>AI sadece kod yazdırma aracı değil; doğru kullanıldığında karar motoru olur: daha hızlı teslim, daha az refactor ve daha tutarlı mimari.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'OpenAI’yi Tech Lead gibi kullanmak için pratik bir akış: checklist-first teslim, mapper katmanı ve QA review.',
@@ -764,7 +764,7 @@ VALUES
       '</ol>',
       '<h4>Fazit</h4>',
       '<p>AI ist mehr als Code-Autocomplete. Als Tech Lead genutzt wird sie zur Entscheidungs-Engine: schneller liefern, weniger Rework, konsistentere Architektur.</p>'
-    ), '"', '\"'), '\n', '\\n'), '\r', ''),
+    ), '"', '\\"'), '\n', '\\n'), '\r', ''),
     '"}'
   ),
   'Ein praktischer Tech-Lead-Workflow: checklist-first Delivery, Mapper/Adapter Layer und QA-orientiertes Review mit OpenAI.',

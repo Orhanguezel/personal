@@ -23,3 +23,8 @@ test('blog detay sayfasi acilir', async ({ page }) => {
 
   await expect(page.locator('section.section-details')).toBeVisible();
 });
+
+test('olmayan yazi 404 doner, bos sayfa acmaz', async ({ request }) => {
+  const response = await request.get(`/${DEFAULT_LOCALE}/blog/boyle-bir-yazi-yok`);
+  expect(response.status()).toBe(404);
+});

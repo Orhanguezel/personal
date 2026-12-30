@@ -161,6 +161,7 @@ export async function getProductsListServer(args: {
   return rows.map(normalizeProduct);
 }
 
+/** Yazı yoksa null; API yanıt veremiyorsa hata. Arıza "yazı yok" (404) ya da boş sayfa olarak görünmesin. */
 export async function getBlogDetailServer(args: {
   locale: string;
   slug: string;
@@ -170,20 +171,14 @@ export async function getBlogDetailServer(args: {
     locale: args.locale,
   });
 
-  try {
-    const res = await fetch(url, {
-      cache: 'no-store',
-      headers: { Accept: 'application/json' },
-    });
+  const res = await fetch(url, {
+    cache: 'no-store',
+    headers: { Accept: 'application/json' },
+  });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`blog_detail_unavailable_${res.status}`);
 
-    if (!res.ok) return null;
-
-    const data = (await res.json()) as unknown;
-    if (!data || typeof data !== 'object') return null;
-    return normalizeCustomPage(data);
-  } catch {
-    return null;
-  }
+  return normalizeCustomPage(await res.json());
 }
 
 /**
