@@ -7,7 +7,7 @@
 
 import React from 'react';
 import Script from 'next/script';
-import { GoogleAnalytics, GoogleTagManager } from '@next/third-parties/google';
+import { GoogleTagManager } from '@next/third-parties/google';
 import CookieConsent from '@/components/analytics/CookieConsent';
 
 import { getAnalyticsConfig } from './seo.server';
@@ -46,14 +46,12 @@ export async function GlobalScripts({ locale }: { locale?: string | null } = {})
         </Script>
       ) : null}
 
-      {/* GTM varsa GA4 etiketi container tarafindan yonetilir; cift page_view yukleme. */}
-      {!GTM_ID && GA_ID ? <GoogleAnalytics gaId={GA_ID} /> : null}
-
       {/* Google Tag Manager */}
       {GTM_ID ? <GoogleTagManager gtmId={GTM_ID} /> : null}
 
-      {/* Meta Pixel yalnızca pazarlama onayından sonra CookieConsent tarafından yüklenir. */}
-      <CookieConsent locale={locale} metaPixelId={META_PIXEL_ID} />
+      {/* Meta Pixel ve (GTM yoksa) Google Analytics yalnız onaydan sonra CookieConsent tarafından yüklenir;
+          GTM varsa GA4 etiketi kapsayıcıdan gelir, iki kez sayılmaz. */}
+      <CookieConsent locale={locale} analyticsId={GTM_ID ? '' : GA_ID} metaPixelId={META_PIXEL_ID} />
     </>
   );
 }

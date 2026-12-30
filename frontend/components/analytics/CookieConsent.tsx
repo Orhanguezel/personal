@@ -1,8 +1,11 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { enableGoogleAnalytics, googleCommand } from '@/utils/analytics';
 
 const STORAGE_KEY = 'site_cookie_consent_v1';
+/** Bu adrese giden her bağlantı tercih penceresini yeniden açar: <a href="#cookies">. */
+const SETTINGS_HASH = '#cookies';
 
 type ConsentChoice = {
   analytics: boolean;
@@ -22,13 +25,6 @@ declare global {
     fbq?: MetaPixelFunction;
     _fbq?: MetaPixelFunction;
   }
-}
-
-/** Google komutu yalnız `arguments` nesnesi olarak tanır; düz dizi sessizce yok sayılır ve izin hiç ulaşmaz. */
-function googleCommand(..._command: unknown[]) {
-  window.dataLayer = window.dataLayer || [];
-  // eslint-disable-next-line prefer-rest-params
-  window.dataLayer.push(arguments);
 }
 
 function updateGoogleConsent(choice: ConsentChoice) {
@@ -67,12 +63,26 @@ function enableMetaPixel(pixelId: string) {
 
 export default function CookieConsent({
   locale,
+  analyticsId,
   metaPixelId,
 }: {
   locale?: string | null;
+  /** Yalnız Etiket Yöneticisi olmayan sitede verilir. */
+  analyticsId?: string;
   metaPixelId?: string;
 }) {
   const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const openSettings = () => {
+      if (window.location.hash !== SETTINGS_HASH) return;
+      window.history.replaceState(window.history.state, '', window.location.pathname + window.location.search);
+      setVisible(true);
+    };
+    openSettings();
+    window.addEventListener('hashchange', openSettings);
+    return () => window.removeEventListener('hashchange', openSettings);
+  }, []);
 
   useEffect(() => {
     try {
@@ -84,16 +94,22 @@ export default function CookieConsent({
       const saved = JSON.parse(raw) as ConsentChoice;
       const choice = { analytics: saved.analytics === true, marketing: saved.marketing === true };
       updateGoogleConsent(choice);
+      if (choice.analytics && analyticsId) enableGoogleAnalytics(analyticsId);
       if (choice.marketing && metaPixelId) enableMetaPixel(metaPixelId);
     } catch {
       setVisible(true);
     }
-  }, [metaPixelId]);
+  }, [analyticsId, metaPixelId]);
 
   const save = (choice: ConsentChoice) => {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(choice));
     document.cookie = `${STORAGE_KEY}=${encodeURIComponent(JSON.stringify(choice))}; Max-Age=15552000; Path=/; SameSite=Lax; Secure`;
     updateGoogleConsent(choice);
+    if (analyticsId) {
+      // Google'ın kendi kapatma anahtarı: izin geri alınınca açık sayfadan da istek gitmez.
+      (window as unknown as Record<string, boolean>)[`ga-disable-${analyticsId}`] = !choice.analytics;
+      if (choice.analytics) enableGoogleAnalytics(analyticsId);
+    }
     if (choice.marketing && metaPixelId) enableMetaPixel(metaPixelId);
     setVisible(false);
   };
