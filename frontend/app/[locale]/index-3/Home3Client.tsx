@@ -153,6 +153,7 @@ export default function Home3Client() {
     limit: 4,
     offset: 0,
     locale: localeForApi,
+    default_locale: localeForApi,
     sort: 'created_at',
     orderDir: 'desc',
   } as any);

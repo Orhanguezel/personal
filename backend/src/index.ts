@@ -15,7 +15,7 @@ async function main() {
   let stopWorker=()=>{};app.addHook('onClose',async()=>stopWorker());
   await app.listen({ port: env.PORT, host });
 
-  stopWorker=startContentWorker();
+  stopWorker=startContentWorker(app.log);
   app.log.info({ host, port: env.PORT }, 'api_listening');
 }
 

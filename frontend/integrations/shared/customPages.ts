@@ -95,6 +95,8 @@ export type CustomPagesListParams = {
 
   // ✅ FE typing convenience
   locale?: string; // backend ignore edebilir
+  /** Çevirisi olmayan yazıda gösterilecek dil; `locale` ile aynıysa o yazı hiç gelmez. */
+  default_locale?: string;
   sort?: string;
   orderDir?: 'asc' | 'desc';
 };
@@ -102,12 +104,14 @@ export type CustomPagesListParams = {
 export type CustomPageBySlugParams = {
   slug: string;
   locale?: string;
+  default_locale?: string;
 };
 
 export type CustomPageByModuleSlugParams = {
   module_key: string;
   slug: string;
   locale?: string; // ✅ BlogDetailsClient hatasını çözer
+  default_locale?: string;
 };
 
 // ----------------------------- Normalized View (UI) -----------------------------

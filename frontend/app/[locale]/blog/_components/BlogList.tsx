@@ -64,6 +64,7 @@ export default function BlogList({ locale, initialPosts = [] }: Props) {
       limit: 60,
       offset: 0,
       locale: safeLocale,
+      default_locale: safeLocale,
     },
     { skip: hasServerList },
   );

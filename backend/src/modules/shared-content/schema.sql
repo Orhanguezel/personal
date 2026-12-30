@@ -59,3 +59,12 @@ CREATE TABLE IF NOT EXISTS content_preview_sessions (
 CREATE TABLE IF NOT EXISTS content_migrations (
  name VARCHAR(64) NOT NULL PRIMARY KEY,fingerprint CHAR(64) NOT NULL,applied_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS content_drafting_clients (
+ site_id VARCHAR(16) NOT NULL PRIMARY KEY, token_hash CHAR(64) NOT NULL, locales JSON NOT NULL,
+ author_id CHAR(36) NULL, updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3), UNIQUE KEY token(token_hash)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+CREATE TABLE IF NOT EXISTS content_drafting (
+ entity_id VARCHAR(64) NOT NULL, locale VARCHAR(8) NOT NULL,
+ reviewed_hash CHAR(64) NULL, reviewed_at DATETIME(3) NULL, editor_note TEXT NULL, publish_at DATETIME(3) NULL,
+ PRIMARY KEY(entity_id,locale), KEY due(publish_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

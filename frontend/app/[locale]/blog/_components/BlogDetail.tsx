@@ -3,7 +3,7 @@
 // FINAL — CLEAN + helpers-driven
 // - Fix: DO NOT show {"html": ...} residue (handled in helpers)
 // - Keep HTML tags + existing styling (old site look)
-// - Detail: try locale -> 404 fallback without locale
+// - Detail: yalnız istenen dil
 // =============================================================
 
 'use client';
@@ -82,7 +82,7 @@ export default function BlogDetail({ locale, slug, initialPost = null, initialHt
 
       try {
         const res = await triggerDetail(
-          { module_key: BLOG_MODULE_KEY, slug: safeSlug, locale: safeLocale } as any,
+          { module_key: BLOG_MODULE_KEY, slug: safeSlug, locale: safeLocale, default_locale: safeLocale },
           true,
         ).unwrap();
 
@@ -93,32 +93,10 @@ export default function BlogDetail({ locale, slug, initialPost = null, initialHt
       } catch (e) {
         if (!alive) return;
 
-        // locale 404 -> fallback without locale
-        if (isNotFoundError(e)) {
-          try {
-            const res2 = await triggerDetail(
-              { module_key: BLOG_MODULE_KEY, slug: safeSlug } as any,
-              true,
-            ).unwrap();
-
-            if (!alive) return;
-            setPost(res2);
-            setDetailLoading(false);
-            return;
-          } catch (e2) {
-            if (!alive) return;
-            setPost(null);
-            setDetailLoading(false);
-            setDetailError404(isNotFoundError(e2));
-            setDetailErrorOther(!isNotFoundError(e2));
-            return;
-          }
-        }
-
         setPost(null);
         setDetailLoading(false);
-        setDetailError404(false);
-        setDetailErrorOther(true);
+        setDetailError404(isNotFoundError(e));
+        setDetailErrorOther(!isNotFoundError(e));
       }
     }
 
@@ -129,27 +107,14 @@ export default function BlogDetail({ locale, slug, initialPost = null, initialHt
   }, [safeSlug, safeLocale, triggerDetail, initialPostForSlug]);
 
   // Related list
-  const listLocale = useListCustomPagesQuery({
+  const { data: allPosts, isLoading: isLoadingList } = useListCustomPagesQuery({
     module_key: BLOG_MODULE_KEY,
     is_published: 1,
     limit: 50,
     offset: 0,
     locale: safeLocale,
-  } as any);
-
-  const localeLoaded = listLocale.isSuccess || listLocale.isError;
-  const localeEmpty = (listLocale.data?.length ?? 0) === 0;
-
-  const listFallback = useListCustomPagesQuery(
-    { module_key: BLOG_MODULE_KEY, is_published: 1, limit: 50, offset: 0 } as any,
-    { skip: !localeLoaded || (!listLocale.isError && !localeEmpty) },
-  );
-
-  const allPosts = useMemo(
-    () => (listLocale.data?.length ? listLocale.data : listFallback.data) || [],
-    [listFallback.data, listLocale.data],
-  );
-  const isLoadingList = listLocale.isLoading || listFallback.isLoading;
+    default_locale: safeLocale,
+  });
 
   const related = useMemo(() => {
     const list = (allPosts || []).filter(

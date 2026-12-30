@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import type { PoolConnection } from 'mysql2/promise';
 import { workspaceSchema, publishedSchema, site } from './config';
 import { getContentPool } from './routing';
-import { byKind, tablesFor, type ContentDefinition } from './definitions';
+import { byKind, requiredLocales, tablesFor, type ContentDefinition } from './definitions';
 export type Aggregate = { tables: Record<string, Record<string, any>[]>; deleted?: boolean };
 export const canonical = (value: any): any => {
   if (value instanceof Date) return value.toISOString();
@@ -323,9 +323,9 @@ export async function publish(
       ' WHERE kind=? AND entity_id=?',
     [d.kind, id],
   );
-  const required = ['tr', 'de', 'en'];
   if (d.translations) {
     const t = d.translations;
+    const required = requiredLocales(d, (a.tables[t.table] || []).map((row) => String(row.locale)));
     const missing = required.filter(
       (l) =>
         !states.some((s: any) => s.locale === l && s.status === 'approved') ||

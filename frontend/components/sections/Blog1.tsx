@@ -49,36 +49,15 @@ export default function Blog1({ locale = 'en' }: { locale?: string }) {
     [uiSetting?.value],
   );
 
-  // 1) try localized list
-  const listLocale = useListCustomPagesQuery({
+  const { data, isLoading, isError } = useListCustomPagesQuery({
     module_key: BLOG_MODULE_KEY,
     is_published: 1,
     limit: 3,
     offset: 0,
     locale: safeLocale,
-    // sort/order backend destekliyorsa uncomment:
-    // sort: 'order_num',
-    // orderDir: 'asc',
-  } as any);
-
-  const localeLoaded = listLocale.isSuccess || listLocale.isError;
-  const localeEmpty = (listLocale.data?.length ?? 0) === 0;
-
-  // 2) fallback list without locale if localized is empty or error
-  const listFallback = useListCustomPagesQuery(
-    { module_key: BLOG_MODULE_KEY, is_published: 1, limit: 3, offset: 0 } as any,
-    { skip: !localeLoaded || (!listLocale.isError && !localeEmpty) },
-  );
-
-  const isLoading = listLocale.isLoading || listFallback.isLoading;
-  const isError =
-    !listLocale.isLoading && listLocale.isError && !listFallback.isLoading && listFallback.isError;
-
-  const posts: CustomPageView[] = useMemo(() => {
-    const arr = (listLocale.data?.length ? listLocale.data : listFallback.data) || [];
-    // guarantee max 3
-    return (arr as any[]).slice(0, 3) as CustomPageView[];
-  }, [listLocale.data, listFallback.data]);
+    default_locale: safeLocale,
+  });
+  const posts = data ?? [];
 
   const blogListHref = `/${safeLocale}/blog`;
 

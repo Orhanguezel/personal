@@ -19,7 +19,12 @@ export type ContentDefinition = {
   translations?: { table: string; fk: string };
   children: { table: string; fk: string; nested?: { table: string; fk: string } }[];
   commercial?: string[];
+  /** Each language is written and published on its own; the others may be missing. */
+  independentLocales?: boolean;
 };
+/** Languages that must be approved before the entry goes live. */
+export const requiredLocales = (definition: ContentDefinition, present: string[]) =>
+  definition.independentLocales && present.length ? present : ['tr', 'de', 'en'];
 export const definitions: ContentDefinition[] = [
   {
     kind: 'categories',
@@ -88,6 +93,7 @@ export const definitions: ContentDefinition[] = [
     publishedField: 'is_published',
     translations: { table: 'custom_pages_i18n', fk: 'page_id' },
     children: [],
+    independentLocales: true,
   },
   {
     kind: 'faqs',

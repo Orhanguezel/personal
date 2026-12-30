@@ -2,6 +2,9 @@ import { enabled, isWriter, workspaceSchema } from './config';
 import { getContentPool } from './routing';
 import { byKind, type ContentKind } from './definitions';
 import { verify } from './routes';
+import { publishDue } from '../tanitio-drafts/service';
+import * as draftStore from '../tanitio-drafts/store';
+import type { FastifyBaseLogger } from 'fastify';
 let running = false;
 export async function deliverPending() {
   if (running || !enabled || !isWriter) return;
@@ -38,10 +41,25 @@ export async function deliverPending() {
     running = false;
   }
 }
-export function startContentWorker() {
+let publishing = false;
+/** Publishes scheduled articles; the outbox then checks that both sites show them. */
+async function publishScheduled(log: FastifyBaseLogger) {
+  if (publishing) return;
+  publishing = true;
+  try {
+    for (const { slug, result } of await publishDue(draftStore))
+      if (result !== 'skipped') log.info({ event: 'scheduled_article', slug, result }, 'scheduled_article');
+  } catch (err) {
+    log.error({ event: 'scheduled_article_failed', err }, 'scheduled_article_failed');
+  } finally {
+    publishing = false;
+  }
+}
+export function startContentWorker(log: FastifyBaseLogger) {
   if (!enabled || !isWriter || process.env.CONTENT_WORKER_ENABLED === '0') return () => {};
-  const timer = setInterval(() => void deliverPending(), 15000);
+  const run = () => void publishScheduled(log).then(deliverPending);
+  const timer = setInterval(run, 15000);
   timer.unref();
-  void deliverPending();
+  run();
   return () => clearInterval(timer);
 }

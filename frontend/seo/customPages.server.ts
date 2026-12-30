@@ -108,7 +108,9 @@ export async function getCustomPageSeoByModuleSlug(
   if (!mk || !sl) return null;
 
   const base = joinApi(BASE_URL, `/custom-pages/by-module/${encodeURIComponent(mk)}/${encodeURIComponent(sl)}`);
-  const url = locale ? `${base}?locale=${encodeURIComponent(locale)}` : base;
+  const url = locale
+    ? `${base}?${new URLSearchParams({ locale, default_locale: locale })}`
+    : base;
 
   const j = await fetchJsonNoStore(url);
   return j ? pickSeo(j) : null;

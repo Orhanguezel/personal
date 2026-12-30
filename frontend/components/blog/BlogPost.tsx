@@ -62,6 +62,7 @@ export default function BlogPost({
     limit: limit + 1,
     offset,
     locale,
+    default_locale: locale,
     // sort/order backend destekliyorsa:
     // sort: 'order_num',
     // orderDir: 'asc',

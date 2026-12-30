@@ -90,7 +90,7 @@ export default function SharedContentBoundary({
               'Fiyat başka bir sekmede değişti. Yenileyip tekrar kontrol edin.',
             revision_conflict: 'Kayıt başka bir sekmede değişti. Sayfayı yenileyin.',
             translation_approval_required:
-              'Yayınlamak için Türkçe, Almanca ve İngilizce çevirileri tamamlayıp onaylayın.',
+              'Yayınlamak için çevirileri tamamlayıp onaylayın. Blog yazısında yalnız yazılan diller, öteki içeriklerde Türkçe, Almanca ve İngilizce gerekir.',
           } as any
         )[reason] || reason,
       );

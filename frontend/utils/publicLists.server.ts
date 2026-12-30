@@ -135,6 +135,7 @@ export async function getBlogListServer(args: {
     limit: args.limit ?? 60,
     offset: args.offset ?? 0,
     locale: args.locale,
+    default_locale: args.locale,
   });
 
   return rows.map(normalizeCustomPage);
@@ -169,6 +170,7 @@ export async function getBlogDetailServer(args: {
   const preview=await previewFor('blog',args.slug);if(preview)return normalizeCustomPage(preview);
   const url = buildApiUrl(`/custom-pages/by-slug/${encodeURIComponent(args.slug)}`, {
     locale: args.locale,
+    default_locale: args.locale,
   });
 
   const res = await fetch(url, {
