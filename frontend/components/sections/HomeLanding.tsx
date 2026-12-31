@@ -1,3 +1,4 @@
+import SampleSites from './SampleSites';
 import WebsitePlans from './WebsitePlans';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -93,6 +94,8 @@ export default function HomeLanding({
       {((lang === 'tr' && process.env.NEXT_PUBLIC_SITE_URL === 'https://gzlteknoloji.com') ||
         (lang !== 'tr' && process.env.NEXT_PUBLIC_SITE_URL === 'https://www.guezelwebdesign.com')) &&
         <WebsitePlans key={lang} lang={lang} />}
+
+      {lang === 'tr' && process.env.NEXT_PUBLIC_SITE_URL === 'https://gzlteknoloji.com' && <SampleSites locale={locale} />}
 
       {services.length > 0 && (
         <section className={styles.section}>
