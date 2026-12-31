@@ -50,15 +50,43 @@
 
 .offCanvas__logo img.site-logo-img { width: auto; }
 
-.work-detail-prose,
-.work-detail-prose :is(p, li, blockquote, figcaption, td, th, pre, code) {
+:is(.work-detail-prose, .blog-prose, .service-detail-prose),
+:is(.work-detail-prose, .blog-prose, .service-detail-prose) :is(p, li, blockquote, figcaption, td, th, pre, code) {
   color: var(--tc-neutral-100);
 }
 
-.work-detail-prose a {
+:is(.work-detail-prose, .blog-prose, .service-detail-prose) a:not(.btn) {
   color: var(--tc-neutral-0);
   text-decoration: underline;
   text-underline-offset: .16em;
+}
+
+:is(.blog-prose, .service-detail-prose) {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+:is(.blog-prose, .service-detail-prose) .gm-table-scroll {
+  max-width: 100%;
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+}
+
+:is(.blog-prose, .service-detail-prose) :is(th, td) {
+  padding: .5rem .75rem .5rem 0;
+  border-bottom: 1px solid var(--tc-neutral-300);
+  vertical-align: top;
+}
+
+:is(.section-details, .section-service-list) h1 {
+  color: var(--tc-neutral-0) !important;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 575.98px) {
+  :is(.section-details, .section-service-list) h1 {
+    font-size: clamp(1.75rem, 9.4vw, 2.5rem);
+  }
 }
 
 .btn.portfolio-show-more {

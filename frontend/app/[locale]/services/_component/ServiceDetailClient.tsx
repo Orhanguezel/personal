@@ -228,6 +228,7 @@ export default function ServiceDetailClient({
                             </p>
                             <div className="card__description text-300 fs-6 mb-0">
                               <div
+                                className="service-detail-prose"
                                 dangerouslySetInnerHTML={{
                                   __html: sanitizeHtml((htmlFromJson || rawContent) as string),
                                 }}
