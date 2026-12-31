@@ -1,0 +1,325 @@
+{
+ "entries": [
+  {
+   "kind": "blog",
+   "id": "37000000-0000-4000-8000-000000000001",
+   "revision": 1,
+   "texts": {
+    "tr": {
+     "content": {
+      "file": "blog-tr-geo-nedir.html"
+     }
+    },
+    "en": {
+     "content": {
+      "file": "blog-en-what-is-geo.html"
+     }
+    }
+   }
+  },
+  {
+   "kind": "blog",
+   "id": "37000000-0000-4000-8000-000000000002",
+   "revision": 1,
+   "texts": {
+    "tr": {
+     "content": {
+      "file": "blog-tr-e-ticaret-sitesi-maliyeti.html"
+     }
+    },
+    "en": {
+     "content": {
+      "file": "blog-en-ecommerce-website-cost-2026.html"
+     }
+    }
+   }
+  },
+  {
+   "kind": "blog",
+   "id": "37000000-0000-4000-8000-000000000003",
+   "revision": 1,
+   "texts": {
+    "tr": {
+     "content": {
+      "file": "blog-tr-chatgpt-neden-onermiyor.html"
+     }
+    },
+    "en": {
+     "content": {
+      "file": "blog-en-why-ai-does-not-recommend-your-business.html"
+     }
+    }
+   }
+  },
+  {
+   "kind": "blog",
+   "id": "37000000-0000-4000-8000-000000000004",
+   "revision": 1,
+   "texts": {
+    "tr": {
+     "content": {
+      "file": "blog-tr-sosyal-medya-yonetimi-fiyatlari.html"
+     }
+    },
+    "en": {
+     "content": {
+      "file": "blog-en-social-media-management-prices-2026.html"
+     }
+    }
+   }
+  },
+  {
+   "kind": "blog",
+   "id": "37000000-0000-4000-8000-000000000005",
+   "revision": 1,
+   "texts": {
+    "en": {
+     "content": {
+      "file": "blog-en-business-process-automation-examples.html"
+     }
+    },
+    "tr": {
+     "content": {
+      "file": "blog-tr-is-otomasyonu-elle-yapilan-5-is.html"
+     }
+    }
+   }
+  },
+  {
+   "kind": "blog",
+   "id": "37000000-0000-4000-8000-000000000006",
+   "revision": 1,
+   "texts": {
+    "tr": {
+     "content": {
+      "file": "blog-tr-bayi-takibi-excel-crm.html"
+     }
+    },
+    "en": {
+     "content": {
+      "file": "blog-en-dealer-management-beyond-excel.html"
+     }
+    }
+   }
+  },
+  {
+   "kind": "blog",
+   "id": "37000000-0000-4000-8000-000000000007",
+   "revision": 1,
+   "texts": {
+    "en": {
+     "content": {
+      "file": "blog-en-google-ai-overviews-tactics.html"
+     }
+    },
+    "tr": {
+     "content": {
+      "file": "blog-tr-ai-overviews.html"
+     }
+    }
+   }
+  },
+  {
+   "kind": "services",
+   "id": "10000000-0000-4000-8000-0008861536",
+   "revision": 1,
+   "texts": {
+    "tr": {
+     "name": "Google Maps Veri Çekme Botu",
+     "summary": "Seçtiğiniz bölge ve sektördeki firmaların listesi: tekrarlar ayıklanmış, Excel ya da CSV olarak.",
+     "content": {
+      "file": "hizmet-google-maps.json"
+     },
+     "meta_title": "Google Maps Veri Çekme Botu ile Firma Listesi",
+     "meta_description": "Bölge ve sektöre göre firma listesi: ad, adres, telefon, web sitesi. Tekrarlar ayıklanır, Excel ya da CSV olarak teslim edilir. Önce örnek tarama yapılır."
+    }
+   }
+  },
+  {
+   "kind": "services",
+   "id": "13db937a-1c77-5821-94d8-cacd14ee3a87",
+   "revision": 1,
+   "texts": {
+    "tr": {
+     "name": "B2B Katalog ve Teklif Talep Sistemi",
+     "summary": "Ürünlerinizi firmalara teknik özellikleriyle gösteren, her üründen teklif istenen çok dilli web sitesi.",
+     "content": {
+      "file": "hizmet-b2b-katalog.json"
+     },
+     "meta_title": "B2B Katalog Sitesi ve Teklif Talep Sistemi",
+     "meta_description": "Üretici ve tedarikçiler için çok dilli B2B katalog: teknik özellikler, ürün arama ve teklif talebi. Yayındaki örnekleri inceleyin."
+    }
+   }
+  },
+  {
+   "kind": "services",
+   "id": "10000000-0000-4000-8000-0009861114",
+   "revision": 1,
+   "texts": {
+    "tr": {
+     "name": "Firmaya Özel ERP Yazılımı",
+     "summary": "Stok, sipariş, üretim ve cari takibini firmanızın kendi işleyişine göre tek programda toplayan ERP.",
+     "content": {
+      "file": "hizmet-ozel-erp.json"
+     },
+     "meta_title": "Özel ERP Yazılımı: Firmanıza Göre ERP",
+     "meta_description": "Stok, sipariş, üretim ve cari takibini firmanızın işleyişine göre kuran özel ERP yazılımı. İlk modül 4–6 haftada kullanıma açılır."
+    }
+   }
+  },
+  {
+   "kind": "projects",
+   "id": "087d2738-9f60-4b18-af3e-372335ef1863",
+   "revision": 1,
+   "texts": {
+    "de": {
+     "content": {
+      "file": "proje-de-promats-site.json"
+     }
+    },
+    "en": {
+     "content": {
+      "file": "proje-en-promats-site.json"
+     }
+    },
+    "tr": {
+     "content": {
+      "file": "proje-tr-promats-site.json"
+     }
+    }
+   }
+  },
+  {
+   "kind": "projects",
+   "id": "40000000-0000-4000-8000-000000000008",
+   "revision": 1,
+   "texts": {
+    "de": {
+     "title": "Promats ERP — Produktions- und Betriebsmanagementsystem",
+     "content": {
+      "file": "proje-de-promats-erp.json"
+     },
+     "meta_title": "Promats ERP — Produktions- und Betriebsmanagementsystem",
+     "slug": "promats-erp-uretim-ve-operasyon-yonetim-sistemi",
+     "featured_image_alt": "Promats ERP — Produktions- und Betriebsmanagementsystem – Benutzeroberfläche und Projektansicht"
+    },
+    "en": {
+     "title": "Promats ERP — Production and Operations Management System",
+     "content": {
+      "file": "proje-en-promats-erp.json"
+     },
+     "meta_title": "Promats ERP — Production and Operations Management System",
+     "slug": "promats-erp-uretim-ve-operasyon-yonetim-sistemi",
+     "featured_image_alt": "Promats ERP — Production and Operations Management System interface and project preview"
+    },
+    "tr": {
+     "title": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi",
+     "meta_title": "Üretim ERP: Promats Vaka Çalışması",
+     "slug": "promats-erp-uretim-ve-operasyon-yonetim-sistemi",
+     "featured_image_alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    }
+   },
+   "parent": {
+    "client_name": "Promats"
+   },
+   "images": [
+    {
+     "id": "40000006-0000-4000-8000-000008000001",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000003",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000004",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000006",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000007",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000009",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000010",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000012",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000013",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000015",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000016",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000018",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000002",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000005",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000008",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000011",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000014",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    },
+    {
+     "id": "40000006-0000-4000-8000-000008000017",
+     "locale": "tr",
+     "alt": "Promats ERP — Üretim ve Operasyon Yönetim Sistemi"
+    }
+   ]
+  }
+ ],
+ "withdraw": [
+  {
+   "kind": "blog",
+   "id": "37000000-0000-4000-8000-000000000008"
+  }
+ ]
+}

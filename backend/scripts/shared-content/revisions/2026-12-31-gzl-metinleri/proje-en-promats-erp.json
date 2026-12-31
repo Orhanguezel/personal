@@ -1,0 +1,25 @@
+{
+ "html": "<p>A multi-user ERP built for manufacturing, covering inventory, orders, production planning and day-to-day operations in one panel.</p><h2>Project scope</h2><p>The platform was designed around real operational requirements and delivered as a production-ready system. Its architecture, interfaces and workflows were tailored to the product and business context.</p><h2>Implementation</h2><p>The work covered solution design, full-stack development, responsive interfaces, data flows, deployment and production validation. The result is a maintainable platform that can evolve with new operational requirements.</p>",
+ "description": "A multi-user ERP built for manufacturing, covering inventory, orders, production planning and day-to-day operations in one panel.",
+ "key_features": [
+  "Workflow designed for the project’s real operating model",
+  "Responsive, production-ready user experience",
+  "Maintainable architecture for ongoing development"
+ ],
+ "design_highlights": [
+  "Clear information hierarchy",
+  "Responsive interface across desktop and mobile"
+ ],
+ "technologies_used": [
+  "Next.js",
+  "Fastify",
+  "Drizzle ORM",
+  "MySQL",
+  "Bun",
+  "Zod",
+  "JWT"
+ ],
+ "localized_category": "Custom Software & ERP",
+ "localized_client_name": "Promats (manufacturing)",
+ "localized_completion_time": ""
+}

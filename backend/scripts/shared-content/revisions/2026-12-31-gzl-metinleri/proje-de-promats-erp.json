@@ -1,0 +1,25 @@
+{
+ "html": "<p>Ein Mehrbenutzer-ERP, das für die Fertigung entwickelt wurde und Inventar, Aufträge, Produktionsplanung und den täglichen Betrieb in einem Panel abdeckt.</p><h2>Projektumfang</h2><p>Die Plattform wurde auf Grundlage realer betrieblicher Anforderungen konzipiert und als produktionsreifes System umgesetzt. Architektur, Benutzeroberflächen und Arbeitsabläufe wurden an den jeweiligen Produkt- und Geschäftskontext angepasst.</p><h2>Umsetzung</h2><p>Die Arbeit umfasste Lösungsarchitektur, Full-Stack-Entwicklung, responsive Oberflächen, Datenflüsse, Deployment und Validierung im Produktivbetrieb. Entstanden ist eine wartbare Plattform, die mit neuen Anforderungen weiterentwickelt werden kann.</p>",
+ "description": "Ein Mehrbenutzer-ERP, das für die Fertigung entwickelt wurde und Inventar, Aufträge, Produktionsplanung und den täglichen Betrieb in einem Panel abdeckt.",
+ "key_features": [
+  "Arbeitsabläufe nach dem realen Betriebsmodell des Projekts",
+  "Responsive und produktionsreife Benutzeroberfläche",
+  "Wartbare Architektur für die laufende Weiterentwicklung"
+ ],
+ "design_highlights": [
+  "Klare Informationshierarchie",
+  "Responsive Oberfläche für Desktop und Mobilgeräte"
+ ],
+ "technologies_used": [
+  "Next.js",
+  "Fastify",
+  "Drizzle ORM",
+  "MySQL",
+  "Bun",
+  "Zod",
+  "JWT"
+ ],
+ "localized_category": "Individuelle Software und ERP",
+ "localized_client_name": "Promats (Fertigung)",
+ "localized_completion_time": ""
+}

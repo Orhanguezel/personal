@@ -171,3 +171,14 @@ metinlerini yazar API'sinden onarır ve üç dil onayıyla yayınlar. Metnin ken
 ```bash
 CONTENT_API=https://www.guezelwebdesign.com/api node backend/scripts/shared-content/repair-post-html.mjs
 ```
+
+## Gözden geçirilmiş metin değişiklikleri
+
+`revise-content.mjs`, `revisions/<tarih-konu>/changes.json` dosyasındaki hizmet, yazı ve proje metinlerini yazar
+API'sinden yayınlar; `withdraw` listesindeki kaydı bütün dillerde yayından kaldırır (adres 404 döner, metin ve geçmiş
+silinmez). Her kayıt gözden geçirildiği sürüm numarasını taşır: panelde sonradan değişmişse ilk yazmadan önce durur.
+İlk komut yalnız listeler, `--apply` yazar; tekrar çalıştırmak bir şey değiştirmez.
+
+```bash
+CONTENT_API=https://www.guezelwebdesign.com/api node backend/scripts/shared-content/revise-content.mjs backend/scripts/shared-content/revisions/2026-12-31-gzl-metinleri
+```

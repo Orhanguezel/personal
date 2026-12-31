@@ -17,7 +17,7 @@ As of 29 August 2026, our GZL Gelir CRM inventory contains **103 canonical softw
 - **Vista İnşaat** and **Bereket Fide** — corporate websites with admin panels (live)
 - **MarketPulse** — dealer, competitor and market monitoring SaaS panel
 - **SocialPulse** — social media management and automation platform
-- **Paspas ERP** — production and operations management system (delivered)
+- **Promats ERP** — production and operations management system (delivered)
 - **GeoSerra** — GEO + SEO platform for AI-powered search
 
 Our service history on Bionluk shows 16 completed orders with a 4.50/5 rating (as of June 2026).

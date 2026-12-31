@@ -17,7 +17,7 @@ Yazılıma geçiş bir kariyer değişikliğinden fazlasıydı. Orhan Güzel, DC
 - **Vista İnşaat** ve **Bereket Fide** — kurumsal web siteleri ve yönetim panelleri (canlı)
 - **MarketPulse** — bayi, rakip ve pazar izleme SaaS paneli
 - **SocialPulse** — sosyal medya yönetim ve otomasyon platformu
-- **Paspas ERP** — üretim ve operasyon yönetim sistemi (teslim edildi)
+- **Promats ERP** — üretim ve operasyon yönetim sistemi (teslim edildi)
 - **GeoSerra** — yapay zekâ aramaları için GEO + SEO platformu
 
 Bionluk üzerindeki hizmet geçmişimizde 16 tamamlanmış sipariş ve 4,50/5 değerlendirme puanı bulunuyor (Haziran 2026 itibarıyla).

@@ -31,7 +31,7 @@ VALUES
 <li><strong>Vista İnşaat</strong> ve <strong>Bereket Fide</strong> — kurumsal web siteleri ve yönetim panelleri (canlı)</li>
 <li><strong>MarketPulse</strong> — bayi, rakip ve pazar izleme SaaS paneli</li>
 <li><strong>SocialPulse</strong> — sosyal medya yönetim ve otomasyon platformu</li>
-<li><strong>Paspas ERP</strong> — üretim ve operasyon yönetim sistemi (teslim edildi)</li>
+<li><strong>Promats ERP</strong> — üretim ve operasyon yönetim sistemi (teslim edildi)</li>
 <li><strong>GeoSerra</strong> — yapay zekâ aramaları için GEO + SEO platformu</li>
 </ul>
 <p>Bionluk üzerindeki hizmet geçmişimizde 16 tamamlanmış sipariş ve 4,50/5 değerlendirme puanı bulunuyor (Haziran 2026 itibarıyla).</p>
@@ -80,7 +80,7 @@ VALUES
 <li><strong>Vista İnşaat</strong> and <strong>Bereket Fide</strong> — corporate websites with admin panels (live)</li>
 <li><strong>MarketPulse</strong> — dealer, competitor and market monitoring SaaS panel</li>
 <li><strong>SocialPulse</strong> — social media management and automation platform</li>
-<li><strong>Paspas ERP</strong> — production and operations management system (delivered)</li>
+<li><strong>Promats ERP</strong> — production and operations management system (delivered)</li>
 <li><strong>GeoSerra</strong> — GEO + SEO platform for AI-powered search</li>
 </ul>
 <p>Our service history on Bionluk shows 16 completed orders with a 4.50/5 rating (as of June 2026).</p>
