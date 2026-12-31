@@ -1,11 +1,71 @@
-[
-  { "id": "butik-pasta", "trade": "Butik pastane", "tryIt": "Katını, kremasını ve meyvesini seçin, pasta gözünüzün önünde değişsin." },
-  { "id": "baklavaci", "trade": "Baklavacı", "tryIt": "Gramajı seçin, kaç kişiye yettiğini görün, sepete ekleyin." },
-  { "id": "dugun-bahcesi", "trade": "Düğün bahçesi", "tryIt": "Davetli sayısını artırın, masalar bahçeye yerleşsin." },
-  { "id": "peynirci", "trade": "Peynirci", "tryIt": "Bıçağı kaydırıp peyniri istediğiniz gramda kesin." },
-  { "id": "balik-lokantasi", "trade": "Balık lokantası", "tryIt": "Ayı değiştirin, tezgâha o ayın balıkları gelsin." },
-  { "id": "restoran", "trade": "Restoran", "tryIt": "Kişi sayısını ve vakti seçin, masa ona göre kurulsun." },
-  { "id": "hal-komisyoncusu", "trade": "Hal komisyoncusu", "tryIt": "Günün fiyat listesine bakın, sipariş fişini hazırlayın." },
-  { "id": "yufkaci", "trade": "Yufkacı", "tryIt": "Ne pişireceğinizi söyleyin, kaç yaprak gerektiğini hesaplasın." },
-  { "id": "pilates", "trade": "Pilates stüdyosu", "tryIt": "Duruş seçin, nefesin ritmini izleyin." }
-]
+{
+  "tr": [
+    {
+      "id": "butik-pasta",
+      "trade": "Butik pastane",
+      "tryIt": "Katını, kremasını ve meyvesini seçin, pasta gözünüzün önünde değişsin."
+    },
+    {
+      "id": "baklavaci",
+      "trade": "Baklavacı",
+      "tryIt": "Gramajı seçin, kaç kişiye yettiğini görün, sepete ekleyin."
+    },
+    {
+      "id": "dugun-bahcesi",
+      "trade": "Düğün bahçesi",
+      "tryIt": "Davetli sayısını artırın, masalar bahçeye yerleşsin."
+    },
+    {
+      "id": "peynirci",
+      "trade": "Peynirci",
+      "tryIt": "Bıçağı kaydırıp peyniri istediğiniz gramda kesin."
+    },
+    {
+      "id": "balik-lokantasi",
+      "trade": "Balık lokantası",
+      "tryIt": "Ayı değiştirin, tezgâha o ayın balıkları gelsin."
+    },
+    {
+      "id": "restoran",
+      "trade": "Restoran",
+      "tryIt": "Kişi sayısını ve vakti seçin, masa ona göre kurulsun."
+    },
+    {
+      "id": "hal-komisyoncusu",
+      "trade": "Hal komisyoncusu",
+      "tryIt": "Günün fiyat listesine bakın, sipariş fişini hazırlayın."
+    },
+    {
+      "id": "yufkaci",
+      "trade": "Yufkacı",
+      "tryIt": "Ne pişireceğinizi söyleyin, kaç yaprak gerektiğini hesaplasın."
+    },
+    {
+      "id": "pilates",
+      "trade": "Pilates stüdyosu",
+      "tryIt": "Duruş seçin, nefesin ritmini izleyin."
+    }
+  ],
+  "de": [
+    {
+      "id": "torten",
+      "trade": "Konditorei",
+      "tryIt": "Etagen, Creme und Früchte wählen, die Torte ändert sich sofort mit."
+    },
+    {
+      "id": "hochzeitsgarten",
+      "trade": "Hochzeitslocation",
+      "tryIt": "Gästezahl erhöhen, und die Tische verteilen sich im Garten."
+    },
+    {
+      "id": "restaurant",
+      "trade": "Restaurant",
+      "tryIt": "Gäste und Tageszeit wählen, der Tisch wird passend gedeckt."
+    },
+    {
+      "id": "pilates",
+      "trade": "Pilates-Studio",
+      "tryIt": "Übung auswählen und dem Atemrhythmus folgen."
+    }
+  ]
+}

@@ -95,7 +95,8 @@ export default function HomeLanding({
         (lang !== 'tr' && process.env.NEXT_PUBLIC_SITE_URL === 'https://www.guezelwebdesign.com')) &&
         <WebsitePlans key={lang} lang={lang} />}
 
-      {lang === 'tr' && process.env.NEXT_PUBLIC_SITE_URL === 'https://gzlteknoloji.com' && <SampleSites locale={locale} />}
+      {lang === 'tr' && process.env.NEXT_PUBLIC_SITE_URL === 'https://gzlteknoloji.com' && <SampleSites locale="tr" />}
+      {lang === 'de' && process.env.NEXT_PUBLIC_SITE_URL === 'https://www.guezelwebdesign.com' && <SampleSites locale="de" />}
 
       {services.length > 0 && (
         <section className={styles.section}>
