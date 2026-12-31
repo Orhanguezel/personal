@@ -50,6 +50,8 @@
 
 .offCanvas__logo img.site-logo-img { width: auto; }
 
+/* API content: its tags and classes never appear in source files, so keep these rules. */
+/*! purgecss start ignore */
 :is(.work-detail-prose, .blog-prose, .service-detail-prose),
 :is(.work-detail-prose, .blog-prose, .service-detail-prose) :is(p, li, blockquote, figcaption, td, th, pre, code) {
   color: var(--tc-neutral-100);
@@ -77,6 +79,8 @@
   border-bottom: 1px solid var(--tc-neutral-300);
   vertical-align: top;
 }
+
+/*! purgecss end ignore */
 
 :is(.section-details, .section-service-list) h1 {
   color: var(--tc-neutral-0) !important;
