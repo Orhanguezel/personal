@@ -1,0 +1,20 @@
+# The public Pages site renders the repository README. Application sources,
+# draft articles and operational notes are not site content.
+theme: jekyll-theme-primer
+exclude:
+  - admin_panel
+  - backend
+  - frontend
+  - icerik
+  - scripts
+  - bionluk
+  - GEO_SEO_STRATEJI
+  - images
+  - oss
+  - yerel-ci.json
+  - ADMIN_CLEANUP_CHECKLIST.md
+  - AGENTS.md
+  - CLAUDE.md
+  - GZL-CRM-CONTENT-API.md
+  - KESINTI_RAPORU_2026-08-08.md
+  - MIGRASYON_PLANI_gzlteknoloji_2026-08-08.md
