@@ -1,4 +1,5 @@
 import fs from 'fs';
+import { websiteProject } from './portfolio-public.mjs';
 import path from 'path';
 import { fileURLToPath } from 'url';
 
@@ -15,7 +16,8 @@ const profileRepoRoot = fs.existsSync(path.join(monorepoRoot, 'Orhanguezel', 'RE
   : path.join(projectsRoot, 'Orhanguezel');
 const profileReadmePath = path.join(profileRepoRoot, 'README.md');
 const careerRoot = path.join(profileRepoRoot, 'career');
-const sqlDir = path.join(repoRoot, 'src/db/seed/sql');
+const weekly = process.argv.includes('--weekly');
+const sqlDir = weekly ? process.env.PORTFOLIO_OUTPUT_DIR : path.join(repoRoot, 'src/db/seed/sql');
 const metadataFileName = 'project.portfolio.json';
 
 const EXCLUDED_DIRS = new Set([
@@ -121,6 +123,14 @@ function slugify(value) {
 }
 
 function listCandidateProjectDirs() {
+  if (weekly) {
+    const children = root => fs.readdirSync(root, { withFileTypes: true })
+      .filter(e => e.isDirectory() && !e.name.startsWith('.') && !EXCLUDED_DIRS.has(e.name))
+      .map(e => path.join(root, e.name));
+    return children(projectsRoot).flatMap(dir => [dir, ...children(dir)])
+      .filter(dir => fs.existsSync(path.join(dir, metadataFileName)) &&
+        fs.lstatSync(path.join(dir, metadataFileName)).isFile() && fs.existsSync(path.join(dir, '.git')));
+  }
   return fs
     .readdirSync(projectsRoot, { withFileTypes: true })
     .filter((entry) => {
@@ -197,6 +207,7 @@ function loadMetadata(projectDir) {
     return null;
   }
 
+  if (weekly) return websiteProject(JSON.parse(fs.readFileSync(metadataPath, "utf8")));
   const raw = readTextIfExists(metadataPath);
   let data;
   try {
@@ -256,7 +267,7 @@ function resolveFeaturedImage(metadata, dirName, order) {
 
 function normalizeProject(projectDir, metadata, order) {
   const dirName = path.basename(projectDir);
-  const autoTechs = collectAutoTechs(projectDir);
+  const autoTechs = weekly ? [] : collectAutoTechs(projectDir);
   const mergedTechs = Array.from(new Set([...(metadata.techs || []), ...autoTechs]));
   const services = Array.from(new Set(metadata.services || []));
   const features = Array.from(new Set(metadata.features || mergedTechs.slice(0, 5).map((tech) => `${tech} implementation`)));
@@ -332,7 +343,7 @@ function buildProjects() {
   candidates.forEach((dir, index) => {
     const metadata = loadMetadata(dir);
     if (!metadata) return;
-    const project = normalizeProject(dir, metadata, index + 1);
+    const project = normalizeProject(dir, metadata, weekly ? projects.length + 1 : index + 1);
     if (project.excludeFromPortfolio) {
       log(`${project.dirName} metadata ile portfolio disi birakildi.`);
       return;
@@ -459,8 +470,11 @@ function localeText(value, locale) {
 
 function renderProjectsSeed(projects, locale) {
   const lines = [];
-  lines.push(`-- AUTO-GENERATED FILE. Source: ${projectsRoot} project metadata files`);
-  lines.push(`-- Generated at ${new Date().toISOString()}`);
+  if (weekly) lines.push('-- Generated from approved portfolio and profile metadata');
+  else {
+    lines.push(`-- AUTO-GENERATED FILE. Source: ${projectsRoot} project metadata files`);
+    lines.push(`-- Generated at ${new Date().toISOString()}`);
+  }
   lines.push('SET NAMES utf8mb4;');
   lines.push("SET time_zone = '+00:00';");
   lines.push('');
@@ -564,8 +578,11 @@ function renderProjectsSeed(projects, locale) {
 
 function renderResumeSeed(entries) {
   const lines = [];
-  lines.push(`-- AUTO-GENERATED FILE. Source: ${profileRepoRoot}`);
-  lines.push(`-- Generated at ${new Date().toISOString()}`);
+  if (weekly) lines.push('-- Generated from approved portfolio and profile metadata');
+  else {
+    lines.push(`-- AUTO-GENERATED FILE. Source: ${profileRepoRoot}`);
+    lines.push(`-- Generated at ${new Date().toISOString()}`);
+  }
   lines.push('SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;');
   lines.push("SET collation_connection = 'utf8mb4_unicode_ci';");
   lines.push("SET time_zone = '+00:00';");
@@ -597,8 +614,11 @@ function renderResumeSeed(entries) {
 
 function renderSkillSeed(skillModel) {
   const lines = [];
-  lines.push(`-- AUTO-GENERATED FILE. Source: ${projectsRoot} metadata + ${profileReadmePath}`);
-  lines.push(`-- Generated at ${new Date().toISOString()}`);
+  if (weekly) lines.push('-- Generated from approved portfolio and profile metadata');
+  else {
+    lines.push(`-- AUTO-GENERATED FILE. Source: ${projectsRoot} metadata + ${profileReadmePath}`);
+    lines.push(`-- Generated at ${new Date().toISOString()}`);
+  }
   lines.push('SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci;');
   lines.push("SET collation_connection = 'utf8mb4_unicode_ci';");
   lines.push("SET time_zone = '+00:00';");
@@ -654,6 +674,7 @@ function main() {
   }
 
   const projects = buildProjects();
+  if (weekly && !projects.length) throw new Error('No eligible portfolio projects');
   const skills = buildSkillModel(projects);
   const resumeEntries = buildResumeEntries(projects);
 

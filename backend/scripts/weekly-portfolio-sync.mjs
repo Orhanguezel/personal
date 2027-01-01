@@ -1,5 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
+import { checkProjectCount } from './portfolio-public.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -31,70 +33,43 @@ function log(message) {
   console.log(`[weekly-sync] ${message}`);
 }
 
-function ensureGeneratedFilesExist() {
-  const missing = generatedFiles.filter((relativePath) => !fs.existsSync(path.join(repoRoot, relativePath)));
-  if (missing.length > 0) {
-    throw new Error(`Missing generated files: ${missing.join(', ')}`);
+function prepareFiles() {
+  const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'portfolio-'));
+  try {
+    run('node', ['backend/scripts/generate-dynamic-portfolio-seeds.mjs', '--weekly'], {
+      stdio: 'inherit', env: { ...process.env, PORTFOLIO_OUTPUT_DIR: temp },
+    });
+    const files = generatedFiles.map(file => {
+      const content = fs.readFileSync(path.join(temp, path.basename(file)), 'utf8');
+      if (!content.includes('INSERT INTO') || !content.trimEnd().endsWith('COMMIT;')) {
+        throw new Error('Incomplete seed: ' + file);
+      }
+      return { file, content, before: fs.readFileSync(path.join(repoRoot, file), 'utf8') };
+    });
+    const count = text => (text.match(/^SET @p[0-9]+ := UUID\(\);/gm) || []).length;
+    const previous = count(files[0].before);
+    const current = count(files[0].content);
+    log('Project coverage ' + previous + ' -> ' + current);
+    checkProjectCount(previous, current);
+    return files.filter(x => x.before !== x.content);
+  } finally {
+    fs.rmSync(temp, { recursive: true, force: true });
   }
-}
-
-function getChangedGeneratedFiles() {
-  const output = run('git', ['status', '--porcelain', '--', ...generatedFiles]);
-  if (!output) return [];
-  return output
-    .split('\n')
-    .map((line) => line.trim())
-    .filter(Boolean);
-}
-
-function configureGitIdentity() {
-  const userName = process.env.GIT_AUTHOR_NAME || 'guezelwebdesign-bot';
-  const userEmail = process.env.GIT_AUTHOR_EMAIL || '41898282+github-actions[bot]@users.noreply.github.com';
-  run('git', ['config', 'user.name', userName]);
-  run('git', ['config', 'user.email', userEmail]);
 }
 
 function main() {
-  log('Running portfolio validator');
   run('node', ['backend/scripts/validate-project-portfolios.mjs'], { stdio: 'inherit' });
-
-  log('Generating portfolio seed files');
-  run('node', ['backend/scripts/generate-dynamic-portfolio-seeds.mjs'], { stdio: 'inherit' });
-
-  ensureGeneratedFilesExist();
-
-  const changedFiles = getChangedGeneratedFiles();
-  if (changedFiles.length === 0) {
-    log('No generated seed changes detected');
-    return;
-  }
-
-  log(`Detected ${changedFiles.length} changed generated file(s)`);
-
-  if (process.env.AUTO_COMMIT !== '1') {
-    log('AUTO_COMMIT is disabled; stopping after generation');
-    return;
-  }
-
-  configureGitIdentity();
-  run('git', ['add', '--', ...generatedFiles], { stdio: 'inherit' });
-
-  const stagedDiff = run('git', ['diff', '--cached', '--name-only', '--', ...generatedFiles]);
-  if (!stagedDiff) {
-    log('No staged generated changes after git add');
-    return;
-  }
-
-  const commitDate = new Date().toISOString().slice(0, 10);
-  run('git', ['commit', '-m', `chore: weekly portfolio seed sync (${commitDate})`], { stdio: 'inherit' });
-  log('Commit created');
-
-  if (process.env.AUTO_PUSH === '1') {
-    run('git', ['push', 'origin', 'HEAD:main'], { stdio: 'inherit' });
-    log('Changes pushed to origin/main');
-  } else {
-    log('AUTO_PUSH is disabled; commit was created locally only');
-  }
+  const files = prepareFiles();
+  if (process.argv.includes('--check') || !files.length) return;
+  if (run('git', ['status', '--porcelain'])) throw new Error('Working tree is not clean');
+  for (const {file, content} of files) fs.writeFileSync(path.join(repoRoot, file), content);
+  if (process.env.AUTO_COMMIT !== '1') return;
+  const paths = files.map(x => x.file);
+  run('git', ['add', '--', ...paths]);
+  run('git', ['diff', '--cached', '--check', '--', ...paths]);
+  const date = new Date().toISOString().slice(0, 10);
+  run('git', ['commit', '-m', 'chore(portfolio): weekly sync ' + date, '--', ...paths], { stdio: 'inherit' });
+  if (process.env.AUTO_PUSH === '1') run('git', ['push', 'origin', 'HEAD:main'], { stdio: 'inherit' });
 }
 
 try {
