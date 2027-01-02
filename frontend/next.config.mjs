@@ -63,7 +63,7 @@ const nextConfig = {
         ],
       },
       {
-        // Sample sites keep their address when they are corrected, and they are not search results.
+        // Cover pictures of the sample sites keep their address when they are corrected.
         source: '/assets/ornekler/:path*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=3600' },
@@ -133,6 +133,12 @@ const nextConfig = {
   // adresten servis edilmesin diye; kanonik adres yerellestirilmis olan.
   async redirects() {
     const out = [];
+
+    // Sample sites are published once, at demo.gzltek.tech/<name>/. Older links keep working.
+    out.push(
+      { source: '/assets/ornekler/de/:name([a-z-]+).html', destination: 'https://demo.gzltek.tech/de-:name/', permanent: true },
+      { source: '/assets/ornekler/:name([a-z-]+).html', destination: 'https://demo.gzltek.tech/:name/', permanent: true },
+    );
 
     // BIRLESTIRILEN PROJE KAYITLARI
     // Portfolyo iki kaynaktan birlestiginde ayni is birden fazla kayit olmustu
